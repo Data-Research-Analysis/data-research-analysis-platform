@@ -62,10 +62,18 @@ describe('GoogleAnalyticsService', () => {
             expect(allDimensions).not.toContain('firstUserGoogleAdsClickId');
         });
 
-        it('should expose the Google Ads click ID via the session-scoped dimension', () => {
+        it('must not exceed the GA4 Data API limit of 9 dimensions per request', () => {
+            const presets = GoogleAnalyticsService.getReportPresets();
+            for (const key of GA4_REPORT_TYPES) {
+                expect(presets[key].dimensions.length).toBeLessThanOrEqual(9);
+            }
+        });
+
+        it('should not request a session GCLID dimension (GA4 has none)', () => {
             const presets = GoogleAnalyticsService.getReportPresets();
             const attribution = presets.session_attribution;
-            expect(attribution.dimensions).toContain('sessionGoogleAdsClickId');
+            expect(attribution.dimensions).not.toContain('sessionGoogleAdsClickId');
+            expect(attribution.dimensions).not.toContain('sessionManualAdContent');
         });
 
         it('should include full UTM attribution fields', () => {
@@ -77,7 +85,7 @@ describe('GoogleAnalyticsService', () => {
                 expect.arrayContaining(['firstUserSource', 'firstUserMedium', 'firstUserCampaignId', 'firstUserCampaignName', 'firstUserGoogleAdsCampaignId', 'firstUserGoogleAdsCampaignName', 'firstUserDefaultChannelGroup'])
             );
             expect(presets.session_attribution.dimensions).toEqual(
-                expect.arrayContaining(['sessionManualTerm', 'sessionManualAdContent', 'sessionGoogleAdsCampaignId', 'sessionGoogleAdsCampaignName', 'sessionGoogleAdsClickId'])
+                expect.arrayContaining(['sessionManualTerm', 'sessionGoogleAdsCampaignId', 'sessionGoogleAdsCampaignName'])
             );
         });
 
@@ -236,7 +244,7 @@ describe('GoogleAnalyticsDriver transforms', () => {
         expect(row).not.toHaveProperty('first_user_gclid');
     });
 
-    it('should capture the Google Ads click ID in session_attribution', () => {
+    it('should leave the GA4-unsupported session GCLID as "(not set)" in session_attribution', () => {
         const config = driver.getReportConfig('session_attribution');
         const row = config.transform({
             date: '20261116',
@@ -248,7 +256,6 @@ describe('GoogleAnalyticsDriver transforms', () => {
             sessionGoogleAdsCampaignName: 'Search Brand',
             sessionManualTerm: 'shoes',
             sessionManualAdContent: 'banner',
-            sessionGoogleAdsClickId: 'Cj0KCQiA',
             sessionDefaultChannelGroup: 'Paid Search',
             sessions: '3',
             engagedSessions: '2',
@@ -256,7 +263,8 @@ describe('GoogleAnalyticsDriver transforms', () => {
             conversions: '1',
         });
 
-        expect(row.session_gclid).toBe('Cj0KCQiA');
+        // GA4 has no session GCLID dimension, so it is always "(not set)".
+        expect(row.session_gclid).toBe('(not set)');
         expect(row.session_manual_term).toBe('shoes');
         expect(row.session_manual_ad_content).toBe('banner');
         expect(row.session_google_ads_campaign_id).toBe('789');

@@ -371,7 +371,7 @@ export class GA4OverviewService {
             await this.aggregateDimension(manager, ds.id, 'technology', 'platform', 'total_users', platformUsers, true, start, end);
             await this.aggregateDimension(manager, ds.id, 'technology', 'device_model', 'total_users', deviceModelUsers, true, start, end);
             await this.aggregateDimension(manager, ds.id, 'technology', 'screen_resolution', 'total_users', screenResolutionUsers, true, start, end);
-            await this.aggregateFirstUserSourceMedium(manager, ds.id, start, end, fusmAcc, bd);
+            await this.aggregateFirstUserSourceMedium(manager, ds.id, start, end, fusmAcc);
             await this.aggregateDimension(manager, ds.id, 'landing_pages', 'landing_page', 'sessions', landingPages, true, start, end, bd);
             await this.aggregateDimension(manager, ds.id, 'search_console', 'landing_page', 'organic_google_search_clicks', searchQueries, false);
             await this.aggregateDimension(manager, ds.id, 'search_console', 'landing_page', 'organic_google_search_impressions', searchImpressions, false);
@@ -1027,21 +1027,15 @@ export class GA4OverviewService {
         start: string,
         end: string,
         out: Map<string, { users: number; newUsers: number; sessions: number; conversions: number }>,
-        bd: IBreakdownSource | null = null,
     ): Promise<void> {
-        // The combined breakdown carries first_user_source_medium, so the
-        // engaged-traffic filter (session source exclusions + engagement
-        // thresholds) can be applied to first-touch source/medium too.
-        let full: string;
-        let where = '';
-        if (bd) {
-            full = bd.full;
-            where = bd.where;
-        } else {
-            const physical = await this.tableMetadataService.getPhysicalTableName(manager, dataSourceId, 'first_user_source_medium');
-            if (!physical) return;
-            full = `"${GA_SCHEMA}"."${physical}"`;
-        }
+        // First-touch source/medium is a user-scoped attribute; it lives in its
+        // own table and is not part of the combined session_breakdown grain
+        // (GA4 caps a report request at 9 dimensions). It is therefore always
+        // read unfiltered, even when the engaged-traffic filter is on.
+        const physical = await this.tableMetadataService.getPhysicalTableName(manager, dataSourceId, 'first_user_source_medium');
+        if (!physical) return;
+        const full = `"${GA_SCHEMA}"."${physical}"`;
+        const where = '';
         try {
             const rows = await manager.query(
                 `SELECT COALESCE(first_user_source_medium, '(not set)') AS category,

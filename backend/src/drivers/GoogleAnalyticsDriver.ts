@@ -774,7 +774,6 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
                                 session_medium VARCHAR(255),
                                 session_default_channel_group VARCHAR(255),
                                 session_campaign_name VARCHAR(255),
-                                first_user_source_medium VARCHAR(255),
                                 device_category VARCHAR(50),
                                 country VARCHAR(255),
                                 city VARCHAR(255),
@@ -802,20 +801,18 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
                         const medium = toStringValue(row.sessionMedium, '(none)');
                         const channel = toStringValue(row.sessionDefaultChannelGroup, '(not set)');
                         const campaignName = toStringValue(row.sessionCampaignName, '(not set)');
-                        const firstUserSourceMedium = toStringValue(row.firstUserSourceMedium, '(not set)');
                         const device = toStringValue(row.deviceCategory, '(not set)');
                         const country = toStringValue(row.country, '(not set)');
                         const city = toStringValue(row.city, '(not set)');
                         const landing = toStringValue(row.landingPagePlusQueryString, '(not set)');
                         const date = toIsoDate(row.date);
                         return {
-                            row_key: this.rowKey(date, source, medium, channel, campaignName, firstUserSourceMedium, device, country, city, landing),
+                            row_key: this.rowKey(date, source, medium, channel, campaignName, device, country, city, landing),
                             date,
                             session_source: source,
                             session_medium: medium,
                             session_default_channel_group: channel,
                             session_campaign_name: campaignName,
-                            first_user_source_medium: firstUserSourceMedium,
                             device_category: device,
                             country,
                             city,

@@ -191,9 +191,17 @@ export class GoogleAnalyticsService {
                 rowCount: rowCount ?? allRows.length,
                 metadata
             };
-        } catch (error) {
-            console.error('❌ Failed to run GA4 report:', error);
-            throw new Error('Failed to run Google Analytics report');
+        } catch (error: any) {
+            // Surface the underlying GA4 error (e.g. INVALID_ARGUMENT for an
+            // incompatible dimension/metric combination) instead of a generic
+            // message, so a failing report is diagnosable from the sync history.
+            const detail =
+                error?.response?.data?.error?.message ||
+                error?.errors?.[0]?.message ||
+                error?.message ||
+                String(error);
+            console.error('❌ Failed to run GA4 report:', detail);
+            throw new Error(`Failed to run Google Analytics report: ${detail}`);
         }
     }
 
@@ -358,12 +366,18 @@ export class GoogleAnalyticsService {
             session_breakdown: {
                 name: 'Session Breakdown',
                 logicalTableName: 'session_breakdown',
-                // One combined grain so source exclusions and engagement
-                // thresholds (the "engaged traffic" filter) can be applied to
-                // device, geography and landing-page breakdowns, which the
-                // standalone reports cannot support because they drop the
-                // source dimension.
-                dimensions: ['date', 'sessionSource', 'sessionMedium', 'sessionDefaultChannelGroup', 'sessionCampaignName', 'firstUserSourceMedium', 'deviceCategory', 'country', 'city', 'landingPagePlusQueryString'],
+                // One combined session grain so source exclusions and
+                // engagement thresholds (the "engaged traffic" filter) can be
+                // applied to device, geography, landing-page and campaign
+                // breakdowns, which the standalone reports cannot support
+                // because they drop the source dimension.
+                //
+                // GA4 caps a report request at 9 dimensions. First-touch
+                // source/medium is deliberately not part of this session-scoped
+                // grain (it is a user-scoped attribute already synced to its
+                // own `first_user_source_medium` table), which keeps the request
+                // within the limit.
+                dimensions: ['date', 'sessionSource', 'sessionMedium', 'sessionDefaultChannelGroup', 'sessionCampaignName', 'deviceCategory', 'country', 'city', 'landingPagePlusQueryString'],
                 metrics: ['sessions', 'engagedSessions', 'totalUsers', 'newUsers', 'conversions', 'eventCount', 'totalRevenue', 'userEngagementDuration'],
                 dateRangeDays: 90,
                 description: 'Combined session grain for source-filtered breakdowns'
