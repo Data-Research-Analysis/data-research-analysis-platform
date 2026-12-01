@@ -93,6 +93,7 @@ The features that have been marked as checked have been implemented, while those
 - [x] **Advanced Mode** — full client briefing: industry, product, competitors, existing channels, team size, build mode, autonomy, notes; available on every plan
 - [x] **Plan Brief Inputs** — plan name, website, platforms, target markets, budget/currency, funnel coverage, start/end dates, existing campaigns
 - [x] **Platform Selection** — Google Search, Google Display, Meta Ads, LinkedIn Ads
+  - Note: plan platform targets are plan/launch deliverables (research output, draft campaigns, and north-star targets created in DRA) and do **not** require the corresponding data connector. LinkedIn Ads, HubSpot, and Klaviyo connectors remain production-gated (see "Marketing & Advertising Connectors"); a plan can still target LinkedIn without that connector being live.
 - [x] **Editable Brief** — update strategic inputs after creation
 - [x] **Plan-Build Credit Gate** — 500 credits per build; pre-flight and reserve before create/start/resume; 402 responses include a pack/upgrade CTA
 
