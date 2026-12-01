@@ -170,22 +170,24 @@ describe('Google Ad Manager Operations Integration Tests', () => {
             expect(revenueReport.name).toBe('Revenue Report');
         });
 
-        it('should include inventory report type', async () => {
+        it('should include ad unit report type', async () => {
             const response = await request(app)
                 .get('/api/google-ad-manager/report-types');
             
-            const inventoryReport = response.body.report_types.find((r: any) => r.id === 'inventory');
-            expect(inventoryReport).toBeDefined();
+            const adUnitReport = response.body.report_types.find((r: any) => r.id === 'ad_unit');
+            expect(adUnitReport).toBeDefined();
         });
 
-        it('should include orders and geography report types', async () => {
+        it('should include advertiser, time_series and geography report types', async () => {
             const response = await request(app)
                 .get('/api/google-ad-manager/report-types');
             
-            const orders = response.body.report_types.find((r: any) => r.id === 'orders');
+            const advertiser = response.body.report_types.find((r: any) => r.id === 'advertiser');
+            const timeSeries = response.body.report_types.find((r: any) => r.id === 'time_series');
             const geography = response.body.report_types.find((r: any) => r.id === 'geography');
             
-            expect(orders).toBeDefined();
+            expect(advertiser).toBeDefined();
+            expect(timeSeries).toBeDefined();
             expect(geography).toBeDefined();
         });
 
@@ -212,7 +214,7 @@ describe('Google Ad Manager Operations Integration Tests', () => {
             refresh_token: 'refresh_token_123',
             token_expiry: new Date().toISOString(),
             project_id: 1,
-            report_types: ['revenue', 'inventory'],
+            report_types: ['revenue', 'ad_unit'],
             sync_frequency: 'daily'
         };
 

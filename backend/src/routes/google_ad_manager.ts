@@ -61,20 +61,6 @@ router.get('/report-types',
                     metrics: ['Impressions', 'Clicks', 'Revenue', 'CPM', 'CTR']
                 },
                 {
-                    id: 'inventory',
-                    name: 'Inventory Report',
-                    description: 'Ad inventory performance including requests, matched requests, and fill rates',
-                    dimensions: ['Date', 'Ad Unit', 'Device Category'],
-                    metrics: ['Ad Requests', 'Matched Requests', 'Impressions', 'Fill Rate']
-                },
-                {
-                    id: 'orders',
-                    name: 'Orders & Line Items',
-                    description: 'Campaign delivery tracking by order, line item, and advertiser',
-                    dimensions: ['Date', 'Order', 'Line Item', 'Advertiser'],
-                    metrics: ['Impressions', 'Clicks', 'Revenue', 'Delivery Status']
-                },
-                {
                     id: 'geography',
                     name: 'Geographic Performance',
                     description: 'Ad performance broken down by country, region, and city',
@@ -83,14 +69,36 @@ router.get('/report-types',
                 },
                 {
                     id: 'device',
-                    name: 'Device & Browser',
-                    description: 'Performance by device category, browser, and operating system',
+                    name: 'Device & Browser Analysis',
+                    description: 'Performance metrics by device category, browser, and operating system',
                     dimensions: ['Date', 'Device Category', 'Browser', 'Operating System'],
-                    metrics: ['Impressions', 'Clicks', 'Revenue']
+                    metrics: ['Impressions', 'Clicks', 'Revenue', 'CTR', 'CPM']
+                },
+                {
+                    id: 'ad_unit',
+                    name: 'Ad Unit Performance',
+                    description: 'Detailed ad unit metrics including fill rates and eCPM',
+                    dimensions: ['Date', 'Ad Unit ID', 'Ad Unit Name'],
+                    metrics: ['Impressions', 'Clicks', 'Revenue', 'Fill Rate', 'eCPM', 'CTR']
+                },
+                {
+                    id: 'advertiser',
+                    name: 'Advertiser Performance',
+                    description: 'Performance by advertiser, order, and line item',
+                    dimensions: ['Date', 'Advertiser', 'Order', 'Line Item'],
+                    metrics: ['Impressions', 'Clicks', 'Revenue', 'CTR', 'CPM']
+                },
+                {
+                    id: 'time_series',
+                    name: 'Daily Aggregates',
+                    description: 'Daily performance totals including ad requests and fill rates',
+                    dimensions: ['Date'],
+                    metrics: ['Impressions', 'Clicks', 'Revenue', 'Ad Requests', 'Fill Rate', 'eCPM', 'CTR']
                 }
             ];
             
             res.status(200).send({
+                success: true,
                 report_types: reportTypes,
                 count: reportTypes.length,
                 message: 'Report types retrieved successfully'
