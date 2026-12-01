@@ -32,7 +32,7 @@ Sources: `FEATURES.md` (feature inventory), `documentation/comprehensive-archite
 ### 2.1 Plan Studio (flagship)
 
 - **Modes:** Basic (website → AI plan, no follow-up questions) and Advanced (full client briefing: industry, product, competitors, channels, team size, build mode, autonomy, notes). Both available on every plan.
-- **Guest funnel:** a no-signup, 24-hour guest plan from a website field; runs steps 0–6 (through keyword research) then locks; unmetered; claimed into a new free account on registration.
+- **Guest funnel:** a no-signup, 24-hour guest plan from a website field; runs steps 0–11 (through the media plan) then locks before tracking setup / campaign-build guide / client-deck export; unmetered; claimed into a new free account on registration (`GUEST_MAX_STEP_NUMBER = 11` in `backend/src/constants/planSteps.ts`, mirrored by `GUEST_FREE_STEPS = 11` in the guest plan page).
 - **18-step pipeline (0–17)** with **5 human gates**: intake → creative brief → market research → competitor research → company paid audit → audience analysis → keyword research → ad copy → creatives → landing-page copy → landing-page implementation → media plan → tracking setup → campaign-build guide → setup checklist → results review → client presentation deck → plan index.
 - **Execution:** durable `PlanExecutionEngine` (one step per iteration, stale-step healing, gate pausing/auto-approval in basic mode), plan chat (streaming), start/pause/resume/retry/skip, live progress.
 - **Deliverables:** versioned artifacts (markdown/JSON/CSV/HTML), XLSX media plan and setup checklist, PPTX client deck, ZIP plan-pack export.

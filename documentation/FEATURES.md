@@ -141,7 +141,7 @@ The features that have been marked as checked have been implemented, while those
 
 ### Guest Plans
 - [x] **No-Signup Plan Preview** — 24-hour guest plan from a website field
-- [x] **First Seven Steps (0–6)** — guest users can run through keyword research (step 6); later steps are locked
+- [x] **First Free Steps (0–11)** — guest users can run through the media plan (step 11, `GUEST_MAX_STEP_NUMBER`); tracking setup, campaign-build guide, and client-deck export are locked until registration
 - [x] **Unmetered Guest Build** — guest builds run before an organization wallet exists, so they do not consume credits
 - [x] **Register-to-Keep** — guest plan claimed into a new free account on registration
 - [x] **Claim Credit Hold** — at claim, the monthly grant is applied and the 500-credit plan-build hold must succeed before the plan is attached

@@ -27,7 +27,7 @@ Guest / User ──HTTPS/JWT──> Nuxt 3 SSR frontend ──> Express API ─�
 
 | Actor | Type | Description |
 |---|---|---|
-| **Guest** | Primary human | Unauthenticated visitor; can run a 24-hour guest plan preview (steps 0–6) and public report/dashboard shares. |
+| **Guest** | Primary human | Unauthenticated visitor; can run a 24-hour guest plan preview (steps 0–11) and public report/dashboard shares. |
 | **Registered User** | Primary human | Authenticated account holder. |
 | **Organization Owner / Admin / Member** | Primary human | Organization-level roles; owner controls billing and destructive org actions. |
 | **Workspace Admin / Editor / Viewer** | Primary human | Workspace-scoped access roles. |
@@ -52,7 +52,7 @@ Guest / User ──HTTPS/JWT──> Nuxt 3 SSR frontend ──> Express API ─�
 | BR-05 | Advanced tools (data models, dashboards, reports, AI insights, engineering connectors) are available on every plan; RBAC and the org-level visibility setting still apply. |
 | BR-06 | Data-source credentials, OAuth tokens, and MongoDB connection strings are encrypted at rest with AES-256-GCM. |
 | BR-07 | All Gemini calls are metered by feature key in `dra_ai_call_logs`; per-call AI is pre-authorized against the credit balance, and the legacy per-tier cost ceiling is `null`. |
-| BR-08 | Guest plans expire after 24 hours and are limited to steps 0–6; guest builds are unmetered, and claiming attaches the plan only after the 500-credit plan-build hold succeeds. |
+| BR-08 | Guest plans expire after 24 hours and are limited to steps 0–11; guest builds are unmetered, and claiming attaches the plan only after the 500-credit plan-build hold succeeds. |
 | BR-09 | Plan creation requires a funded 500-credit `plan_build` hold; execution is durable, one step at a time, and pauses at human gates. |
 | BR-10 | Public report/dashboard shares use non-auth keys; all other data access is authenticated and tenant-scoped. |
 | BR-11 | SQL execution is validated; AI-generated SQL is SELECT-only with table allow-listing, and DDL/admin operations are blocked. |
@@ -90,7 +90,7 @@ Guest / User ──HTTPS/JWT──> Nuxt 3 SSR frontend ──> Express API ─�
 
 | ID | Use case | Primary actor | Trigger / outcome |
 |---|---|---|---|
-| UC-PLAN-01 | Run a guest plan | Guest | Website + platforms/markets/dates → 24 h plan; executes steps 0–6, then locks. |
+| UC-PLAN-01 | Run a guest plan | Guest | Website + platforms/markets/dates → 24 h plan; executes steps 0–11, then locks. |
 | UC-PLAN-02 | Claim a guest plan | Guest → User | Registration/claim → plan attached to the user's "Lead-in Plans" project; token revoked. |
 | UC-PLAN-03 | Create a plan (basic) | User | Website → AI plan with no follow-up questions; consumes one plan build. |
 | UC-PLAN-04 | Create a plan (advanced) | User | Full brief (industry, product, competitors, channels, team, autonomy) → plan. |
@@ -224,13 +224,13 @@ Guest / User ──HTTPS/JWT──> Nuxt 3 SSR frontend ──> Express API ─�
 | **Primary actor** | Guest |
 | **Trigger** | Guest submits the website field on the public plan entry point. |
 | **Preconditions** | No account required; guest builds are unmetered and no credits are consumed until the guest registers/claims. |
-| **Success outcome** | A 24-hour guest plan exists, executes steps 0–6, and can be claimed into a real organization/project. |
+| **Success outcome** | A 24-hour guest plan exists, executes steps 0–11, and can be claimed into a real organization/project. |
 
 **Main flow**
 
 1. Frontend calls `POST /guest/plans` with website, name, platforms, markets, budget, and currency.
 2. `GuestPlanProcessor` forces `basic` mode, creates a `DRAPaidMediaPlan` with `is_guest=true`, and stores a 32-byte base64url token in Redis (`guest-plan:token:*` ↔ `guest-plan:plan:*`, 24 h TTL).
-3. `PlanExecutionEngine` runs steps 0–6, pausing at the intake/brief/URL gates as needed.
+3. `PlanExecutionEngine` runs steps 0–11, pausing at the intake/brief/URL gates as needed.
 4. At step 7 the engine emits `guest_limit_reached` and stops; the UI shows the registration CTA.
 5. On registration/claim, the plan is attached to the user's "Lead-in Plans" project/organization/workspace, guest markers are cleared, the token is revoked, the 500-credit plan-build hold is applied, and remaining steps are re-enqueued.
 6. The engine's heartbeat deletes guest plans older than 24 hours.

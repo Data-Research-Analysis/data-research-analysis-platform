@@ -40,7 +40,7 @@ Cost model: `MODEL_RATES` USD/M tokens — gemini-2.5-flash 0.30/2.50/0.03 (in/c
 | 16 | `pm-client-presentation` | present | — | 00-strategy-deck-content (json) + 00-digital-marketing-strategy-deck (pptx script) |
 | 17 | `plan-index` | present | — | 00-plan-index |
 
-Defaults: autonomy `assisted`, currency USD, mode `basic`, funnel coverage `bofu_mofu`, build mode `test_only`. **Guest cut-off: step 6** (24 h no-account preview).
+Defaults: autonomy `assisted`, currency USD, mode `basic`, funnel coverage `bofu_mofu`, build mode `test_only`. **Guest cut-off: step 11** (`GUEST_MAX_STEP_NUMBER`, through the media plan; 24 h no-account preview).
 
 ### Skills (`backend/skills/paid-media/`, 18 packs)
 
