@@ -19,14 +19,36 @@ const isHomePage = computed(() => {
 const isPublicDashboard = computed(() => {
     return route.name === 'public-dashboard-dashboardkey';
 });
-// const showPeerPushBadge = computed(() => {
-//     return [
-//         'index',
-//         'invisible-drain',
-//         'prove-marketing-roi',
-//         'connect-marketing-spend-to-revenue'
-//     ].includes(String(route.name));
-// });
+const showPeerPushBadge = computed(() => {
+    const publicContentRoutes = [
+        '/',
+        '/pricing',
+        '/about',
+        '/agencies',
+        '/features',
+        '/for-in-house-teams',
+        '/sample-plan',
+        '/enterprise-contact',
+        '/privacy-policy',
+        '/terms-conditions',
+        '/return-refund-policy',
+        '/cancellation-policy',
+        '/invisible-drain',
+        '/prove-marketing-roi',
+        '/connect-marketing-spend-to-revenue',
+    ];
+
+    const publicContentPatterns = [
+        /^\/articles(\/.*)?$/,
+        /^\/authors(\/.*)?$/,
+        /^\/resources(\/.*)?$/,
+    ];
+
+    return (
+        publicContentRoutes.includes(route.path) ||
+        publicContentPatterns.some(pattern => pattern.test(route.path))
+    );
+});
 // Use a non-reactive value to avoid SSR/client mismatch at year boundaries
 const currentYear = new Date().getFullYear();
 function scrollToTop(): void {
@@ -156,7 +178,6 @@ onMounted(() => {
                          <div class="text-md leading-relaxed font-bold">
                             Built by a global team, proudly headquartered in Pakistan. We are on a mission to democratize data analytics and empower businesses worldwide with actionable insights.
                          </div>
-                         <!-- PeerPush badge temporarily disabled while peerpush.com is down; re-enable when live.
                          <div v-if="showPeerPushBadge" class="mt-4">
                             <a href="https://peerpush.com/p/data-research-analysis" target="_blank" rel="noopener">
                                 <img
@@ -166,7 +187,6 @@ onMounted(() => {
                                 />
                             </a>
                          </div>
-                         -->
                     </div>
                 </div>
 
