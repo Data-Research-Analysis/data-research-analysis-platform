@@ -12,7 +12,7 @@ Adopt the Juma.ai pricing philosophy:
 
 - **One product. Zero feature gates.** Advanced tools (data models, dashboards, reports, AI insights) are available on every plan, including Free. Free vs paid differ only by credit volume.
 - **Unlimited seats on every plan.** Credits are pooled at the workspace (org) level. No per-seat pricing.
-- **Free tier** = monthly credit grant (500 credits) so the guest-plan funnel and first plan build (500 cr) still work.
+- **Free tier** = monthly credit grant (600 credits) so the guest-plan funnel and first plan build (500 cr) still work.
 - **Pro** = one card with a credit-volume slider (5,000 → 100,000 credits/month), plus top-up packs and auto-recharge.
 - **Only successful runs charge.** Failed AI runs consume 0 credits.
 - **Data allowance scales with credit volume** (rows), and sync/refresh cadence scales with plan size. These are capacity allowances, not feature gates.
@@ -64,7 +64,7 @@ Banding rule (only where cost scales with data): model analysis, attribution, an
 
 | Position | Monthly credits | Data allowance (rows) | Sync cadence |
 |---|---|---|---|
-| Free | 500 | ~100k | daily |
+| Free | 600 | ~100k | daily |
 | Pro 5k | 5,000 | ~1M | daily |
 | Pro 10k | 10,000 | ~2M | daily |
 | Pro 25k | 25,000 | ~5M | hourly |
@@ -101,7 +101,7 @@ Tool: `backend/scripts/credit-price-calibration.ts` (npm run `calibrate:credits`
 
 Notes:
 
-- **`plan_build` 150 → 500 is the single biggest change.** The provisional 150 cr ($1.50) was *below* the observed P90 cost ($1.64) — the flagship action was mispriced. At 500 cr (~$5.00) an agency doing 5–20 builds/month lands at 2,500–10,000 cr → Pro 5k–10k, inside the target band. Guest funnel preserved: the Free grant rises to 500 cr (exactly one build + light usage).
+- **`plan_build` 150 → 500 is the single biggest change.** The provisional 150 cr ($1.50) was *below* the observed P90 cost ($1.64) — the flagship action was mispriced. At 500 cr (~$5.00) an agency doing 5–20 builds/month lands at 2,500–10,000 cr → Pro 5k–10k, inside the target band. Guest funnel preserved: the Free grant is 600 cr (one build + light usage).
 - **`search_grounding` 3 → 1.** Observed cost is ~$0.001–0.004/call; 1 cr ($0.01) is ≥ ×2.4 of the max observed cost.
 - **Banding:** no data yet for `data_model_analysis` / `attribution` / AI report gen — provisional band tables stand until those features log volume. The script supports `--bands` (token-banded P90, a proxy for row/event size) and showed a 1.9× spread between smallest and largest plan builds, confirming fixed-price + reserve/release is the right shape for plan builds.
 - **Org economics:** the one active org spent $4.76 over 5 days (~$28.5/mo raw AI cost). At the locked prices with ×3–5 margin that is ~$86–143/mo credit value (≈ 8.6k–14.3k credits) → Pro 10k–25k. Consistent with the target.
@@ -111,7 +111,7 @@ Phase 0 decisions (locked):
 - **Pro monthly credits roll over** (Juma parity). Purchased packs roll over permanently. Free grant resets monthly and does not roll over.
 - **Credit packs:** 1,000 cr / $9, 5,000 cr / $40, 10,000 cr / $70 (≈ $0.009/credit, in line with the $0.0098 Juma reference).
 - **Auto-recharge default:** threshold = 25% of the monthly credit volume (min 250 cr), recharge to full volume using the smallest pack by default; user-editable threshold + pack.
-- **Free grant:** 500 cr/month (one plan build + light usage; covers guest funnel).
+- **Free grant:** 600 cr/month (one plan build + light usage; covers guest funnel).
 - Re-run calibration monthly; hold prices for the first 60–90 days regardless of minor shifts.
 
 ---
@@ -232,7 +232,7 @@ Modify existing:
 - Publish the per-action credit table (§1.1) with "estimates depend on data size" disclaimers.
 - Messaging: "Everything included. Unlimited seats. Pay for work done. Only successful runs charge. Credits are shared across your workspace."
 - Remove the compare-all-features tier matrix; replace with "what costs credits" section.
-- Free: "500 free credits every month, no card required" + keep the guest-plan CTA.
+- Free: "600 free credits every month, no card required" + keep the guest-plan CTA.
 
 ### 6.2 Billing page (`frontend/pages/billing/index.vue`)
 

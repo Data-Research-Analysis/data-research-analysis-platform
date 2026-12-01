@@ -25,12 +25,12 @@ The product has three commercial positions: **Free**, **Pro**, and **Enterprise*
 
 | Plan | Monthly credits | Price | Rollover | Data rows / model | Packs | Auto-recharge |
 |---|---:|---|---|---|---|---|
-| Free | 500 | $0 | No | 50,000 | No | No |
+| Free | 600 | $0 | No | 50,000 | No | No |
 | Pro | 5,000–100,000 (5,000-credit steps) | $9.80 per 1,000 credits/month; $94.80 per 1,000 credits/year annual ($7.90/month equivalent) | Yes | 5,000,000 | Yes | Yes |
 | Enterprise | Admin-managed | Custom contract | Yes | Unlimited | Yes | Yes |
 
 - Pro entry price is **$49/month for 5,000 credits** (annual **$474/year** for 5,000 credits). The checkout accepts a `credits` value from 5,000 to 100,000 in 5,000-credit increments.
-- New Free workspaces receive a one-time **500-credit onboarding bonus**, so month one has 1,000 credits (500 grant + 500 bonus). The bonus is a separate ledger type and survives the Free monthly reset.
+- New Free workspaces receive a one-time **500-credit onboarding bonus**, so month one has 1,100 credits (600 grant + 500 bonus). The bonus is a separate ledger type and survives the Free monthly reset.
 - Free monthly credits do **not** roll over. Pro monthly credits roll over; pack credits never expire.
 - Packs are one-time Paddle prices: **$9 / 1,000**, **$40 / 5,000**, and **$70 / 10,000**. Packs are Pro-only; pack credits remain usable after a downgrade, including on Free, but Free workspaces cannot buy new packs.
 - The only remaining capacity guardrails are the **data-row allowance** (`max_rows_per_data_model`), the **credit balance/spend cap**, and **RBAC**. Project, channel, data-model, dashboard, AI-generation, plan-build, and seat quotas are not tier-gated.

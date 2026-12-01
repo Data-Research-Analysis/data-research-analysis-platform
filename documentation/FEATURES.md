@@ -53,7 +53,7 @@ The features that have been marked as checked have been implemented, while those
 
 ### Billing, Credits & Subscriptions
 - [x] **Credit-Based Plans** — Free, Pro, Enterprise; every feature is available on every plan, seats are unlimited, and credits are pooled at the organization level
-  - [x] Free — $0, 500 credits/month, 500 one-time onboarding bonus in month one, 50k data rows per model, no rollover, cannot buy packs or use auto-recharge
+  - [x] Free — $0, 600 credits/month, 500 one-time onboarding bonus in month one (1,100 credits in month one), 50k data rows per model, no rollover, cannot buy packs or use auto-recharge
   - [x] Pro — $49–$980/mo or $474–$9,480/yr for 5,000–100,000 credits in 5,000-credit steps ($9.80 per 1,000 monthly; $94.80 per 1,000/year annual, $7.90/month equivalent); monthly credits roll over
   - [x] Enterprise — custom contract, admin-managed credit allowance, unlimited data rows, rollover, SSO/SLA
 - [x] **Credit Wallet & Ledger** — organization-scoped wallet, immutable ledger, reserve/settle/release for multi-step actions, idempotent Paddle reconciliation
