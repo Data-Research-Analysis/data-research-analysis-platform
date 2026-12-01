@@ -123,7 +123,7 @@ See [05 — Billing & Subscriptions](architecture/05-billing-subscription.md).
 See [07 — Integrations](architecture/07-integrations.md).
 
 - **Shared Google OAuth**: scopes per service (analytics/dfp/adwords), encrypted Redis token sessions (15-min TTL), refresh on demand; documented gaps (no PKCE, unsigned state, no OAuth rate limiter, session ownership).
-- **Google Ads v25** (11 report types, MCC up to 10 clients, per-client tables, developer token optional since Sept 2026), **GA4** (6 presets), **GAM** (6 code-level report types vs 5 advertised — mismatch), **Meta v25** (10 types, `ads_read` + `business_management` only), **LinkedIn** (202601 API, 6 tables), **HubSpot** (OAuth v3, 3 tables), **Klaviyo** (API key, 3 tables).
+- **Google Ads v25** (11 report types, MCC up to 10 clients, per-client tables, developer token optional since Sept 2026), **GA4** (6 presets), **GAM** (6 report types — `revenue`, `geography`, `device`, `ad_unit`, `advertiser`, `time_series`), **Meta v25** (10 types, `ads_read` + `business_management` only), **LinkedIn** (202601 API, 6 tables), **HubSpot** (OAuth v3, 3 tables), **Klaviyo** (API key, 3 tables).
 - **Engineering**: live Postgres/MySQL/MariaDB; MongoDB import (full/incremental, adaptive batches, partial pipeline translation — `$group`/`$lookup` TODO); Excel/CSV (queue, 3 retries, 500 MB route / 50 MB validated); PDF+OCR (Ghostscript worker + Textract).
 - **Sync**: `SyncHistoryService` ledger; `SchedulerService` every minute — only GA4/GAM/Google Ads/Meta eligible; MongoDB/Excel queue jobs; Socket.IO progress channels.
 - **Gating**: LinkedIn/HubSpot/Klaviyo add+sync are admin-only (`requiresProductionAccess`); Meta is not gated.

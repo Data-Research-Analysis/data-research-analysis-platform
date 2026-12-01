@@ -155,7 +155,7 @@ The features that have been marked as checked have been implemented, while those
 ### Marketing & Advertising Connectors
 - [x] **Google Ads** — OAuth, manager/MCC support, v25 API, 11 report types (campaigns, ad groups, ads, campaign/ad-group insights, demographics, devices, geography, placements, keywords, conversion actions)
 - [x] **Google Analytics 4** — OAuth, property selection, 6 report presets (traffic, acquisition, pages, geo, device/tech, events)
-- [x] **Google Ad Manager** — OAuth, network selection, 5 advertised report types (revenue, inventory, orders/line items, geography, device/browser); 6 types are implemented in the driver (`revenue`, `geography`, `device`, `ad_unit`, `advertiser`, `time_series`), while `inventory`/`orders` currently fall back to the revenue query
+- [x] **Google Ad Manager** — OAuth, network selection, 6 report types (`revenue`, `geography`, `device`, `ad_unit`, `advertiser`, `time_series`), advertised and implemented consistently
 - [x] **Meta Ads** — OAuth, v25 API, campaigns, ad sets, ads, creatives, custom conversions, insights, ad-set/demographic/device/placement breakdowns
 - [-] **LinkedIn Ads** — OAuth, campaigns, creatives, analytics; production-gated ("coming soon" for non-admins)
 - [-] **HubSpot** — OAuth, contacts, deals, daily pipeline snapshots; production-gated

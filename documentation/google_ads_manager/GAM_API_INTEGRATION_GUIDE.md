@@ -2,7 +2,7 @@
 
 **Technical Reference for GAM Integration**
 
-> **Last reviewed:** 2026-10-22. The driver implements **6 report types** (`revenue`, `geography`, `device`, `ad_unit`, `advertiser`, `time_series`); the UI/`/report-types` endpoint advertises 5 (`revenue`, `inventory`, `orders`, `geography`, `device`). `inventory`/`orders` currently fall back to the revenue query. See [GAM_REPORT_TYPES_REFERENCE.md](GAM_REPORT_TYPES_REFERENCE.md).
+> **Last reviewed:** 2026-12-01. The driver, the UI, and `GET /report-types` all agree on the same **6 report types** (`revenue`, `geography`, `device`, `ad_unit`, `advertiser`, `time_series`). See [GAM_REPORT_TYPES_REFERENCE.md](GAM_REPORT_TYPES_REFERENCE.md).
 
 ---
 
@@ -44,7 +44,7 @@ Implemented in the driver:
 - `advertiser` — advertiser/order/line-item delivery
 - `time_series` — daily network totals
 
-Advertised by the UI/`GET /report-types`: `revenue`, `inventory`, `orders`, `geography`, `device`. `inventory` and `orders` are not separate schemas and currently run the revenue query.
+Advertised by `GET /report-types` and the UIs: the same six types — `revenue`, `geography`, `device`, `ad_unit`, `advertiser`, `time_series`.
 
 ---
 

@@ -3,8 +3,7 @@
 ## 📋 Current Implementation
 
 **Status:** ✅ Implemented  
-**Report Types (driver):** 6 — Revenue, Geography, Device, Ad Unit, Advertiser, Time Series  
-**Report Types (UI):** 5 — Revenue, Inventory, Orders, Geography, Device (Inventory/Orders map to Revenue)  
+**Report Types:** 6 — Revenue, Geography, Device, Ad Unit, Advertiser, Time Series (driver, UI and `GET /report-types` all agree)  
 **Sync Options:** Hourly, Daily, Weekly, Manual  
 **Date Range:** Optional; defaults to the last 30 days
 
@@ -84,7 +83,6 @@ Step 6: Data appears in AI Data Modeler
 
 ## ⏸️ Not in Current Release
 
-- ❌ Separate Inventory/Orders schemas (currently mapped to Revenue)
 - ❌ Pre-built GAM dashboard (use AI Data Modeler)
 - ❌ GAM-specific export panel (use platform export)
 
@@ -128,8 +126,8 @@ Step 6: Data appears in AI Data Modeler
 
 ## ❓ FAQ
 
-**Q: Why do Inventory/Orders behave like Revenue?**  
-A: They are advertised in the UI but currently run the revenue query; separate schemas are not implemented. Device, ad unit, advertiser, and time series are implemented in the driver.
+**Q: Which report types are available?**  
+A: Revenue, geography, device, ad unit, advertiser, and time series — all implemented in the driver and selectable from the connect and export UIs.
 
 **Q: Can I sync hourly?**  
 A: Yes. Hourly, daily, weekly, and manual schedules are supported; GAM is scheduler-eligible.

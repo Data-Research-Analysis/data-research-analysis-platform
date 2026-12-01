@@ -2,7 +2,7 @@
 
 **Getting Started with Google Ad Manager Integration**
 
-> **Last reviewed:** 2026-10-22. The driver implements 6 report types; the UI advertises 5 (see the report-type note in [GAM_REPORT_TYPES_REFERENCE.md](GAM_REPORT_TYPES_REFERENCE.md)).
+> **Last reviewed:** 2026-12-01. The driver, UI, and `GET /report-types` all expose the same 6 report types (see [GAM_REPORT_TYPES_REFERENCE.md](GAM_REPORT_TYPES_REFERENCE.md)).
 
 ---
 
@@ -30,8 +30,7 @@ The Google Ad Manager (GAM) integration allows you to import advertising perform
 ### Available now
 
 - ✅ OAuth 2.0 authentication and network selection
-- ✅ Report types: **revenue**, **geography**, **device**, **ad_unit**, **advertiser**, **time_series**
-- ✅ The UI also lists **inventory** and **orders**; these currently run the revenue query (known mismatch)
+- ✅ Report types: **revenue**, **geography**, **device**, **ad_unit**, **advertiser**, **time_series** (selectable in the connect and export UIs)
 - ✅ Sync frequencies: Hourly, Daily, Weekly, Manual
 - ✅ Optional date range; defaults to the last 30 days
 
@@ -110,8 +109,9 @@ This scope allows the application to:
    - ☑ Revenue
    - ☑ Geography
    - ☑ Device
-   - ☑ Inventory / Orders (currently mapped to revenue)
-   - ☑ Ad unit / Advertiser / Time series (implemented in the driver)
+   - ☑ Ad unit
+   - ☑ Advertiser
+   - ☑ Time series
 3. **Sync Frequency**: Choose how often to sync:
    - Manual: On-demand only
    - Daily: Every day at 2:00 AM
@@ -364,8 +364,8 @@ A: Yes. Hourly, daily, weekly, and manual schedules are accepted; only GA4, GAM,
 **Q: Can I set a custom date range?**  
 A: Yes. Start/end dates are optional and default to the last 30 days.
 
-**Q: Why do Inventory and Orders behave like Revenue?**  
-A: They are advertised in the UI but the driver does not have separate inventory/order queries yet; both currently run the revenue query. Device, ad unit, advertiser, and time-series queries are implemented in the driver.
+**Q: Which report types are available?**  
+A: Revenue, geography, device, ad unit, advertiser, and time series — all implemented in the driver and selectable from the connect and export UIs.
 
 **Q: Where is the admin dashboard?**  
 A: There is no pre-built dashboard. Use AI Data Modeler to create custom dashboards tailored to your needs.

@@ -1,6 +1,6 @@
 # Google Ad Manager Report Types Reference
 
-> **Last reviewed:** 2026-10-22 against `GAMReportType` (`backend/src/types/IGoogleAdManager.ts`) and `GoogleAdManagerDriver.ensureTablesExist()`.
+> **Last reviewed:** 2026-12-01 against `GAMReportType` (`backend/src/types/IGoogleAdManager.ts`) and `GoogleAdManagerDriver.ensureTablesExist()`.
 
 ## Overview
 
@@ -12,18 +12,9 @@ dra_google_ad_manager."ds{dataSourceId}_{md5[:8]}"
 
 The logical report type is shown in `dra_table_metadata`.
 
-## Important: advertised vs implemented report types
+## Report types
 
-| Surface | Values |
-|---|---|
-| UI / `GET /google-ad-manager/report-types` advertises **5** | `revenue`, `inventory`, `orders`, `geography`, `device` |
-| Driver implements **6** | `revenue`, `geography`, `device`, `ad_unit`, `advertiser`, `time_series` |
-
-Consequences:
-
-- `inventory` and `orders` are advertised but **fall back to the revenue query** (they do not produce inventory/order-specific schemas).
-- `ad_unit`, `advertiser`, and `time_series` are implemented but **not selectable from the advertised list**.
-- This mismatch is a known defect recorded in [architecture/07-integrations.md](../architecture/07-integrations.md).
+All surfaces agree on the same **6** report types: `revenue`, `geography`, `device`, `ad_unit`, `advertiser`, `time_series`. These are implemented by the driver (`GAMReportType`), advertised by `GET /google-ad-manager/report-types`, and offered in the connect and export UIs. (Previously the endpoint and export UI advertised `inventory`/`orders`, which were never implemented and fell back to the revenue query; that mismatch was resolved on 2026-12-01.)
 
 ## Implemented report types
 

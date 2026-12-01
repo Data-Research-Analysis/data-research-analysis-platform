@@ -2,7 +2,7 @@
 
 **Solving Common Issues with GAM Integration**
 
-> **Last reviewed:** 2026-10-22. The driver implements 6 report types; the UI advertises 5. See [GAM_REPORT_TYPES_REFERENCE.md](GAM_REPORT_TYPES_REFERENCE.md).
+> **Last reviewed:** 2026-12-01. The driver, the UI, and `GET /report-types` all expose the same 6 report types. See [GAM_REPORT_TYPES_REFERENCE.md](GAM_REPORT_TYPES_REFERENCE.md).
 
 ---
 
@@ -203,8 +203,7 @@
    - Confirm data exists in GAM
 
 3. **Check Report Types**
-   - Implemented: revenue, geography, device, ad_unit, advertiser, time_series
-   - inventory/orders are advertised but run the revenue query
+   - Available: revenue, geography, device, ad_unit, advertiser, time_series
    - See "Feature Availability" below
 
 4. **Review Sync History**
@@ -278,12 +277,7 @@
 - Optional custom date ranges (default: last 30 days)
 - OAuth authentication and network selection
 
-**⚠️ Advertised but mapped to Revenue**:
-- Inventory Performance
-- Orders & Line Items
-
 **❌ Not implemented**:
-- Separate inventory/order schemas
 - Pre-built GAM dashboards (use AI Data Modeler)
 - GAM-specific export panel (use platform export)
 
@@ -301,9 +295,9 @@
 
 ---
 
-### Problem: "Where are Inventory/Orders/Device reports?"
+### Problem: "Where are the Device / Ad Unit / Advertiser reports?"
 
-**Answer**: Device, ad unit, advertiser, and time-series reports are implemented in the driver. Inventory and Orders are advertised in the UI but currently run the revenue query; they do not have separate schemas yet.
+**Answer**: Device, ad unit, advertiser, and time-series reports are implemented in the driver and are all selectable from the connect and export UIs (alongside revenue and geography).
 
 ## Best Practices to Avoid Issues
 

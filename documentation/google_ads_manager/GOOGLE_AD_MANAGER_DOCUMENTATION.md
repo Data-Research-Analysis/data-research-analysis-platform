@@ -153,7 +153,7 @@ DataSourceProcessor.syncGoogleAdManagerDataSource()
               ↓
 GoogleAdManagerDriver.syncToDatabase()
               ↓
-FOR EACH report type (revenue, geography):
+FOR EACH report type (revenue, geography, device, ad_unit, advertiser, time_series):
     GoogleAdManagerService.buildReportQuery()
               ↓
     GoogleAdManagerService.runReport()
@@ -279,7 +279,7 @@ const success = await gam.syncNow(dataSourceId);
 5. `advertiser` — advertiser/order/line-item delivery
 6. `time_series` — daily network totals
 
-The UI advertises `revenue`, `inventory`, `orders`, `geography`, `device`; `inventory`/`orders` currently run the revenue query. See [GAM_REPORT_TYPES_REFERENCE.md](GAM_REPORT_TYPES_REFERENCE.md).
+The driver, the UI, and `GET /report-types` all expose the same six types. See [GAM_REPORT_TYPES_REFERENCE.md](GAM_REPORT_TYPES_REFERENCE.md).
 
 **Rate Limiting**:
 - `RateLimiterRegistry.createForGAM()` token bucket: 10 requests/minute, burst 20, ≥100 ms spacing
