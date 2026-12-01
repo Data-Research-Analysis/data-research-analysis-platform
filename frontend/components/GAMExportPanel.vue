@@ -30,10 +30,11 @@
                         class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     >
                         <option value="revenue">Revenue</option>
-                        <option value="inventory">Inventory</option>
-                        <option value="orders">Orders</option>
                         <option value="geography">Geography</option>
                         <option value="device">Device</option>
+                        <option value="ad_unit">Ad Unit</option>
+                        <option value="advertiser">Advertiser</option>
+                        <option value="time_series">Daily Aggregates</option>
                     </select>
                 </div>
 
