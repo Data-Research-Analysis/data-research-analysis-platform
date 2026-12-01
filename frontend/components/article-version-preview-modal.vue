@@ -57,7 +57,7 @@ function formatDate(dateString: string | null | undefined): string {
 
                 <!-- Rendered HTML content -->
                 <div
-                    class="prose prose-sm sm:prose-base max-w-none text-gray-700"
+                    class="article-content prose prose-sm sm:prose-base max-w-none text-gray-700"
                     v-html="version.content"
                 ></div>
             </div>

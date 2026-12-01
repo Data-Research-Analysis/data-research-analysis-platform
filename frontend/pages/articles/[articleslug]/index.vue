@@ -378,7 +378,7 @@ useHead({
                         </div>
                     </div>
                 </header>
-                <div class="prose prose-lg max-w-none" itemprop="articleBody" v-html="articleBody"></div>
+                <div class="article-content prose prose-lg max-w-none" itemprop="articleBody" v-html="articleBody"></div>
 
                 <!-- Author bio -->
                 <section v-if="author" class="mt-10 pt-6 border-t border-gray-200">
