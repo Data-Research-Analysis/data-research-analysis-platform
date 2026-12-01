@@ -72,6 +72,18 @@
 }
 
 /*
+ * Article body: allow long unbroken tokens (e.g. source URLs used as link
+ * text) to wrap instead of overflowing the bordered/padded card. Inherited by
+ * all descendants, and `anywhere` also reduces intrinsic min-content width so
+ * the flex child can shrink below its content.
+ */
+.article-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/*
  * Global print rules that cannot be expressed as utilities: @page sizing,
  * the document background, and embedded iframe constraints.
  */
