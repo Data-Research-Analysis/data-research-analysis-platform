@@ -1696,7 +1696,7 @@ export class SubscriptionProcessor {
             }
 
             // Policy: monthly allowances do not carry over to FREE. Expire the
-            // unused Pro monthly pool and apply the Free 500-credit allowance
+            // unused Pro monthly pool and apply the Free 600-credit allowance
             // now; pack credits are preserved by the wallet service.
             try {
                 await CreditWalletService.getInstance().grantMonthly(subscription.organization_id);

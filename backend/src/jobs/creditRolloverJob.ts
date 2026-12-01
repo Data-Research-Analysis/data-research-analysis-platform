@@ -10,7 +10,7 @@ import { registerCronTask } from './cronRegistry.js';
  * Runs daily just after midnight UTC. `grantMonthly` is idempotent per UTC
  * month, so the first run of a new month grants the allowance for every org and
  * later runs are no-ops. This covers:
- *  - Free orgs (500 cr/month, non-rollover — unused monthly credits expire)
+ *  - Free orgs (600 cr/month, non-rollover — unused monthly credits expire)
  *  - monthly Pro subscriptions whose Paddle renewal webhook may arrive later
  *  - annual Pro subscriptions, which only receive a webhook once a year
  *  - rollover plans (Pro), whose unused monthly credits carry over

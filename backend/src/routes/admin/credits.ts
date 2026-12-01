@@ -76,7 +76,7 @@ router.get('/overview', async (req: Request, res: Response) => {
                 balance_credits: Number(w?.balance_credits ?? 0),
                 rollover_balance: Number(w?.rollover_balance ?? 0),
                 monthly_credits_remaining: Number(w?.monthly_credits_remaining ?? 0),
-                monthly_grant_amount: Number(w?.monthly_grant_amount ?? 500),
+                monthly_grant_amount: Number(w?.monthly_grant_amount ?? 600),
                 monthly_credits_granted_at: w?.monthly_credits_granted_at ?? null,
                 auto_recharge_threshold:
                     w?.auto_recharge_threshold !== null && w?.auto_recharge_threshold !== undefined
