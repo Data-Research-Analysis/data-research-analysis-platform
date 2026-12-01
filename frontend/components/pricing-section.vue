@@ -91,7 +91,7 @@ const faqs = [
     },
     {
         q: 'What happens when I run out of credits?',
-        a: 'Actions pause until you top up. Any workspace — including Free — can buy credit packs ($9 / $40 / $70) that never expire, and Pro can also increase its monthly credits. You are never billed for a failed action.',
+        a: 'Actions pause until you top up. Credit packs ($9 / $40 / $70, never expiring) are a Pro top-up, and Pro can also increase its monthly credits. Upgrade to Pro to keep going without waiting for the monthly reset. You are never billed for a failed action.',
     },
     {
         q: 'Do credits roll over?',
@@ -306,7 +306,7 @@ const handleCTAClick = async (plan: 'free' | 'pro') => {
                         </li>
                         <li class="flex items-start gap-2">
                             <font-awesome-icon :icon="['fas', 'check']" class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                            <span class="text-sm text-gray-700">Top up anytime with credit packs that never expire</span>
+                            <span class="text-sm text-gray-700">Need more? Upgrade to Pro for larger monthly credits and top-up packs</span>
                         </li>
                     </ul>
                     <div class="mt-auto">

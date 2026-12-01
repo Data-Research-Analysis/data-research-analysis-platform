@@ -37,7 +37,7 @@ export const HOME_FAQ_DATA: HomeFaqItem[] = [
     },
     {
         question: 'What happens when I run out of credits?',
-        answer: 'AI-powered actions pause until you top up. Any workspace — including Free — can buy credit packs ($9 / $40 / $70) that never expire, and Pro can also increase its monthly credits. You are never billed for a failed action.'
+        answer: 'AI-powered actions pause until you top up. Credit packs ($9 / $40 / $70, never expiring) are a Pro top-up, and Pro can also increase its monthly credits. Upgrade to Pro to keep going without waiting for the monthly reset. You are never billed for a failed action.'
     },
     {
         question: 'Do credits roll over?',
@@ -65,7 +65,7 @@ export const HOME_FAQ_DATA: HomeFaqItem[] = [
     },
     {
         question: 'How much does Data Research Analysis cost?',
-        answer: 'Pricing is credits-based and every plan includes every feature — features are not gated by tier. Free includes 600 credits every month, plus a one-time 500-credit onboarding bonus in month one. Pro starts at 5,000 credits for $49/month billed monthly, or $39.50/month billed annually (about 20% off), with credits rolling over month to month. Credit packs ($9 / $40 / $70) never expire and are available on every plan. Enterprise is custom priced for volume, onboarding, SSO, and SLAs. Credits are only consumed by AI-powered actions — data syncs, viewing, and manual work are always free.'
+        answer: 'Pricing is credits-based and every plan includes every feature — features are not gated by tier. Free includes 600 credits every month, plus a one-time 500-credit onboarding bonus in month one. Pro starts at 5,000 credits for $49/month billed monthly, or $39.50/month billed annually (about 20% off), with credits rolling over month to month. Credit packs ($9 / $40 / $70) never expire and are available on Pro. Enterprise is custom priced for volume, onboarding, SSO, and SLAs. Credits are only consumed by AI-powered actions — data syncs, viewing, and manual work are always free.'
     },
     {
         question: 'Can I change my plan or cancel?',
