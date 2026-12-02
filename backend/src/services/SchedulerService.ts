@@ -269,6 +269,11 @@ export class SchedulerService {
                 (dataSource as any).sync_schedule_time
             );
 
+            if (isNaN(nextRun.getTime())) {
+                console.error(`[Scheduler] Computed an invalid next sync time for ${dataSource.name}; leaving next_scheduled_sync unchanged`);
+                return;
+            }
+
             await db
                 .getRepository(DRADataSource)
                 .createQueryBuilder()
@@ -290,8 +295,18 @@ export class SchedulerService {
     /**
      * Calculate the next run time based on schedule frequency
      */
-    private calculateNextRun(schedule: string, scheduleTime?: Date | string): Date {
+    private calculateNextRun(schedule: string, scheduleTime?: Date | string | null): Date {
         const now = new Date();
+        const timeOfDay = this.parseScheduleTime(scheduleTime);
+
+        const setTimeOfDay = (target: Date): Date => {
+            if (timeOfDay) {
+                target.setHours(timeOfDay.hours, timeOfDay.minutes, 0, 0);
+            } else {
+                target.setHours(0, 0, 0, 0);
+            }
+            return target;
+        };
 
         switch (schedule) {
             case 'hourly':
@@ -302,54 +317,64 @@ export class SchedulerService {
                 // Next day at specified time (or midnight if no time specified)
                 const nextRun = new Date(now);
                 nextRun.setDate(nextRun.getDate() + 1);
-
-                if (scheduleTime) {
-                    const time = typeof scheduleTime === 'string' ? new Date(scheduleTime) : scheduleTime;
-                    nextRun.setHours(time.getHours(), time.getMinutes(), 0, 0);
-                } else {
-                    nextRun.setHours(0, 0, 0, 0);
-                }
-
-                return nextRun;
+                return setTimeOfDay(nextRun);
             }
 
             case 'weekly': {
                 // Next week same day at specified time
                 const nextRun = new Date(now);
                 nextRun.setDate(nextRun.getDate() + 7);
-
-                if (scheduleTime) {
-                    const time = typeof scheduleTime === 'string' ? new Date(scheduleTime) : scheduleTime;
-                    nextRun.setHours(time.getHours(), time.getMinutes(), 0, 0);
-                } else {
-                    nextRun.setHours(0, 0, 0, 0);
-                }
-
-                return nextRun;
+                return setTimeOfDay(nextRun);
             }
 
             case 'monthly': {
                 // Next month same date at specified time
                 const nextRun = new Date(now);
                 nextRun.setMonth(nextRun.getMonth() + 1);
-
-                if (scheduleTime) {
-                    const time = typeof scheduleTime === 'string' ? new Date(scheduleTime) : scheduleTime;
-                    nextRun.setHours(time.getHours(), time.getMinutes(), 0, 0);
-                } else {
-                    nextRun.setHours(0, 0, 0, 0);
-                }
-
-                return nextRun;
+                return setTimeOfDay(nextRun);
             }
 
-            default:
+            default: {
                 // Default to daily if unknown schedule
                 const nextRun = new Date(now);
                 nextRun.setDate(nextRun.getDate() + 1);
                 nextRun.setHours(0, 0, 0, 0);
                 return nextRun;
+            }
         }
+    }
+
+    /**
+     * Parse a configured schedule time into hours/minutes.
+     *
+     * `sync_schedule_time` is a Postgres `time` column and the driver returns it
+     * as a string ("HH:MM:SS" or "HH:MM"). Passing that string straight to
+     * `new Date()` produces an Invalid Date, which previously left
+     * `next_scheduled_sync` stuck in the past so the scheduler re-ran the sync
+     * every minute. Handle both string and Date inputs safely.
+     */
+    private parseScheduleTime(scheduleTime?: Date | string | null): { hours: number; minutes: number } | null {
+        if (!scheduleTime) {
+            return null;
+        }
+
+        if (scheduleTime instanceof Date) {
+            if (isNaN(scheduleTime.getTime())) {
+                return null;
+            }
+            return { hours: scheduleTime.getHours(), minutes: scheduleTime.getMinutes() };
+        }
+
+        const match = String(scheduleTime).match(/^(\d{1,2}):(\d{2})/);
+        if (match) {
+            const hours = parseInt(match[1], 10);
+            const minutes = parseInt(match[2], 10);
+            if (hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59) {
+                return { hours, minutes };
+            }
+        }
+
+        return null;
     }
 
     /**
