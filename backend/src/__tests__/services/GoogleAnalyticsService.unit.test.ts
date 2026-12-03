@@ -50,9 +50,13 @@ describe('GoogleAnalyticsService', () => {
             for (const key of GA4_REPORT_TYPES) {
                 const preset = presets[key];
                 expect(preset.logicalTableName).toBe(key);
-                expect(preset.dimensions.length).toBeGreaterThan(0);
-                expect(preset.metrics.length).toBeGreaterThan(0);
                 expect(preset.dateRangeDays).toBeGreaterThan(0);
+                // `search_queries` is sourced from the Search Console API, not
+                // the GA4 Data API, so it declares no dimensions/metrics.
+                if (key !== 'search_queries') {
+                    expect(preset.dimensions.length).toBeGreaterThan(0);
+                    expect(preset.metrics.length).toBeGreaterThan(0);
+                }
             }
         });
 

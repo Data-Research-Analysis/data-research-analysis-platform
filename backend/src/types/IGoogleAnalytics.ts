@@ -42,6 +42,10 @@ export const GA4_REPORT_TYPES = [
     'first_user_source_medium',
     'landing_pages',
     'search_console',
+    // Organic Google Search *query* rows. Unlike the other reports this one is
+    // sourced from the Search Console API (the GA4 Data API has no query
+    // dimension); it is synced by the same GA4 connection/scheduler.
+    'search_queries',
     'ecommerce',
     'revenue',
     // combined session grain (source + medium + channel + device + country +

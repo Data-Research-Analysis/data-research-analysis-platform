@@ -3,6 +3,7 @@ import { IAPIDriver } from '../interfaces/IAPIDriver.js';
 import { IAPIConnectionDetails } from '../types/IAPIConnectionDetails.js';
 import { GoogleAnalyticsService } from '../services/GoogleAnalyticsService.js';
 import { GoogleOAuthService } from '../services/GoogleOAuthService.js';
+import { GoogleSearchConsoleService } from '../services/GoogleSearchConsoleService.js';
 import { TableMetadataService } from '../services/TableMetadataService.js';
 import { SyncHistoryService } from '../services/SyncHistoryService.js';
 import { SyncType } from '../entities/SyncHistory.js';
@@ -786,9 +787,14 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
                                 event_count INTEGER,
                                 total_revenue DECIMAL(15,2),
                                 user_engagement_duration BIGINT,
+                                total_ad_revenue DECIMAL(15,2),
                                 synced_at TIMESTAMP DEFAULT NOW()
                             )
                         `);
+                        // `total_ad_revenue` was added after the table shipped;
+                        // add it in place so the existing rows are not dropped
+                        // while the column is introduced.
+                        await manager.query(`ALTER TABLE ${full} ADD COLUMN IF NOT EXISTS total_ad_revenue DECIMAL(15,2)`);
                         await manager.query(`CREATE INDEX IF NOT EXISTS idx_${tableName}_date ON ${full}(date)`);
                         await manager.query(`CREATE INDEX IF NOT EXISTS idx_${tableName}_source ON ${full}(session_source)`);
                         await manager.query(`CREATE INDEX IF NOT EXISTS idx_${tableName}_medium ON ${full}(session_medium)`);
@@ -825,9 +831,38 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
                             event_count: toNumber(row.eventCount),
                             total_revenue: toNumber(row.totalRevenue),
                             user_engagement_duration: toNumber(row.userEngagementDuration),
+                            total_ad_revenue: toNumber(row.totalAdRevenue),
                             synced_at: new Date(),
                         };
                     },
+                };
+            case 'search_queries':
+                // Populated from the Search Console API, not the GA4 Data API;
+                // see `syncSearchQueries`. The transform is unused for this
+                // report type but required by the config contract.
+                return {
+                    conflictKeys: ['row_key'],
+                    createTable: async (manager, schemaName, tableName) => {
+                        const full = this.fullTableName(schemaName, tableName);
+                        await manager.query(`
+                            CREATE TABLE IF NOT EXISTS ${full} (
+                                id SERIAL PRIMARY KEY,
+                                row_key VARCHAR(32) NOT NULL UNIQUE,
+                                query TEXT,
+                                clicks INTEGER,
+                                impressions INTEGER,
+                                ctr DECIMAL(10,4),
+                                average_position DECIMAL(10,2),
+                                synced_at TIMESTAMP DEFAULT NOW()
+                            )
+                        `);
+                        // Search Console queries are not length-bounded; widen the
+                        // column in place for tables created with the earlier
+                        // VARCHAR(1024) definition.
+                        await manager.query(`ALTER TABLE ${full} ALTER COLUMN query TYPE TEXT`);
+                        await manager.query(`CREATE INDEX IF NOT EXISTS idx_${tableName}_query ON ${full}(query)`);
+                    },
+                    transform: (row: any) => row,
                 };
             default:
                 throw new Error(`Unsupported GA4 report type: ${String(syncType)}`);
@@ -946,6 +981,12 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
             tableType: 'google_analytics',
         });
 
+        // Search Console query rows are sourced from the Search Console API,
+        // not the GA4 Data API reports, so they take a separate path.
+        if (syncType === 'search_queries') {
+            return this.syncSearchQueries(manager, connectionDetails, physicalTableName, propertyId);
+        }
+
         console.log(`📊 Syncing ${syncType} report (${preset.name})...`);
 
         // The connection-time ingestion window wins when set; otherwise fall
@@ -988,6 +1029,66 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
 
         console.log(`✅ Synced ${rows.length} rows to ${syncType} (${physicalTableName})`);
         return rows.length;
+    }
+
+    /**
+     * Sync the organic Google Search query report from the Search Console API.
+     * The GA4 property is matched to one of the account's Search Console sites;
+     * when no site matches (or the connection predates the bundled
+     * `webmasters.readonly` scope) the report is skipped without failing the
+     * rest of the sync.
+     */
+    private async syncSearchQueries(
+        manager: any,
+        connectionDetails: IAPIConnectionDetails,
+        physicalTableName: string,
+        propertyId: string,
+    ): Promise<number> {
+        const searchConsole = GoogleSearchConsoleService.getInstance();
+
+        const siteUrl = await searchConsole.resolveSiteUrl(connectionDetails, propertyId);
+        if (!siteUrl) {
+            console.log('   search_queries: no matching Search Console property; skipping');
+            return 0;
+        }
+
+        const apiConfig = connectionDetails.api_config;
+        const windowDays = GoogleSearchConsoleService.clampLookbackDays(
+            apiConfig?.sync_window_days || 90,
+        );
+        const endDate = apiConfig?.end_date
+            || new Date().toISOString().slice(0, 10);
+        const startDate = apiConfig?.start_date
+            || new Date(Date.now() - windowDays * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+        const gscRows = await RetryHandler.execute(
+            () => searchConsole.queryByQuery(connectionDetails, siteUrl, startDate, endDate),
+            RetryHandler.getRecommendedConfig('rate_limit'),
+        );
+
+        if (!gscRows.success || !gscRows.data) {
+            throw gscRows.error || new Error('Failed to fetch Search Console queries');
+        }
+        if (gscRows.data.length === 0) {
+            console.log('   search_queries: no rows returned');
+            return 0;
+        }
+
+        const transformed = gscRows.data.map((row) => ({
+            row_key: this.rowKey(row.query),
+            query: row.query,
+            clicks: row.clicks,
+            impressions: row.impressions,
+            ctr: row.ctr,
+            average_position: row.position,
+            synced_at: new Date(),
+        }));
+
+        const fullTable = this.fullTableName(GA_SCHEMA, physicalTableName);
+        await this.batchUpsert(manager, fullTable, transformed, ['row_key']);
+
+        console.log(`✅ Synced ${transformed.length} rows to search_queries (${physicalTableName})`);
+        return transformed.length;
     }
 
     /**
@@ -1350,6 +1451,18 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
                     { name: 'event_count', type: 'INTEGER', nullable: true },
                     { name: 'total_revenue', type: 'DECIMAL(15,2)', nullable: true },
                     { name: 'user_engagement_duration', type: 'BIGINT', nullable: true },
+                    { name: 'total_ad_revenue', type: 'DECIMAL(15,2)', nullable: true },
+                    syncedAt,
+                ];
+            case 'search_queries':
+                return [
+                    ...base,
+                    { name: 'row_key', type: 'VARCHAR(32)', nullable: false },
+                    { name: 'query', type: 'TEXT', nullable: true },
+                    { name: 'clicks', type: 'INTEGER', nullable: true },
+                    { name: 'impressions', type: 'INTEGER', nullable: true },
+                    { name: 'ctr', type: 'DECIMAL(10,4)', nullable: true },
+                    { name: 'average_position', type: 'DECIMAL(10,2)', nullable: true },
                     syncedAt,
                 ];
             default:

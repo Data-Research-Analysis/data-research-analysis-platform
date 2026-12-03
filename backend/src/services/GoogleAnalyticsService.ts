@@ -347,6 +347,18 @@ export class GoogleAnalyticsService {
                 dateRangeDays: 90,
                 description: 'Organic Google Search clicks, impressions, CTR and average position by landing page'
             },
+            search_queries: {
+                name: 'Search Queries (Search Console)',
+                logicalTableName: 'search_queries',
+                // Sourced from the Search Console Search Analytics API, not the
+                // GA4 Data API (which has no organic query dimension). The
+                // dimensions/metrics below are unused; the driver dispatches
+                // this report to the Search Console service.
+                dimensions: [],
+                metrics: [],
+                dateRangeDays: 90,
+                description: 'Organic Google Search clicks, impressions, CTR and average position by search query'
+            },
             ecommerce: {
                 name: 'Ecommerce Items',
                 logicalTableName: 'ecommerce',
@@ -378,7 +390,7 @@ export class GoogleAnalyticsService {
                 // own `first_user_source_medium` table), which keeps the request
                 // within the limit.
                 dimensions: ['date', 'sessionSource', 'sessionMedium', 'sessionDefaultChannelGroup', 'sessionCampaignName', 'deviceCategory', 'country', 'city', 'landingPagePlusQueryString'],
-                metrics: ['sessions', 'engagedSessions', 'totalUsers', 'newUsers', 'conversions', 'eventCount', 'totalRevenue', 'userEngagementDuration'],
+                metrics: ['sessions', 'engagedSessions', 'totalUsers', 'newUsers', 'conversions', 'eventCount', 'totalRevenue', 'userEngagementDuration', 'totalAdRevenue'],
                 dateRangeDays: 90,
                 description: 'Combined session grain for source-filtered breakdowns'
             }

@@ -48,10 +48,11 @@ describe('GoogleOAuthService - OAuth Extension for GAM', () => {
             const allScopes = GoogleOAuthService.getAllGoogleScopes();
             const gaScopes = GoogleOAuthService.getGoogleAnalyticsScopes();
             const gamScopes = GoogleOAuthService.getGoogleAdManagerScopes();
+            const adsScopes = GoogleOAuthService.getGoogleAdsScopes();
             
             expect(allScopes).toBeDefined();
             expect(Array.isArray(allScopes)).toBe(true);
-            expect(allScopes.length).toBe(gaScopes.length + gamScopes.length);
+            expect(allScopes.length).toBe(gaScopes.length + gamScopes.length + adsScopes.length);
             
             // Verify all GA scopes are included
             gaScopes.forEach(scope => {

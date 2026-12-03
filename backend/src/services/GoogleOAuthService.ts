@@ -190,13 +190,20 @@ export class GoogleOAuthService {
     }
     
     /**
-     * Get Google Analytics scopes
+     * Get Google Analytics scopes.
+     *
+     * `webmasters.readonly` (Search Console) is bundled with the GA4 consent so
+     * the organic search *query* report can be pulled from the Search Console
+     * API using the same account the property is linked to. The GA4 Data API
+     * exposes the organic search metrics but no query dimension, so this is the
+     * only API that can return query-level rows.
      * @returns Array of required scopes for Google Analytics
      */
     public static getGoogleAnalyticsScopes(): string[] {
         return [
             'https://www.googleapis.com/auth/analytics.readonly',
             'https://www.googleapis.com/auth/analytics',
+            'https://www.googleapis.com/auth/webmasters.readonly',
         ];
     }
     
