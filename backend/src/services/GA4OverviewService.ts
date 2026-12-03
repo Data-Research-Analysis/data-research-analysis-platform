@@ -85,6 +85,41 @@ export interface IOrganicSearchRow {
     averagePosition: number;
 }
 
+/** One organic Google Search query, with its Search Console metrics. */
+export interface IOrganicSearchQueryRow {
+    query: string;
+    clicks: number;
+    impressions: number;
+    /** Click-through rate as a percentage (0-100). */
+    ctr: number;
+    /** Impression-weighted average position. */
+    averagePosition: number;
+}
+
+/**
+ * One "landing page + query string" row from the GA4 Google organic search
+ * traffic report: Search Console organic metrics joined with the GA4
+ * engagement metrics for the same landing page.
+ */
+export interface IOrganicSearchLandingRow {
+    landingPage: string;
+    clicks: number;
+    impressions: number;
+    /** Click-through rate as a percentage (0-100). */
+    ctr: number;
+    /** Impression-weighted average position. */
+    averagePosition: number;
+    activeUsers: number;
+    engagedSessions: number;
+    /** Percentage (0-100). */
+    engagementRate: number;
+    /** Average engagement time per active user, in seconds. */
+    avgEngagementTimePerActiveUser: number;
+    eventCount: number;
+    keyEvents: number;
+    adRevenue: number;
+}
+
 export interface IOverviewResult {
     kpis: IOverviewKpis;
     trend: IOverviewChartData;
@@ -146,6 +181,10 @@ export interface IOverviewResult {
     keyEventsByDevice: IOverviewCategoryValue[];
     organicSearchPerformance: IOrganicSearchRow[];
     organicSearchTrend: IOverviewChartData;
+    /** Organic Google Search queries (Search Console). */
+    organicSearchQueries: IOrganicSearchQueryRow[];
+    /** Landing page + query string with Search Console + GA4 metrics. */
+    organicSearchLandingPages: IOrganicSearchLandingRow[];
 }
 
 const GA_SCHEMA = 'dra_google_analytics';
@@ -318,6 +357,16 @@ export class GA4OverviewService {
         const keyEventsByDevice = new Map<string, number>();
         const organicSearch = new Map<string, { clicks: number; impressions: number; positionWeighted: number }>();
         const organicSearchByDate = new Map<string, { clicks: number; impressions: number }>();
+        const searchQueryAgg = new Map<string, { clicks: number; impressions: number; positionWeighted: number }>();
+        const landingEngagement = new Map<string, {
+            sessions: number;
+            engagedSessions: number;
+            users: number;
+            conversions: number;
+            eventCount: number;
+            engagementDuration: number;
+            adRevenue: number;
+        }>();
 
         // Kick off the exact-totals query in parallel with the synced
         // aggregation so the extra API round-trip overlaps local DB work.
@@ -400,6 +449,8 @@ export class GA4OverviewService {
             await this.aggregateDimension(manager, ds.id, 'geographic', 'country', 'conversions', keyEventsByCountry, true, start, end, bd);
             await this.aggregateDimension(manager, ds.id, 'device', 'device_category', 'conversions', keyEventsByDevice, true, start, end, bd);
             await this.aggregateOrganicSearch(manager, ds.id, start, end, organicSearch, organicSearchByDate);
+            await this.aggregateSearchQueries(manager, ds.id, searchQueryAgg);
+            await this.aggregateLandingEngagement(manager, ds.id, start, end, landingEngagement);
         }
 
         for (const v of revenueByCategory.values()) itemRevenueTotal += v;
@@ -585,6 +636,48 @@ export class GA4OverviewService {
             ],
         };
 
+        // Organic Google Search queries (Search Console). Ranked by impressions
+        // so the highest-visibility queries surface first, matching the GA4
+        // "Google organic search queries" report.
+        const organicSearchQueries: IOrganicSearchQueryRow[] = Array.from(searchQueryAgg.entries())
+            .map(([query, r]) => ({
+                query,
+                clicks: r.clicks,
+                impressions: r.impressions,
+                ctr: r.impressions > 0 ? Math.round((r.clicks / r.impressions) * 10000) / 100 : 0,
+                averagePosition: r.impressions > 0 ? Math.round((r.positionWeighted / r.impressions) * 10) / 10 : 0,
+            }))
+            .sort((a, b) => (b.impressions - a.impressions) || (b.clicks - a.clicks))
+            .slice(0, 1000);
+
+        // Landing page + query string: Search Console organic metrics joined
+        // with the GA4 engagement metrics for the same landing page.
+        const landingPageKeys = new Set<string>([...organicSearch.keys(), ...landingEngagement.keys()]);
+        const organicSearchLandingPages: IOrganicSearchLandingRow[] = Array.from(landingPageKeys)
+            .map((landingPage) => {
+                const seo = organicSearch.get(landingPage) || { clicks: 0, impressions: 0, positionWeighted: 0 };
+                const eng = landingEngagement.get(landingPage) || {
+                    sessions: 0, engagedSessions: 0, users: 0, conversions: 0,
+                    eventCount: 0, engagementDuration: 0, adRevenue: 0,
+                };
+                return {
+                    landingPage,
+                    clicks: seo.clicks,
+                    impressions: seo.impressions,
+                    ctr: seo.impressions > 0 ? Math.round((seo.clicks / seo.impressions) * 10000) / 100 : 0,
+                    averagePosition: seo.impressions > 0 ? Math.round((seo.positionWeighted / seo.impressions) * 10) / 10 : 0,
+                    activeUsers: eng.users,
+                    engagedSessions: eng.engagedSessions,
+                    engagementRate: pct(eng.engagedSessions, eng.sessions),
+                    avgEngagementTimePerActiveUser: avg(eng.engagementDuration, eng.users),
+                    eventCount: eng.eventCount,
+                    keyEvents: eng.conversions,
+                    adRevenue: Math.round(eng.adRevenue * 100) / 100,
+                };
+            })
+            .sort((a, b) => (b.clicks - a.clicks) || (b.impressions - a.impressions))
+            .slice(0, 200);
+
         return {
             kpis,
             trend: this.buildTrend(engagedTrafficOnly && breakdownAvailable ? byDate : (live ? live.byDate : byDate)),
@@ -635,6 +728,8 @@ export class GA4OverviewService {
             keyEventsByDevice: this.toSorted(keyEventsByDevice, 10),
             organicSearchPerformance,
             organicSearchTrend,
+            organicSearchQueries,
+            organicSearchLandingPages,
         };
     }
 
@@ -1582,7 +1677,7 @@ export class GA4OverviewService {
                         COALESCE(SUM(organic_google_search_clicks), 0) AS clicks,
                         COALESCE(SUM(organic_google_search_impressions), 0) AS impressions
                  FROM ${full}
-                 WHERE date BETWEEN $1 AND $2
+                 WHERE (date BETWEEN $1 AND $2 OR date IS NULL)
                  GROUP BY landing_page`,
                 [start, end],
             );
@@ -1603,7 +1698,7 @@ export class GA4OverviewService {
                 `SELECT COALESCE(landing_page, '(not set)') AS landing_page,
                         COALESCE(SUM(average_position * organic_google_search_impressions), 0) AS position_weighted
                  FROM ${full}
-                 WHERE date BETWEEN $1 AND $2
+                 WHERE (date BETWEEN $1 AND $2 OR date IS NULL)
                  GROUP BY landing_page`,
                 [start, end],
             );
@@ -1639,6 +1734,121 @@ export class GA4OverviewService {
             }
         } catch {
             // Date column not present until the next sync; no trend yet.
+        }
+    }
+
+    /**
+     * Aggregate the Search Console organic search query table (one row per
+     * query, no date grain — the Search Console API is queried over the whole
+     * window at sync time).
+     */
+    private async aggregateSearchQueries(
+        manager: any,
+        dataSourceId: number,
+        out: Map<string, { clicks: number; impressions: number; positionWeighted: number }>,
+    ): Promise<void> {
+        const physical = await this.tableMetadataService.getPhysicalTableName(manager, dataSourceId, 'search_queries');
+        if (!physical) return;
+        const full = `"${GA_SCHEMA}"."${physical}"`;
+        try {
+            const rows = await manager.query(
+                `SELECT COALESCE(query, '(not set)') AS query,
+                        COALESCE(SUM(clicks), 0) AS clicks,
+                        COALESCE(SUM(impressions), 0) AS impressions,
+                        COALESCE(SUM(average_position * impressions), 0) AS position_weighted
+                 FROM ${full}
+                 GROUP BY query`,
+            );
+            for (const row of rows || []) {
+                const key = row.query || '(not set)';
+                const cur = out.get(key) || { clicks: 0, impressions: 0, positionWeighted: 0 };
+                cur.clicks += Number(row.clicks) || 0;
+                cur.impressions += Number(row.impressions) || 0;
+                cur.positionWeighted += Number(row.position_weighted) || 0;
+                out.set(key, cur);
+            }
+        } catch (error: any) {
+            console.warn(`[GA4Overview] search queries failed for ${full}:`, error?.message);
+        }
+    }
+
+    /**
+     * Aggregate the GA4 engagement metrics for each landing page ("landing page
+     * + query string") from the combined session_breakdown table, so the GA4
+     * columns of the Google organic search traffic table can be joined onto the
+     * Search Console metrics by landing page. The engaged-traffic filter is not
+     * applied here — this mirrors GA4's own report, which shows the raw page.
+     */
+    private async aggregateLandingEngagement(
+        manager: any,
+        dataSourceId: number,
+        start: string,
+        end: string,
+        out: Map<string, {
+            sessions: number;
+            engagedSessions: number;
+            users: number;
+            conversions: number;
+            eventCount: number;
+            engagementDuration: number;
+            adRevenue: number;
+        }>,
+    ): Promise<void> {
+        const physical = await this.tableMetadataService.getPhysicalTableName(manager, dataSourceId, 'session_breakdown');
+        if (!physical) return;
+        const full = `"${GA_SCHEMA}"."${physical}"`;
+
+        const merge = (rows: any[]) => {
+            for (const row of rows || []) {
+                const key = row.landing_page || '(not set)';
+                const cur = out.get(key) || {
+                    sessions: 0, engagedSessions: 0, users: 0, conversions: 0,
+                    eventCount: 0, engagementDuration: 0, adRevenue: 0,
+                };
+                cur.sessions += Number(row.sessions) || 0;
+                cur.engagedSessions += Number(row.engaged_sessions) || 0;
+                cur.users += Number(row.total_users) || 0;
+                cur.conversions += Number(row.conversions) || 0;
+                cur.eventCount += Number(row.event_count) || 0;
+                cur.engagementDuration += Number(row.user_engagement_duration) || 0;
+                cur.adRevenue += Number(row.total_ad_revenue) || 0;
+                out.set(key, cur);
+            }
+        };
+
+        const baseSelect = `COALESCE(landing_page, '(not set)') AS landing_page,
+                        COALESCE(SUM(sessions), 0) AS sessions,
+                        COALESCE(SUM(engaged_sessions), 0) AS engaged_sessions,
+                        COALESCE(SUM(total_users), 0) AS total_users,
+                        COALESCE(SUM(conversions), 0) AS conversions,
+                        COALESCE(SUM(event_count), 0) AS event_count,
+                        COALESCE(SUM(user_engagement_duration), 0) AS user_engagement_duration`;
+
+        try {
+            const rows = await manager.query(
+                `SELECT ${baseSelect},
+                        COALESCE(SUM(total_ad_revenue), 0) AS total_ad_revenue
+                 FROM ${full}
+                 WHERE date BETWEEN $1 AND $2
+                 GROUP BY landing_page`,
+                [start, end],
+            );
+            merge(rows);
+        } catch {
+            // `total_ad_revenue` is only present after the next session_breakdown
+            // sync; fall back to the engagement metrics so the table still loads.
+            try {
+                const rows = await manager.query(
+                    `SELECT ${baseSelect}
+                     FROM ${full}
+                     WHERE date BETWEEN $1 AND $2
+                     GROUP BY landing_page`,
+                    [start, end],
+                );
+                merge(rows);
+            } catch (error: any) {
+                console.warn(`[GA4Overview] landing engagement failed for ${full}:`, error?.message);
+            }
         }
     }
 
