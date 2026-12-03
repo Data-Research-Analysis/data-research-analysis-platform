@@ -619,7 +619,17 @@ function renderSVG(chartData: any) {
       .text(props.yAxisLabel);
   }
 
-  // X axis title - conditional rendering with dynamic positioning
+  // X axis title - conditional rendering with dynamic positioning.
+  // The title is appended to the root <svg>, so it must be positioned in root
+  // coordinates. Anchor it inside the reserved bottom margin so it stays fully
+  // visible regardless of how many data points or legend rows the chart has;
+  // previously the plot-relative offset drifted with those and clipped the
+  // title at the bottom edge.
+  const xAxisTitleY = Math.min(
+    margin.top + labelPositions.xLabel.y + 12 + (props.xAxisLabelDy || 0),
+    svgHeight - 12,
+  );
+
   if (props.editableAxisLabels) {
     // Editable input
     const xInputWidth = Math.min(250, width * 0.5);
@@ -627,7 +637,7 @@ function renderSVG(chartData: any) {
     
     svg.append('foreignObject')
       .attr('x', labelPositions.xLabel.x - xInputWidth / 6)
-    .attr('y', labelPositions.xLabel.y + 40 + props.xAxisLabelDy)
+    .attr('y', xAxisTitleY - xInputHeight / 2)
     .attr('width', xInputWidth)
     .attr('height', xInputHeight)
     .append('xhtml:input')
@@ -651,10 +661,9 @@ function renderSVG(chartData: any) {
   } else {
     // Static text
     const textX = labelPositions.xLabel.x;
-    const textY = labelPositions.xLabel.y;
     svg.append('text')
       .attr('x', textX + 50)
-      .attr('y', textY + 50 + props.xAxisLabelDy)
+      .attr('y', xAxisTitleY)
       .attr('text-anchor', 'middle')
       .attr('dominant-baseline', 'middle')
       .style('font-size', '14px')
