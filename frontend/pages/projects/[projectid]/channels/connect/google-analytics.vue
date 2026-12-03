@@ -484,6 +484,7 @@ function cancel() {
                         <div class="text-sm text-gray-800">✓ Geographic Data</div>
                         <div class="text-sm text-gray-800">✓ Device & Technology</div>
                         <div class="text-sm text-gray-800">✓ Events</div>
+                        <div class="text-sm text-gray-800">✓ Search Console (Organic Search Queries)</div>
                     </div>
                 </div>
 
