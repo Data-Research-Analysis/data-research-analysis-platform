@@ -9,6 +9,7 @@ import { EDataSourceType } from "../types/EDataSourceType.js";
 import { UtilityService } from "../services/UtilityService.js";
 import { GoogleAdManagerDriver } from "../drivers/GoogleAdManagerDriver.js";
 import { NotificationHelperService } from "../services/NotificationHelperService.js";
+import { computeNextScheduledSync, SyncSchedule } from "../utils/SyncScheduleUtils.js";
 
 export class GoogleAdManagerProcessor {
     private static instance: GoogleAdManagerProcessor;
@@ -65,6 +66,17 @@ export class GoogleAdManagerProcessor {
             dataSource.organization_id = project.organization_id;
             dataSource.workspace_id = project.workspace_id;
             dataSource.created_at = new Date();
+
+            // Persist the sync frequency chosen on the connect screen into the
+            // authoritative schedule columns the scheduler and data source page
+            // read, not just connection_details.api_config.
+            const syncFrequency: SyncSchedule =
+                (connectionDetails.api_config?.sync_frequency as SyncSchedule) || 'manual';
+            dataSource.sync_schedule = syncFrequency;
+            dataSource.sync_schedule_time = null;
+            dataSource.sync_enabled = true;
+            dataSource.next_scheduled_sync = computeNextScheduledSync(syncFrequency, null);
+
             const saved = await manager.save(dataSource);
             console.log('✅ Google Ad Manager data source added successfully with ID:', saved.id);
             return resolve(saved.id);
