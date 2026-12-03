@@ -4,16 +4,18 @@
 
 ## Product
 - [Data Research Analysis](https://www.dataresearchanalysis.com/): AI paid media plan builder, plan-vs-actuals tracking, and pricing
+- [Features & Integrations](https://www.dataresearchanalysis.com/features): connect Google Ads, Meta, GA4, GAM, SQL, CSV, Excel, and PDF; build a channel-by-channel plan; prove plan vs actuals
+- [Sample Client Media Plan](https://www.dataresearchanalysis.com/sample-plan): a full illustrative client plan — research, budgets, creative, copy, tracking setup, build guide, QA, and deck
 - [Resources](https://www.dataresearchanalysis.com/resources): guides, templates, and downloads
 
+## Solutions
+- [For Agencies](https://www.dataresearchanalysis.com/agencies): per-client projects, client-ready decks, and plan-vs-actuals tracking
+- [For In-House Teams](https://www.dataresearchanalysis.com/for-in-house-teams): build your paid media plan in minutes and prove it worked
+
 ## Problem guides
-- [Connect Marketing Spend to Revenue](https://www.dataresearchanalysis.com/connect-marketing-spend-to-revenue): end the MarTech stack mess by unifying spend and revenue data
-- [Prove Marketing ROI](https://www.dataresearchanalysis.com/prove-marketing-roi): connect spend to revenue and show exactly how every dollar performs
-- [Prove ROI to Your CEO & CFO](https://www.dataresearchanalysis.com/prove-roi-to-ceo): build executive-ready reporting that reconciles with the bank account
-- [The Invisible Drain](https://www.dataresearchanalysis.com/invisible-drain): stop losing hours to manual data work and spreadsheet upkeep
-- [The Exhaustion Wall](https://www.dataresearchanalysis.com/exhaustion-wall): reduce marketing burnout caused by data drudgery
-- [Strategic Velocity](https://www.dataresearchanalysis.com/strategic-velocity): real-time marketing analytics without report lag
-- [The Technical Translation Trap](https://www.dataresearchanalysis.com/technical-translation-trap): stop being IT support for dashboards with no-code analytics
+- [Connect Marketing Spend to Revenue](https://www.dataresearchanalysis.com/connect-marketing-spend-to-revenue): end the MarTech stack mess by unifying spend and revenue, with real-time reporting that removes report lag (#reporting-lag)
+- [Prove Marketing ROI](https://www.dataresearchanalysis.com/prove-marketing-roi): connect spend to revenue and show exactly how every dollar performs, including executive-ready reporting for CEOs & CFOs that reconciles with the bank account (#ceo-cfo)
+- [Stop Manual Data Work and Team Burnout](https://www.dataresearchanalysis.com/invisible-drain): stop losing hours to manual data work and spreadsheet upkeep, and reduce marketing burnout and no-data-team drag (#burnout, #no-data-team)
 
 ## Articles
 - [Articles library](https://www.dataresearchanalysis.com/articles): in-depth articles on marketing analytics, attribution, GA4, and ROI
@@ -22,6 +24,7 @@
 - Plans: FREE ($0 — 600 credits/month plus a 500-credit onboarding bonus), PRO (from $49/month billed monthly or $39.50/month billed annually for 5,000 credits, scaling to 100,000), ENTERPRISE (custom)
 
 ## Company
+- [About](https://www.dataresearchanalysis.com/about): the team, verifications, and security practices behind Plan → Prove
 - [Enterprise contact](https://www.dataresearchanalysis.com/enterprise-contact)
 
 ## Optional
