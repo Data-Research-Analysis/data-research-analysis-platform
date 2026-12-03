@@ -125,6 +125,47 @@ const organicSearchTrend = computed(() => {
     }
 })
 
+// Organic Google Search query and landing-page tables (Search Console + GA4).
+const organicSearchQueries = computed(() => overview.value?.organicSearchQueries || [])
+const organicSearchLandingPages = computed(() => overview.value?.organicSearchLandingPages || [])
+
+const queryTotals = computed(() => {
+    const rows = organicSearchQueries.value
+    const clicks = rows.reduce((s: number, r: any) => s + (Number(r.clicks) || 0), 0)
+    const impressions = rows.reduce((s: number, r: any) => s + (Number(r.impressions) || 0), 0)
+    const weighted = rows.reduce((s: number, r: any) => s + (Number(r.averagePosition) || 0) * (Number(r.impressions) || 0), 0)
+    return {
+        clicks,
+        impressions,
+        ctr: impressions > 0 ? (clicks / impressions) * 100 : 0,
+        averagePosition: impressions > 0 ? weighted / impressions : 0,
+    }
+})
+
+const landingTotals = computed(() => {
+    const rows = organicSearchLandingPages.value
+    const sum = (key: string) => rows.reduce((s: number, r: any) => s + (Number(r[key]) || 0), 0)
+    const clicks = sum('clicks')
+    const impressions = sum('impressions')
+    const weighted = rows.reduce((s: number, r: any) => s + (Number(r.averagePosition) || 0) * (Number(r.impressions) || 0), 0)
+    const users = sum('activeUsers')
+    const sessions = rows.reduce((s: number, r: any) => s + (Number(r.engagedSessions) || 0), 0)
+    const weightedTime = rows.reduce((s: number, r: any) => s + (Number(r.avgEngagementTimePerActiveUser) || 0) * (Number(r.activeUsers) || 0), 0)
+    return {
+        clicks,
+        impressions,
+        ctr: impressions > 0 ? (clicks / impressions) * 100 : 0,
+        averagePosition: impressions > 0 ? weighted / impressions : 0,
+        activeUsers: users,
+        engagedSessions: sum('engagedSessions'),
+        engagementRate: users > 0 ? (sessions / users) * 100 : 0,
+        avgEngagementTimePerActiveUser: users > 0 ? weightedTime / users : 0,
+        eventCount: sum('eventCount'),
+        keyEvents: sum('keyEvents'),
+        adRevenue: sum('adRevenue'),
+    }
+})
+
 // Revenue/ecommerce datasets already computed by the backend but previously
 // never rendered.
 const revenueByCategory = computed(() => overview.value?.revenueByCategory || [])
@@ -142,6 +183,7 @@ const kpis = computed(() => overview.value?.kpis || null)
 const ACQUISITION_SECTIONS = [
     { id: 'traffic', label: 'Traffic & channels', icon: 'chart-line' },
     { id: 'campaigns', label: 'Campaigns & pages', icon: 'bullhorn' },
+    { id: 'search', label: 'Google search', icon: 'magnifying-glass' },
     { id: 'conversions', label: 'Conversions & revenue', icon: 'cart-shopping' },
     { id: 'audience', label: 'Audience & technology', icon: 'users' },
 ] as const
@@ -883,6 +925,113 @@ onMounted(fetchOverview)
                         </table>
                     </div>
                     <p v-else class="text-sm text-gray-400 py-6 text-center">No Search Console data</p>
+                </div>
+            </section>
+
+            <!-- ═══════════════ GOOGLE SEARCH ═══════════════ -->
+            <section v-else-if="localSection === 'search'" class="space-y-4">
+                <div>
+                    <h2 class="text-base font-semibold text-gray-900">Google search</h2>
+                    <p class="text-xs text-gray-500">Organic Google Search queries and the landing pages they bring traffic to.</p>
+                </div>
+
+                <!-- Organic Google Search queries -->
+                <div class="bg-white border border-gray-200 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-gray-700 mb-3">Organic Google Search queries</h3>
+                    <div v-if="organicSearchQueries.length" class="overflow-x-auto overflow-y-auto max-h-[32rem]">
+                        <table class="min-w-full text-sm">
+                            <thead class="sticky top-0 bg-white">
+                                <tr class="text-left text-xs text-gray-500 border-b">
+                                    <th class="py-2 pr-4">#</th>
+                                    <th class="py-2 pr-4">Query</th>
+                                    <th class="py-2 px-3 text-right">Organic Google Search clicks</th>
+                                    <th class="py-2 px-3 text-right">Organic Google Search impressions</th>
+                                    <th class="py-2 px-3 text-right">Organic Google Search click through rate</th>
+                                    <th class="py-2 pl-3 text-right">Organic Google Search average position</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b bg-gray-50 font-semibold">
+                                    <td class="py-2 pr-4"></td>
+                                    <td class="py-2 pr-4">Total</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(queryTotals.clicks) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(queryTotals.impressions) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtCtr(queryTotals.ctr) }}</td>
+                                    <td class="py-2 pl-3 text-right">{{ Number(queryTotals.averagePosition || 0).toFixed(1) }}</td>
+                                </tr>
+                                <tr v-for="(r, i) in organicSearchQueries" :key="r.query" class="border-b last:border-0">
+                                    <td class="py-2 pr-4 text-gray-500">{{ i + 1 }}</td>
+                                    <td class="py-2 pr-4 text-gray-800 max-w-md">{{ r.query }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(r.clicks) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(r.impressions) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtCtr(r.ctr) }}</td>
+                                    <td class="py-2 pl-3 text-right">{{ Number(r.averagePosition || 0).toFixed(1) }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p v-else class="text-sm text-gray-400 py-6 text-center">
+                        No Search Console query data. Reconnect Google Analytics to grant Search Console access, then run a sync.
+                    </p>
+                </div>
+
+                <!-- Landing page + query string -->
+                <div class="bg-white border border-gray-200 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-gray-700 mb-3">Landing page + query string</h3>
+                    <div v-if="organicSearchLandingPages.length" class="overflow-x-auto overflow-y-auto max-h-[32rem]">
+                        <table class="min-w-full text-sm">
+                            <thead class="sticky top-0 bg-white">
+                                <tr class="text-left text-xs text-gray-500 border-b">
+                                    <th class="py-2 pr-4">#</th>
+                                    <th class="py-2 pr-4">Landing page + query string</th>
+                                    <th class="py-2 px-3 text-right">Organic Google Search clicks</th>
+                                    <th class="py-2 px-3 text-right">Organic Google Search impressions</th>
+                                    <th class="py-2 px-3 text-right">Organic Google Search click through rate</th>
+                                    <th class="py-2 px-3 text-right">Organic Google Search average position</th>
+                                    <th class="py-2 px-3 text-right">Active users</th>
+                                    <th class="py-2 px-3 text-right">Engaged sessions</th>
+                                    <th class="py-2 px-3 text-right">Engagement rate</th>
+                                    <th class="py-2 px-3 text-right">Average engagement time per active user</th>
+                                    <th class="py-2 px-3 text-right">Event count</th>
+                                    <th class="py-2 px-3 text-right">Key events</th>
+                                    <th class="py-2 pl-3 text-right">Ad revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b bg-gray-50 font-semibold">
+                                    <td class="py-2 pr-4"></td>
+                                    <td class="py-2 pr-4">Total</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(landingTotals.clicks) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(landingTotals.impressions) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtCtr(landingTotals.ctr) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ Number(landingTotals.averagePosition || 0).toFixed(1) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(landingTotals.activeUsers) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(landingTotals.engagedSessions) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtPct(landingTotals.engagementRate) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtDuration(landingTotals.avgEngagementTimePerActiveUser) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(landingTotals.eventCount) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(landingTotals.keyEvents) }}</td>
+                                    <td class="py-2 pl-3 text-right">{{ fmtMoney(landingTotals.adRevenue) }}</td>
+                                </tr>
+                                <tr v-for="(r, i) in organicSearchLandingPages" :key="r.landingPage" class="border-b last:border-0">
+                                    <td class="py-2 pr-4 text-gray-500">{{ i + 1 }}</td>
+                                    <td class="py-2 pr-4 text-gray-800 max-w-md">{{ r.landingPage }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(r.clicks) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(r.impressions) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtCtr(r.ctr) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ Number(r.averagePosition || 0).toFixed(1) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(r.activeUsers) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(r.engagedSessions) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtPct(r.engagementRate) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtDuration(r.avgEngagementTimePerActiveUser) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(r.eventCount) }}</td>
+                                    <td class="py-2 px-3 text-right">{{ fmtNum(r.keyEvents) }}</td>
+                                    <td class="py-2 pl-3 text-right">{{ fmtMoney(r.adRevenue) }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p v-else class="text-sm text-gray-400 py-6 text-center">No Search Console landing-page data</p>
                 </div>
             </section>
 

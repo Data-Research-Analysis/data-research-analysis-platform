@@ -53,10 +53,10 @@ const ga4WindowDays = computed(() => getGa4Window());
 // Tab state — synchronised with URL hash via route watcher
 // ---------------------------------------------------------------------------
 type TabId = 'overview' | 'campaigns' | 'attribution' | 'acquisition';
-type AcquisitionSectionId = 'traffic' | 'campaigns' | 'conversions' | 'audience';
+type AcquisitionSectionId = 'traffic' | 'campaigns' | 'search' | 'conversions' | 'audience';
 
 const VALID_TABS: TabId[] = ['overview', 'campaigns', 'attribution', 'acquisition'];
-const ACQUISITION_SECTIONS: AcquisitionSectionId[] = ['traffic', 'campaigns', 'conversions', 'audience'];
+const ACQUISITION_SECTIONS: AcquisitionSectionId[] = ['traffic', 'campaigns', 'search', 'conversions', 'audience'];
 
 const activeTab = ref<TabId>('overview');
 const acquisitionSection = ref<AcquisitionSectionId>('traffic');
