@@ -27,6 +27,7 @@ import { FunnelAutoBuilderService } from "../services/FunnelAutoBuilderService.j
 import { ExcelFileService } from "../services/ExcelFileService.js";
 import { DataSourceSQLHelpers } from './helpers/DataSourceSQLHelpers.js';
 import { buildSyncWindowConfig, ISyncWindowConfig } from '../utils/SyncWindowUtils.js';
+import { computeNextScheduledSync } from '../utils/SyncScheduleUtils.js';
 export class DataSourceProcessor {
     private static instance: DataSourceProcessor;
     private notificationHelper = NotificationHelperService.getInstance();
@@ -839,7 +840,7 @@ export class DataSourceProcessor {
             // Calculate next scheduled sync time if enabled
             let nextScheduledSync: Date | null = null;
             if (syncEnabled && syncSchedule !== 'manual') {
-                nextScheduledSync = this.calculateNextScheduledSync(syncSchedule, syncScheduleTime);
+                nextScheduledSync = computeNextScheduledSync(syncSchedule, syncScheduleTime);
             }
 
             // Strip seconds from time if present (HTML5 time inputs send HH:MM:SS)
@@ -965,66 +966,6 @@ export class DataSourceProcessor {
         } catch (error: any) {
             console.error('Error updating sync config:', error);
             return { success: false, message: error.message || 'Failed to update sync period' };
-        }
-    }
-
-    /**
-     * Calculate next scheduled sync time
-     */
-    private calculateNextScheduledSync(schedule: string, scheduleTime: string | null): Date {
-        const now = new Date();
-
-        switch (schedule) {
-            case 'hourly':
-                return new Date(now.getTime() + 60 * 60 * 1000);
-
-            case 'daily': {
-                const nextRun = new Date(now);
-                nextRun.setDate(nextRun.getDate() + 1);
-
-                if (scheduleTime) {
-                    const [hours, minutes] = scheduleTime.split(':').map(Number);
-                    nextRun.setHours(hours, minutes, 0, 0);
-                } else {
-                    nextRun.setHours(0, 0, 0, 0);
-                }
-
-                return nextRun;
-            }
-
-            case 'weekly': {
-                const nextRun = new Date(now);
-                nextRun.setDate(nextRun.getDate() + 7);
-
-                if (scheduleTime) {
-                    const [hours, minutes] = scheduleTime.split(':').map(Number);
-                    nextRun.setHours(hours, minutes, 0, 0);
-                } else {
-                    nextRun.setHours(0, 0, 0, 0);
-                }
-
-                return nextRun;
-            }
-
-            case 'monthly': {
-                const nextRun = new Date(now);
-                nextRun.setMonth(nextRun.getMonth() + 1);
-
-                if (scheduleTime) {
-                    const [hours, minutes] = scheduleTime.split(':').map(Number);
-                    nextRun.setHours(hours, minutes, 0, 0);
-                } else {
-                    nextRun.setHours(0, 0, 0, 0);
-                }
-
-                return nextRun;
-            }
-
-            default:
-                const nextRun = new Date(now);
-                nextRun.setDate(nextRun.getDate() + 1);
-                nextRun.setHours(0, 0, 0, 0);
-                return nextRun;
         }
     }
 }
