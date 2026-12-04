@@ -1010,7 +1010,7 @@ onMounted(fetchOverview)
                                 </tr>
                                 <tr v-for="(r, i) in organicSearchQueries" :key="r.query" class="border-b last:border-0">
                                     <td class="py-2 pr-4 text-gray-500">{{ i + 1 }}</td>
-                                    <td class="py-2 pr-4 text-gray-800 max-w-md">{{ r.query }}</td>
+                                    <td class="py-2 pr-4 text-gray-800 max-w-md break-all">{{ r.query }}</td>
                                     <td class="py-2 px-3 text-right">{{ fmtNum(r.clicks) }}</td>
                                     <td class="py-2 px-3 text-right">{{ fmtNum(r.impressions) }}</td>
                                     <td class="py-2 px-3 text-right">{{ fmtCtr(r.ctr) }}</td>
@@ -1064,7 +1064,7 @@ onMounted(fetchOverview)
                                 </tr>
                                 <tr v-for="(r, i) in organicSearchLandingPages" :key="r.landingPage" class="border-b last:border-0">
                                     <td class="py-2 pr-4 text-gray-500">{{ i + 1 }}</td>
-                                    <td class="py-2 pr-4 text-gray-800 max-w-md">{{ r.landingPage }}</td>
+                                    <td class="py-2 pr-4 text-gray-800 max-w-md break-all">{{ r.landingPage }}</td>
                                     <td class="py-2 px-3 text-right">{{ fmtNum(r.clicks) }}</td>
                                     <td class="py-2 px-3 text-right">{{ fmtNum(r.impressions) }}</td>
                                     <td class="py-2 px-3 text-right">{{ fmtCtr(r.ctr) }}</td>
