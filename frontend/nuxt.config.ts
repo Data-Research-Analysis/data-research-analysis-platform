@@ -104,6 +104,12 @@ export default defineNuxtConfig({
     '/strategic-velocity': { redirect: { to: '/connect-marketing-spend-to-revenue#reporting-lag', statusCode: 301 } },
     '/exhaustion-wall': { redirect: { to: '/invisible-drain#burnout', statusCode: 301 } },
     '/technical-translation-trap': { redirect: { to: '/invisible-drain#no-data-team', statusCode: 301 } },
+    // Public content pages are cacheable: serving them from the Nitro cache
+    // keeps crawler bursts (Googlebot, SEO spiders) from hammering the backend
+    // on every request. Non-200 responses are never served from this cache.
+    '/articles': { swr: 300 },
+    '/articles/**': { swr: 300 },
+    '/authors/**': { swr: 300 },
   },
   components: [
     {
@@ -153,6 +159,11 @@ export default defineNuxtConfig({
     ...(process.env.NODE_ENV !== 'production' ? ['@nuxt/test-utils/module'] : []),
   ],
   runtimeConfig: {
+    // Server-only shared secret identifying trusted SSR traffic to the backend.
+    // Sent as `x-internal-request` so the backend exempts SSR requests from
+    // rate limiting. MUST match INTERNAL_REQUEST_SECRET in the backend env.
+    // Never exposed to the client because it is not under `public`.
+    internalRequestSecret: process.env.NUXT_INTERNAL_REQUEST_SECRET || process.env.INTERNAL_REQUEST_SECRET,
     public: {
       apiBase: process.env.NUXT_API_URL || 'http://localhost:3002',
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://www.dataresearchanalysis.com',
