@@ -29,6 +29,8 @@ const __dirname = dirname(__filename);
 
 const UNSUBSCRIBE_SECRET = process.env.EMAIL_FUNNEL_UNSUBSCRIBE_SECRET || 'email-funnel-secret';
 
+const ARTICLES_DIGEST_UTM = '?utm_source=email_articles_digest&utm_medium=email&utm_campaign=email_articles_digest';
+
 const projectRoot = path.resolve(__dirname, '..');
 
 function escapeHtml(text: string): string {
@@ -583,15 +585,15 @@ export class EmailFunnelProcessor {
             return `
             <div style="margin-bottom:24px;padding:20px;background-color:#f8fafc;border-radius:8px;border:1px solid #e5e7eb;">
             <h2 style="margin:0 0 8px;font-size:18px;font-weight:700;">
-            <a href="${frontendUrl}/articles/${a.slug}" style="color:#1e3a5f;text-decoration:none;">${escapeHtml(a.title)}</a>
+            <a href="${frontendUrl}/articles/${a.slug}${ARTICLES_DIGEST_UTM}" style="color:#1e3a5f;text-decoration:none;">${escapeHtml(a.title)}</a>
             </h2>
             <p style="margin:0 0 12px;color:#6b7280;font-size:14px;line-height:1.6;">${excerpt}</p>
-            <a href="${frontendUrl}/articles/${a.slug}" style="display:inline-block;color:#1e3a5f;font-weight:600;font-size:14px;text-decoration:none;">Read more →</a>
+            <a href="${frontendUrl}/articles/${a.slug}${ARTICLES_DIGEST_UTM}" style="display:inline-block;color:#1e3a5f;font-weight:600;font-size:14px;text-decoration:none;">Read more →</a>
             </div>`;
         }).join('\n');
 
         const articleTitles = articles.map(a => a.title).join(', ');
-        const textBody = articles.map(a => `- ${a.title}: ${frontendUrl}/articles/${a.slug}`).join('\n');
+        const textBody = articles.map(a => `- ${a.title}: ${frontendUrl}/articles/${a.slug}${ARTICLES_DIGEST_UTM}`).join('\n');
 
         let sent = 0;
         let skipped = 0;
@@ -653,10 +655,10 @@ export class EmailFunnelProcessor {
             return `
             <div style="margin-bottom:24px;padding:20px;background-color:#f8fafc;border-radius:8px;border:1px solid #e5e7eb;">
             <h2 style="margin:0 0 8px;font-size:18px;font-weight:700;">
-            <a href="${frontendUrl}/articles/${a.slug}" style="color:#1e3a5f;text-decoration:none;">${escapeHtml(a.title)}</a>
+            <a href="${frontendUrl}/articles/${a.slug}${ARTICLES_DIGEST_UTM}" style="color:#1e3a5f;text-decoration:none;">${escapeHtml(a.title)}</a>
             </h2>
             <p style="margin:0 0 12px;color:#6b7280;font-size:14px;line-height:1.6;">${excerpt}</p>
-            <a href="${frontendUrl}/articles/${a.slug}" style="display:inline-block;color:#1e3a5f;font-weight:600;font-size:14px;text-decoration:none;">Read more →</a>
+            <a href="${frontendUrl}/articles/${a.slug}${ARTICLES_DIGEST_UTM}" style="display:inline-block;color:#1e3a5f;font-weight:600;font-size:14px;text-decoration:none;">Read more →</a>
             </div>`;
         }).join('\n');
 
