@@ -7,8 +7,18 @@
  * channels, campaigns & pages, conversions & revenue, then audience/technology.
  */
 import { useGA4Overview } from '@/composables/useGA4Overview'
+import { useProjectRole } from '@/composables/useProjectRole'
 
-const props = withDefaults(defineProps<{ projectId: number; preset?: string; maxLookbackDays?: number; section?: string }>(), {
+const props = withDefaults(defineProps<{
+    projectId: number
+    preset?: string
+    maxLookbackDays?: number
+    section?: string
+    /** When set, the view is rendered read-only from a public share payload. */
+    publicOverview?: any
+    /** Engaged-traffic flag captured by the public link (public mode only). */
+    publicEngagedTrafficOnly?: boolean
+}>(), {
     preset: 'last_90_days',
     maxLookbackDays: 90,
     section: 'traffic',
@@ -19,6 +29,11 @@ const emit = defineEmits<{
 }>()
 
 const bq = useGA4Overview()
+const { isManager } = useProjectRole()
+
+/** Public (shared) links render the captured filters with no editing controls. */
+const isPublic = computed(() => props.publicOverview != null)
+const showShareModal = ref(false)
 
 const ALL_PRESETS = [
     { key: 'last_365_days', label: 'Last 365 days', days: 365 },
@@ -53,6 +68,10 @@ const selectedDataSourceId = ref<number | null>(null)
 const route = useRoute()
 const router = useRouter()
 const engagedTrafficOnly = ref(route.query.engagedTrafficOnly !== 'false')
+// Public links carry the captured flag; never derive it from the URL there.
+if (props.publicOverview != null) {
+    engagedTrafficOnly.value = props.publicEngagedTrafficOnly ?? true
+}
 
 const TREND_COLORS = ['#4F46E5', '#0EA5E9', '#F59E0B']
 // Distinct line styles so overlapping series (Sessions and Users are often
@@ -297,6 +316,17 @@ async function fetchOverview() {
     loading.value = true
     error.value = null
     try {
+        // Public links render the payload fetched by the public page; the
+        // filters and data source were resolved server-side from the key.
+        if (isPublic.value) {
+            const data = props.publicOverview
+            overview.value = data
+            dataSources.value = (data?.dataSources || []) as Array<{ id: number; name: string }>
+            if (selectedDataSourceId.value == null && data?.dataSourceId != null) {
+                selectedDataSourceId.value = data.dataSourceId
+            }
+            return
+        }
         const res = await bq.getOverview(
             props.projectId,
             props.preset,
@@ -351,8 +381,12 @@ onMounted(fetchOverview)
     <div class="space-y-6">
         <!-- Controls -->
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-sm text-gray-500">Prebuilt overview from your Google Analytics (GA4) aggregate data.</p>
-            <div class="flex items-center gap-2">
+            <p class="text-sm text-gray-500">
+                {{ isPublic
+                    ? 'Live acquisition view from Google Analytics (GA4).'
+                    : 'Prebuilt overview from your Google Analytics (GA4) aggregate data.' }}
+            </p>
+            <div v-if="!isPublic" class="flex items-center gap-2">
                 <label
                     class="flex items-center gap-1.5 text-xs text-gray-600 cursor-pointer select-none mr-1"
                     title="Show only engaged sessions — excludes low-engagement traffic and suspected bots (tables and charts)"
@@ -383,8 +417,27 @@ onMounted(fetchOverview)
                 >
                     <option v-for="p in presets" :key="p.key" :value="p.key">{{ p.label }}</option>
                 </select>
+                <button
+                    v-if="isManager"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 text-xs font-medium border border-gray-200 rounded px-2 py-1 text-gray-700 hover:bg-gray-50 cursor-pointer"
+                    title="Share a public link to this acquisition view"
+                    @click="showShareModal = true"
+                >
+                    <font-awesome-icon :icon="['fas', 'share-nodes']" />
+                    Share
+                </button>
             </div>
         </div>
+
+        <AcquisitionShareModal
+            v-if="showShareModal && !isPublic"
+            :project-id="projectId"
+            :preset="preset"
+            :engaged-traffic-only="engagedTrafficOnly"
+            :data-source-id="selectedDataSourceId"
+            @close="showShareModal = false"
+        />
 
         <div v-if="loading" class="text-sm text-gray-500 py-6">Loading…</div>
         <div v-else-if="error" class="text-sm text-red-600 py-6">{{ error }}</div>
