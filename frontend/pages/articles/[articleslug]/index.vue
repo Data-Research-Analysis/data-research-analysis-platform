@@ -31,6 +31,16 @@ const { getArticleSchema, getBreadcrumbSchema } = useStructuredData();
 // Find the current article by slug
 const article = computed(() => articleData.value);
 
+// Never render a fallback/soft-404 page with a 200 status for a real article.
+// A transient backend failure (e.g. rate limiting) must return 503 so search
+// engines retry instead of de-indexing the page; a missing article returns 404.
+if (error.value && !article.value) {
+    throw createError({ statusCode: 503, statusMessage: 'Article temporarily unavailable', fatal: true });
+}
+if (!pending.value && article.value === null) {
+    throw createError({ statusCode: 404, statusMessage: 'Article not found', fatal: true });
+}
+
 // Author of the article, if one has been assigned. When no author is assigned
 // the article is attributed to the Data Research Analysis Team.
 const author = computed(() => article.value?.article?.author ?? null);
