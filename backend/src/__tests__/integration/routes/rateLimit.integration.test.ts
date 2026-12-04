@@ -5,6 +5,7 @@ import {
     authLimiter,
     expensiveOperationsLimiter,
     generalApiLimiter,
+    publicContentLimiter,
     aiOperationsLimiter,
     oauthCallbackLimiter
 } from '../../../middleware/rateLimit.js';
@@ -418,6 +419,98 @@ describe('Rate Limit Integration Tests', () => {
             
             // Should be less than or equal to the window size (15 minutes = 900 seconds)
             expect(response.body.retryAfter).toBeLessThanOrEqual(900);
+        });
+    });
+
+    describe('Internal SSR & Public Content Bypass', () => {
+
+        afterEach(() => {
+            delete process.env.INTERNAL_REQUEST_SECRET;
+        });
+
+        test('generalApiLimiter skips trusted internal SSR requests', async () => {
+            process.env.INTERNAL_REQUEST_SECRET = 'test-internal-secret';
+            const internalApp = express();
+            internalApp.use(express.json());
+            internalApp.use(generalApiLimiter);
+            internalApp.get('/api/test', (req, res) => res.json({ success: true }));
+
+            // Far beyond the 100 req/min general limit, all requests succeed
+            // because the trusted SSR header marks them as internal traffic.
+            for (let i = 0; i < 105; i++) {
+                const response = await request(internalApp)
+                    .get('/api/test')
+                    .set('X-Real-IP', '203.0.113.10')
+                    .set('x-internal-request', 'test-internal-secret');
+                expect(response.status).toBe(200);
+            }
+        });
+
+        test('generalApiLimiter does not skip a wrong internal secret', async () => {
+            process.env.INTERNAL_REQUEST_SECRET = 'test-internal-secret';
+            const wrongSecretApp = express();
+            wrongSecretApp.use(express.json());
+            wrongSecretApp.use(generalApiLimiter);
+            wrongSecretApp.get('/api/test', (req, res) => res.json({ success: true }));
+
+            for (let i = 0; i < 100; i++) {
+                await request(wrongSecretApp)
+                    .get('/api/test')
+                    .set('X-Real-IP', '203.0.113.11')
+                    .set('x-internal-request', 'wrong-secret');
+            }
+
+            const response = await request(wrongSecretApp)
+                .get('/api/test')
+                .set('X-Real-IP', '203.0.113.11')
+                .set('x-internal-request', 'wrong-secret');
+            expect(response.status).toBe(429);
+        });
+
+        test('generalApiLimiter skips public content paths', async () => {
+            const publicApp = express();
+            publicApp.use(express.json());
+            publicApp.use(generalApiLimiter);
+            publicApp.get('/article/list', (req, res) => res.json([]));
+
+            // More than the 100 req/min general limit: public paths are handled
+            // by publicContentLimiter instead.
+            for (let i = 0; i < 105; i++) {
+                const response = await request(publicApp)
+                    .get('/article/list')
+                    .set('X-Real-IP', '203.0.113.12');
+                expect(response.status).toBe(200);
+            }
+        });
+
+        test('publicContentLimiter allows more than the general limit', async () => {
+            const publicApp = express();
+            publicApp.use(express.json());
+            publicApp.use(publicContentLimiter);
+            publicApp.get('/article/list', (req, res) => res.json([]));
+
+            for (let i = 0; i < 110; i++) {
+                const response = await request(publicApp)
+                    .get('/article/list')
+                    .set('X-Real-IP', '203.0.113.13');
+                expect(response.status).toBe(200);
+            }
+        });
+
+        test('publicContentLimiter skips trusted internal SSR requests', async () => {
+            process.env.INTERNAL_REQUEST_SECRET = 'test-internal-secret';
+            const internalApp = express();
+            internalApp.use(express.json());
+            internalApp.use(publicContentLimiter);
+            internalApp.get('/article/list', (req, res) => res.json([]));
+
+            for (let i = 0; i < 620; i++) {
+                const response = await request(internalApp)
+                    .get('/article/list')
+                    .set('X-Real-IP', '203.0.113.14')
+                    .set('x-internal-request', 'test-internal-secret');
+                expect(response.status).toBe(200);
+            }
         });
     });
 
