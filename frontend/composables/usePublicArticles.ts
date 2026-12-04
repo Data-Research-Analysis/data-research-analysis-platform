@@ -1,41 +1,37 @@
 import { useArticlesStore } from '@/stores/articles';
 import type { IArticle } from '@/types/IArticle';
+import { fetchWithRetry, publicReadHeaders } from './usePublicApi';
 
 export const usePublicArticles = () => {
   const articlesStore = useArticlesStore();
-  
+
   // Get runtime config BEFORE the async function to avoid context issues
   const config = useRuntimeConfig();
   const apiUrl = config.public.NUXT_API_URL;
-  
+  // Server-only: lets the backend exempt trusted SSR traffic from rate limiting.
+  const internalSecret = import.meta.server
+    ? (config.internalRequestSecret as string | undefined)
+    : undefined;
+
   const { data: articles, pending, error, refresh } = useAsyncData<IArticle[]>(
-    'public-articles', 
+    'public-articles',
     async () => {
       try {
-        // Fetch token directly without using baseUrl() to avoid composable context issues
-        const tokenUrl = `${apiUrl}/generate-token`;
-        const responseToken = await $fetch<any>(tokenUrl);
-        const token = responseToken.token;
-        
-        // Fetch articles
-        const url = `${apiUrl}/article/list`;
-        
-        const data = await $fetch<IArticle[]>(url, {
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Authorization-Type": "non-auth",
-          },
+        const data = await fetchWithRetry(async () => {
+          const headers = await publicReadHeaders(apiUrl, internalSecret);
+          return $fetch<IArticle[]>(`${apiUrl}/article/list`, { headers });
         });
-        
+
         // Sync with store for client-side navigation
         if (import.meta.client && data) {
           articlesStore.setArticles(data);
         }
-        
+
         return data;
       } catch (err) {
         console.error('[usePublicArticles] Error fetching public articles:', err);
-        // Return empty array instead of throwing during SSR to prevent page crash
+        // Return empty array instead of throwing: the list only powers the
+        // related-articles block, so a failure here must not break the page.
         return [];
       }
     },
@@ -52,6 +48,6 @@ export const usePublicArticles = () => {
       })
     }
   );
-  
+
   return { articles, pending, error, refresh };
 };

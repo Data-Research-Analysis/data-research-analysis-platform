@@ -1,5 +1,6 @@
 import type { MaybeRefOrGetter } from 'vue';
 import type { IArticle } from '@/types/IArticle';
+import { fetchWithRetry, publicReadHeaders } from './usePublicApi';
 
 /**
  * Fetch a single published article (full body) by slug.
@@ -11,27 +12,29 @@ import type { IArticle } from '@/types/IArticle';
 export const usePublicArticle = (slugInput: MaybeRefOrGetter<string>) => {
   const config = useRuntimeConfig();
   const apiUrl = config.public.NUXT_API_URL;
+  // Server-only: lets the backend exempt trusted SSR traffic from rate limiting.
+  const internalSecret = import.meta.server
+    ? (config.internalRequestSecret as string | undefined)
+    : undefined;
   const slug = computed(() => toValue(slugInput));
 
   const { data: article, pending, error, refresh } = useAsyncData<IArticle | null>(
     () => `public-article-${slug.value}`,
     async () => {
+      const url = `${apiUrl}/article/${encodeURIComponent(slug.value)}`;
       try {
-        const tokenUrl = `${apiUrl}/generate-token`;
-        const responseToken = await $fetch<any>(tokenUrl);
-        const token = responseToken.token;
-
-        const url = `${apiUrl}/article/${encodeURIComponent(slug.value)}`;
-        const data = await $fetch<IArticle>(url, {
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Authorization-Type": "non-auth",
-          },
+        return await fetchWithRetry(async () => {
+          const headers = await publicReadHeaders(apiUrl, internalSecret);
+          return $fetch<IArticle>(url, { headers });
         });
-        return data;
-      } catch (err) {
+      } catch (err: any) {
+        const status = err?.statusCode ?? err?.status ?? err?.response?.status;
+        // A genuine 404 means the article does not exist: let the page render
+        // its "not found" state. Anything else is transient and must be thrown
+        // so SSR returns 503 instead of a 200 soft-404 with fallback metadata.
+        if (status === 404) return null;
         console.error('[usePublicArticle] Error fetching article:', err);
-        return null;
+        throw err;
       }
     },
     {
