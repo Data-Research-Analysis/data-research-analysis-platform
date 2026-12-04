@@ -1,5 +1,7 @@
 import { AppDataSource } from '../datasources/PostgresDS.js';
 import { DRADataSource } from '../models/DRADataSource.js';
+import { DRAAcquisitionShareKey } from '../models/DRAAcquisitionShareKey.js';
+import { randomUUID } from 'crypto';
 import { EDataSourceType } from '../types/EDataSourceType.js';
 import { TableMetadataService } from './TableMetadataService.js';
 import { GoogleAnalyticsService } from './GoogleAnalyticsService.js';
@@ -217,6 +219,23 @@ interface IBreakdownSource {
     where: string;
 }
 
+/** Filters captured by an acquisition public link. */
+export interface IAcquisitionShareOptions {
+    preset?: string;
+    engagedTrafficOnly?: boolean;
+    dataSourceId?: number | null;
+    expiryHours?: number;
+}
+
+/** Stored acquisition public link (key + captured filters). */
+export interface IAcquisitionShareLink {
+    key: string;
+    expiresAt: Date;
+    preset: string;
+    engagedTrafficOnly: boolean;
+    dataSourceId: number | null;
+}
+
 export class GA4OverviewService {
     private static instance: GA4OverviewService;
     private readonly tableMetadataService = TableMetadataService.getInstance();
@@ -277,6 +296,89 @@ export class GA4OverviewService {
         );
         const overview = await this.getOverview(projectId, range.start, range.end, selectedId ?? undefined, engagedTrafficOnly);
         return { range, dataSources: availableSources, dataSourceId: selectedId, ...overview };
+    }
+
+    /**
+     * Generate (or replace) the public acquisition share key for a project.
+     * One key per project, mirroring `dra_report_share_keys`.
+     */
+    async generateAcquisitionShareKey(
+        projectId: number,
+        userId: number,
+        options: IAcquisitionShareOptions = {},
+    ): Promise<{ key: string; expiresAt: Date }> {
+        const manager = AppDataSource.manager;
+        await manager.delete(DRAAcquisitionShareKey, { project_id: projectId });
+
+        const key = randomUUID();
+        const expiresAt = new Date(Date.now() + (options.expiryHours ?? 720) * 60 * 60 * 1000);
+        const shareKey = manager.create(DRAAcquisitionShareKey, {
+            project_id: projectId,
+            created_by: userId,
+            key,
+            preset: options.preset || 'last_90_days',
+            engaged_traffic_only: options.engagedTrafficOnly ?? true,
+            data_source_id: options.dataSourceId ?? null,
+            created_at: new Date(),
+            expiry_at: expiresAt,
+        });
+        await manager.save(shareKey);
+        return { key, expiresAt };
+    }
+
+    /** The active acquisition share link for a project, or null when none/expired. */
+    async getAcquisitionShareKey(projectId: number): Promise<IAcquisitionShareLink | null> {
+        const manager = AppDataSource.manager;
+        const row = await manager.findOne(DRAAcquisitionShareKey, { where: { project_id: projectId } });
+        if (!row || new Date(row.expiry_at) < new Date()) return null;
+        return {
+            key: row.key,
+            expiresAt: row.expiry_at,
+            preset: row.preset,
+            engagedTrafficOnly: row.engaged_traffic_only,
+            dataSourceId: row.data_source_id ?? null,
+        };
+    }
+
+    /** Revoke the acquisition share link for a project. */
+    async revokeAcquisitionShareKey(projectId: number): Promise<boolean> {
+        const manager = AppDataSource.manager;
+        await manager.delete(DRAAcquisitionShareKey, { project_id: projectId });
+        return true;
+    }
+
+    /**
+     * Resolve a public acquisition key and replay its captured filters. The
+     * project/preset/source come from the stored key, never from the client, so
+     * a public link can only expose the project it was generated for.
+     */
+    async getPublicOverviewByKey(key: string): Promise<{
+        projectId: number;
+        preset: GA4DatePreset;
+        engagedTrafficOnly: boolean;
+        dataSourceId: number | null;
+        overview: Awaited<ReturnType<GA4OverviewService['getOverviewForPreset']>>;
+    } | null> {
+        const manager = AppDataSource.manager;
+        const row = await manager.findOne(DRAAcquisitionShareKey, { where: { key } });
+        if (!row || new Date(row.expiry_at) < new Date()) return null;
+
+        const preset = (row.preset as GA4DatePreset) || 'last_90_days';
+        const overview = await this.getOverviewForPreset(
+            row.project_id,
+            preset,
+            undefined,
+            undefined,
+            row.data_source_id ?? undefined,
+            row.engaged_traffic_only,
+        );
+        return {
+            projectId: row.project_id,
+            preset,
+            engagedTrafficOnly: row.engaged_traffic_only,
+            dataSourceId: row.data_source_id ?? null,
+            overview,
+        };
     }
 
     async getOverview(
