@@ -181,6 +181,7 @@ function isPublicRoute(path: string): boolean {
          path.startsWith('/articles') ||
          path.startsWith('/authors') ||
          path.startsWith('/public-dashboard') || 
+         path.startsWith('/public-acquisition') || 
          path.startsWith('/verify-email') || 
          path.startsWith('/forgot-password') ||
          path.startsWith('/unsubscribe') ||

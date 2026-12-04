@@ -67,6 +67,7 @@ function isPublicRoute(path: string): boolean {
     /^\/authors\/.+$/,            // /authors/[slug]
     /^\/public-report\/.+$/,       // /public-report/[key]
     /^\/public-dashboard\/.+$/,    // /public-dashboard/[key]
+    /^\/public-acquisition\/.+$/,  // /public-acquisition/[key]
     /^\/verify-email\/.+$/,       // /verify-email/[code]
     /^\/forgot-password/,         // /forgot-password and /forgot-password/[code]
     /^\/unsubscribe\/.+$/,        // /unsubscribe/[code]

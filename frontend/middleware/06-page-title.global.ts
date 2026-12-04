@@ -75,6 +75,7 @@ const TITLE_PATTERNS: Array<[RegExp, string]> = [
     [/^\/unsubscribe\/?/, 'Unsubscribe'],
     [/^\/public-dashboard\/[^/]+\/?$/, 'Public Dashboard'],
     [/^\/public-report\/[^/]+\/?$/, 'Public Report'],
+    [/^\/public-acquisition\/[^/]+\/?$/, 'Public Acquisition'],
 ];
 
 /** Title-case a path segment ("google-ad-manager" → "Google Ad Manager"). */
