@@ -3,9 +3,10 @@ import { UtilityService } from '../services/UtilityService.js';
 import { TokenProcessor } from '../processors/TokenProcessor.js';
 import { EnterpriseQueryProcessor } from '../processors/EnterpriseQueryProcessor.js';
 import { validateJWT } from '../middleware/authenticate.js';
+import { publicContentLimiter } from '../middleware/rateLimit.js';
 const router = express.Router();
 
-router.get('/generate-token', async (req: Request, res: Response, next: any) => {
+router.get('/generate-token', publicContentLimiter, async (req: Request, res: Response, next: any) => {
     const token = await TokenProcessor.getInstance().generateToken();
     res.status(200).send({token});
 });
