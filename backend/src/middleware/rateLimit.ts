@@ -66,6 +66,32 @@ function getClientIp(req: Request): string {
     return 'unknown';
 }
 
+/**
+ * Detect requests that originate from our own trusted Nuxt SSR server.
+ *
+ * The SSR server sends the shared secret in the `x-internal-request` header.
+ * Without this, a crawler hitting many article pages exhausts the per-IP
+ * general API bucket (all server-to-server calls share the Nuxt server IP),
+ * which makes SSR render fallback metadata (soft 404s) instead of the real
+ * article. Rate limiters skip trusted internal traffic.
+ */
+function isTrustedInternalRequest(req: Request): boolean {
+    const secret = process.env.INTERNAL_REQUEST_SECRET;
+    if (!secret) return false;
+    const header = req.headers['x-internal-request'];
+    return typeof header === 'string' && header === secret;
+}
+
+/**
+ * Public read endpoints served by the marketing site (article list/detail,
+ * author pages, the shared non-auth token). These are cacheable, read-only
+ * and consumed by SSR, so they are governed by {@link publicContentLimiter}
+ * instead of the stricter general limiter.
+ */
+function isPublicContentPath(req: Request): boolean {
+    return /^\/(generate-token|article|author)(\/|$)/.test(req.path);
+}
+
 // Extend Express Request type to include rateLimit property
 declare module 'express-serve-static-core' {
     interface Request {
@@ -178,7 +204,45 @@ export const generalApiLimiter = rateLimit({
         });
     },
     skip: (req: Request) => {
-        return process.env.RATE_LIMIT_ENABLED === 'false';
+        // Trusted SSR traffic and public content routes are handled elsewhere.
+        return process.env.RATE_LIMIT_ENABLED === 'false'
+            || isTrustedInternalRequest(req)
+            || isPublicContentPath(req);
+    }
+});
+
+/**
+ * Public content rate limiter
+ *
+ * Public read endpoints (article list/detail, author pages, non-auth token) are
+ * read-only and cacheable. They still get a generous ceiling to blunt scraping
+ * and abuse, but a far higher one than the general API limiter so legitimate
+ * crawlers and SSR traffic are never throttled into rendering fallback pages.
+ *
+ * Trusted internal SSR requests are skipped entirely.
+ *
+ * Limits: 600 requests per minute per IP
+ */
+export const publicContentLimiter = rateLimit({
+    windowMs: 60 * 1000, // 1 minute
+    max: 600,
+    message: 'Too many requests, please slow down',
+    standardHeaders: true,
+    legacyHeaders: false,
+    keyGenerator: (req: Request) => {
+        return getClientIp(req);
+    },
+    handler: (req: Request, res: Response) => {
+        const clientIp = getClientIp(req);
+        console.warn(`[Rate Limit] Public content limit exceeded from IP ${clientIp}, Path: ${req.path}`);
+        res.status(429).json({
+            error: 'Too many requests',
+            message: 'Rate limit exceeded. Please try again in a minute.',
+            retryAfter: Math.ceil((req.rateLimit?.resetTime?.getTime() - Date.now()) / 1000)
+        });
+    },
+    skip: (req: Request) => {
+        return process.env.RATE_LIMIT_ENABLED === 'false' || isTrustedInternalRequest(req);
     }
 });
 
