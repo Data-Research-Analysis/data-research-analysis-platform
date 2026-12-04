@@ -8,8 +8,11 @@ import { fetchWithRetry, publicReadHeaders } from './usePublicApi';
  * The article list endpoint no longer returns article bodies, so the detail
  * page fetches its own article here. The key is derived from the slug and the
  * call is watched, so client-side navigation between articles refetches.
+ *
+ * This is async and awaits the underlying request so callers can inspect the
+ * resolved value (e.g. to return a 404/503 instead of a soft-404 page).
  */
-export const usePublicArticle = (slugInput: MaybeRefOrGetter<string>) => {
+export const usePublicArticle = async (slugInput: MaybeRefOrGetter<string>) => {
   const config = useRuntimeConfig();
   const apiUrl = config.public.NUXT_API_URL;
   // Server-only: lets the backend exempt trusted SSR traffic from rate limiting.
@@ -18,7 +21,7 @@ export const usePublicArticle = (slugInput: MaybeRefOrGetter<string>) => {
     : undefined;
   const slug = computed(() => toValue(slugInput));
 
-  const { data: article, pending, error, refresh } = useAsyncData<IArticle | null>(
+  const { data: article, pending, error, refresh } = await useAsyncData<IArticle | null>(
     () => `public-article-${slug.value}`,
     async () => {
       const url = `${apiUrl}/article/${encodeURIComponent(slug.value)}`;
