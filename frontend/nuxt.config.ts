@@ -5,6 +5,19 @@ import tailwindcss from "@tailwindcss/vite";
 // injected and all analytics features are disabled to prevent silent failures.
 const gtmId = process.env.NUXT_GTM_ID;
 
+// Nitro's SSR `swr` cache (public article/author pages) is kept in Redis so it
+// is shared across instances and survives restarts, instead of the default
+// per-node filesystem cache. Mirrors the backend's Redis env: an explicit
+// NUXT_REDIS_URL wins, otherwise the shared REDIS_* variables are used, and a
+// local Redis on :6379 is assumed for local development.
+const redisCacheUrl = (() => {
+  if (process.env.NUXT_REDIS_URL) return process.env.NUXT_REDIS_URL;
+  const host = process.env.REDIS_HOST || 'localhost';
+  const port = process.env.REDIS_PORT || process.env.REDIS_DOCKER_PORT || process.env.REDIS_LOCAL_PORT || '6379';
+  const password = process.env.REDIS_PASSWORD ? `:${encodeURIComponent(process.env.REDIS_PASSWORD)}@` : '';
+  return `redis://${password}${host}:${port}`;
+})();
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   ssr: true,
@@ -110,6 +123,17 @@ export default defineNuxtConfig({
     '/articles': { swr: 300 },
     '/articles/**': { swr: 300 },
     '/authors/**': { swr: 300 },
+  },
+  // Store the Nitro `cache` mount (SSR route-rule cache) in Redis rather than
+  // the filesystem. `base` namespaces the keys so cache entries never collide
+  // with the backend's Redis keys. Driver options are passed straight to ioredis.
+  nitro: {
+    storage: {
+      cache: { driver: 'redis', url: redisCacheUrl, base: 'nuxt-cache' },
+    },
+    devStorage: {
+      cache: { driver: 'redis', url: redisCacheUrl, base: 'nuxt-cache' },
+    },
   },
   components: [
     {
