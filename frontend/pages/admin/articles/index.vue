@@ -5,6 +5,7 @@ const { $swal } = useNuxtApp();
 const articlesStore = useArticlesStore();
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl || 'https://www.dataresearchanalysis.com';
+const { revalidateContent } = useContentRevalidation();
 
 // Fetch articles with client-side SSR
 const { data: articlesList, pending, error, refresh } = useAdminArticles();
@@ -78,6 +79,12 @@ function getSortIcon(field: string): string {
     return state.sortDirection === 'asc' ? 'fa-sort-up' : 'fa-sort-down';
 }
 
+// The public URL key is derived from the slug, resolved before a delete drops
+// the article from the freshly-refreshed list.
+function articleSlugFor(articleId: number): string | undefined {
+    return articlesList.value?.find((entry: any) => entry.article.id === articleId)?.article.slug;
+}
+
 async function deleteArticle(articleId: number): Promise<void> {
     const { value: confirmDelete } = await $swal.fire({
         title: "Are you sure you want to delete the article?",
@@ -92,6 +99,7 @@ async function deleteArticle(articleId: number): Promise<void> {
         return;
     }
     
+    const articleSlug = articleSlugFor(articleId);
     const { execute } = useAuthenticatedMutation();
     const data = await execute(`/admin/article/delete/${articleId}`, {
         method: 'DELETE'
@@ -100,6 +108,7 @@ async function deleteArticle(articleId: number): Promise<void> {
     if (data) {
         $swal.fire(`The article has been deleted successfully.`);
         await refresh(); // Refresh articles list
+        await revalidateContent({ articleSlug });
     } else {
         $swal.fire(`There was an error deleting the article.`);
     }
@@ -118,6 +127,7 @@ async function publishArticle(articleId: number): Promise<void> {
         return;
     }
     
+    const articleSlug = articleSlugFor(articleId);
     const { execute } = useAuthenticatedMutation();
     const data = await execute(`/admin/article/publish/${articleId}`, {
         method: 'GET' as any
@@ -126,6 +136,7 @@ async function publishArticle(articleId: number): Promise<void> {
     if (data) {
         $swal.fire(`The article has been published successfully.`);
         await refresh(); // Refresh articles list
+        await revalidateContent({ articleSlug });
     } else {
         $swal.fire(`There was an error publishing the article.`);
     }
@@ -145,6 +156,7 @@ async function unpublishArticle(articleId: number): Promise<void> {
         return;
     }
     
+    const articleSlug = articleSlugFor(articleId);
     const { execute } = useAuthenticatedMutation();
     const data = await execute(`/admin/article/unpublish/${articleId}`, {
         method: 'GET' as any
@@ -153,6 +165,7 @@ async function unpublishArticle(articleId: number): Promise<void> {
     if (data) {
         $swal.fire(`The article has been unpublished successfully.`);
         await refresh(); // Refresh articles list
+        await revalidateContent({ articleSlug });
     } else {
         $swal.fire(`There was an error unpublishing the article.`);
     }

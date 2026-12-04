@@ -3,6 +3,7 @@ import { useArticlesStore } from '@/stores/articles';
 const router = useRouter();
 const { $swal } = useNuxtApp();
 const articlesStore = useArticlesStore();
+const { revalidateContent } = useContentRevalidation();
 
 // Fetch categories using SSR-compatible composable
 const { categories, pending: categoriesPending, error: categoriesError } = useCategories();
@@ -129,6 +130,8 @@ async function publishArticle() {
             title: `Success! `,
             text: 'The article has been successfully published.',
         });
+        clearNuxtData('admin-articles-list');
+        await revalidateContent();
         router.push(`/admin/articles`);
     } catch (error) {
         $swal.fire({
@@ -147,6 +150,8 @@ async function saveAsDraft() {
             title: 'Success!',
             text: 'The article has been saved as a draft.',
         });
+        clearNuxtData('admin-articles-list');
+        await revalidateContent();
         router.push('/admin/articles');
     } catch (error) {
         $swal.fire({

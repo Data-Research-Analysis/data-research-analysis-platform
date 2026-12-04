@@ -3,6 +3,7 @@ import { useAdminArticle } from '@/composables/useAdminArticles';
 const router = useRouter();
 const route = useRoute();
 const { $swal } = useNuxtApp();
+const { revalidateContent } = useContentRevalidation();
 
 // Fetch article directly from API (no localStorage caching)
 const articleId = computed(() => Number(route.params.articleid));
@@ -119,6 +120,15 @@ function updateMarkdown(markdown: string): void {  // NEW
 function menuFilteredData(menuData: any[]): void {
   state.menuFilteredData = menuData;
 }
+
+// After a mutation, make the change visible without a manual refresh: drop the
+// cached article list (this page does not render it) and purge the cached public
+// renders (Nitro SSR cache + client-side payload).
+async function revalidatePublicContent() {
+    clearNuxtData('admin-articles-list');
+    await revalidateContent({ articleSlug: article.value?.article?.slug });
+}
+
 async function updateArticle() {
     const token = getAuthToken();
     let url = `${baseUrl()}/admin/article/edit`;
@@ -159,6 +169,12 @@ async function updateArticle() {
             title: `Success! `,
             text: 'The article has been successfully updated.',
         });
+
+        // Re-fetch the saved article and invalidate the cached public renders so
+        // the change is visible immediately instead of only after a refresh.
+        await refreshArticle();
+        await refreshVersions();
+        await revalidatePublicContent();
     } catch (error: any) {
         await $swal.fire({
             icon: 'error',
@@ -196,6 +212,7 @@ async function unpublishArticle() {
                 text: 'Article unpublished successfully',
             });
             await refreshArticle();
+            await revalidatePublicContent();
         } catch (error: any) {
             await $swal.fire({
                 icon: 'error',
@@ -234,6 +251,7 @@ async function publishArticle() {
                 text: 'Article published successfully',
             });
             await refreshArticle();
+            await revalidatePublicContent();
         } catch (error: any) {
             await $swal.fire({
                 icon: 'error',
@@ -325,6 +343,7 @@ async function restoreVersion(versionNumber: number) {
         });
         await refreshArticle();
         await refreshVersions();
+        await revalidatePublicContent();
     } catch (error: any) {
         await $swal.fire({
             icon: 'error',
