@@ -339,11 +339,15 @@ export class GoogleAnalyticsService {
             search_console: {
                 name: 'Search Console',
                 logicalTableName: 'search_console',
-                // GA4 rejects `date` together with `landingPagePlusQueryString`
-                // for the organicGoogleSearch* metrics, so this report is
-                // aggregated per landing page over the window.
-                dimensions: ['landingPagePlusQueryString'],
-                metrics: ['organicGoogleSearchClicks', 'organicGoogleSearchImpressions', 'organicGoogleSearchClickThroughRate', 'organicGoogleSearchAveragePosition'],
+                // Sourced from the Search Console Search Analytics API (page +
+                // date), not the GA4 Data API: GA4 rejects `date` together with
+                // `landingPagePlusQueryString` for the organicGoogleSearch*
+                // metrics, so date-grained landing-page rows are only available
+                // from Search Console. The dimensions/metrics below are unused;
+                // the driver dispatches this report to the Search Console
+                // service.
+                dimensions: [],
+                metrics: [],
                 dateRangeDays: 90,
                 description: 'Organic Google Search clicks, impressions, CTR and average position by landing page'
             },

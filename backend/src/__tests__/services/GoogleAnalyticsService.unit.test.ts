@@ -51,9 +51,10 @@ describe('GoogleAnalyticsService', () => {
                 const preset = presets[key];
                 expect(preset.logicalTableName).toBe(key);
                 expect(preset.dateRangeDays).toBeGreaterThan(0);
-                // `search_queries` is sourced from the Search Console API, not
-                // the GA4 Data API, so it declares no dimensions/metrics.
-                if (key !== 'search_queries') {
+                // `search_queries` and `search_console` are sourced from the
+                // Search Console API, not the GA4 Data API, so they declare no
+                // dimensions/metrics.
+                if (key !== 'search_queries' && key !== 'search_console') {
                     expect(preset.dimensions.length).toBeGreaterThan(0);
                     expect(preset.metrics.length).toBeGreaterThan(0);
                 }
