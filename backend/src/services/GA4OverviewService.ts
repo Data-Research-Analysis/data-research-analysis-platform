@@ -551,7 +551,7 @@ export class GA4OverviewService {
             await this.aggregateDimension(manager, ds.id, 'geographic', 'country', 'conversions', keyEventsByCountry, true, start, end, bd);
             await this.aggregateDimension(manager, ds.id, 'device', 'device_category', 'conversions', keyEventsByDevice, true, start, end, bd);
             await this.aggregateOrganicSearch(manager, ds.id, start, end, organicSearch, organicSearchByDate);
-            await this.aggregateSearchQueries(manager, ds.id, searchQueryAgg);
+            await this.aggregateSearchQueries(manager, ds.id, start, end, searchQueryAgg);
             await this.aggregateLandingEngagement(manager, ds.id, start, end, landingEngagement);
         }
 
@@ -1779,7 +1779,7 @@ export class GA4OverviewService {
                         COALESCE(SUM(organic_google_search_clicks), 0) AS clicks,
                         COALESCE(SUM(organic_google_search_impressions), 0) AS impressions
                  FROM ${full}
-                 WHERE (date BETWEEN $1 AND $2 OR date IS NULL)
+                 WHERE date BETWEEN $1 AND $2
                  GROUP BY landing_page`,
                 [start, end],
             );
@@ -1800,7 +1800,7 @@ export class GA4OverviewService {
                 `SELECT COALESCE(landing_page, '(not set)') AS landing_page,
                         COALESCE(SUM(average_position * organic_google_search_impressions), 0) AS position_weighted
                  FROM ${full}
-                 WHERE (date BETWEEN $1 AND $2 OR date IS NULL)
+                 WHERE date BETWEEN $1 AND $2
                  GROUP BY landing_page`,
                 [start, end],
             );
@@ -1841,12 +1841,14 @@ export class GA4OverviewService {
 
     /**
      * Aggregate the Search Console organic search query table (one row per
-     * query, no date grain — the Search Console API is queried over the whole
-     * window at sync time).
+     * query per day, synced over the ingestion window) for the requested date
+     * range.
      */
     private async aggregateSearchQueries(
         manager: any,
         dataSourceId: number,
+        start: string,
+        end: string,
         out: Map<string, { clicks: number; impressions: number; positionWeighted: number }>,
     ): Promise<void> {
         const physical = await this.tableMetadataService.getPhysicalTableName(manager, dataSourceId, 'search_queries');
@@ -1859,7 +1861,9 @@ export class GA4OverviewService {
                         COALESCE(SUM(impressions), 0) AS impressions,
                         COALESCE(SUM(average_position * impressions), 0) AS position_weighted
                  FROM ${full}
+                 WHERE date BETWEEN $1 AND $2
                  GROUP BY query`,
+                [start, end],
             );
             for (const row of rows || []) {
                 const key = row.query || '(not set)';
