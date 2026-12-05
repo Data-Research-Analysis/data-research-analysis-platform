@@ -842,12 +842,17 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
                 // report type but required by the config contract.
                 return {
                     conflictKeys: ['row_key'],
+                    // Older tables had no date column (rows were aggregated over
+                    // the whole window); drop them once so the next sync
+                    // repopulates per-day rows that the report can date-filter.
+                    legacyColumn: 'date',
                     createTable: async (manager, schemaName, tableName) => {
                         const full = this.fullTableName(schemaName, tableName);
                         await manager.query(`
                             CREATE TABLE IF NOT EXISTS ${full} (
                                 id SERIAL PRIMARY KEY,
                                 row_key VARCHAR(32) NOT NULL UNIQUE,
+                                date DATE,
                                 query TEXT,
                                 clicks INTEGER,
                                 impressions INTEGER,
@@ -861,6 +866,7 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
                         // VARCHAR(1024) definition.
                         await manager.query(`ALTER TABLE ${full} ALTER COLUMN query TYPE TEXT`);
                         await manager.query(`CREATE INDEX IF NOT EXISTS idx_${tableName}_query ON ${full}(query)`);
+                        await manager.query(`CREATE INDEX IF NOT EXISTS idx_${tableName}_date ON ${full}(date)`);
                     },
                     transform: (row: any) => row,
                 };
@@ -981,10 +987,14 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
             tableType: 'google_analytics',
         });
 
-        // Search Console query rows are sourced from the Search Console API,
-        // not the GA4 Data API reports, so they take a separate path.
+        // Search Console query and landing-page rows are sourced from the
+        // Search Console API, not the GA4 Data API (which cannot return the
+        // organic search metrics by date), so they take a separate path.
         if (syncType === 'search_queries') {
             return this.syncSearchQueries(manager, connectionDetails, physicalTableName, propertyId);
+        }
+        if (syncType === 'search_console') {
+            return this.syncSearchConsolePages(manager, connectionDetails, physicalTableName, propertyId);
         }
 
         console.log(`📊 Syncing ${syncType} report (${preset.name})...`);
@@ -1032,9 +1042,10 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
     }
 
     /**
-     * Sync the organic Google Search query report from the Search Console API.
-     * The GA4 property is matched to one of the account's Search Console sites;
-     * when no site matches (or the connection predates the bundled
+     * Sync the organic Google Search query report from the Search Console API,
+     * one row per query per day so the report can be date-filtered. The GA4
+     * property is matched to one of the account's Search Console sites; when no
+     * site matches (or the connection predates the bundled
      * `webmasters.readonly` scope) the report is skipped without failing the
      * rest of the sync.
      */
@@ -1075,7 +1086,8 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
         }
 
         const transformed = gscRows.data.map((row) => ({
-            row_key: this.rowKey(row.query),
+            row_key: this.rowKey(row.date, row.query),
+            date: row.date || null,
             query: row.query,
             clicks: row.clicks,
             impressions: row.impressions,
@@ -1088,6 +1100,76 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
         await this.batchUpsert(manager, fullTable, transformed, ['row_key']);
 
         console.log(`✅ Synced ${transformed.length} rows to search_queries (${physicalTableName})`);
+        return transformed.length;
+    }
+
+    /**
+     * Sync the organic Google Search landing-page report from the Search
+     * Console API, one row per page per day. The GA4 Data API cannot return the
+     * organic search metrics by date (and rejects `date` with
+     * `landingPagePlusQueryString`), so this table is sourced from Search
+     * Console to stay date-filterable. The GA4 page path + query string is
+     * matched by normalizing the Search Console page URL to its path.
+     */
+    private async syncSearchConsolePages(
+        manager: any,
+        connectionDetails: IAPIConnectionDetails,
+        physicalTableName: string,
+        propertyId: string,
+    ): Promise<number> {
+        const searchConsole = GoogleSearchConsoleService.getInstance();
+
+        const siteUrl = await searchConsole.resolveSiteUrl(connectionDetails, propertyId);
+        if (!siteUrl) {
+            console.log('   search_console: no matching Search Console property; skipping');
+            return 0;
+        }
+
+        const apiConfig = connectionDetails.api_config;
+        const windowDays = GoogleSearchConsoleService.clampLookbackDays(
+            apiConfig?.sync_window_days || 90,
+        );
+        const endDate = apiConfig?.end_date
+            || new Date().toISOString().slice(0, 10);
+        const startDate = apiConfig?.start_date
+            || new Date(Date.now() - windowDays * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+        const gscRows = await RetryHandler.execute(
+            () => searchConsole.queryByPage(connectionDetails, siteUrl, startDate, endDate),
+            RetryHandler.getRecommendedConfig('rate_limit'),
+        );
+
+        if (!gscRows.success || !gscRows.data) {
+            throw gscRows.error || new Error('Failed to fetch Search Console pages');
+        }
+        if (gscRows.data.length === 0) {
+            console.log('   search_console: no rows returned');
+            return 0;
+        }
+
+        const fullTable = this.fullTableName(GA_SCHEMA, physicalTableName);
+        // Drop the pre-date rows written by the earlier GA4-sourced report
+        // (date IS NULL). They are window aggregates that cannot be
+        // date-filtered and are superseded by the per-day rows below.
+        await manager.query(`DELETE FROM ${fullTable} WHERE date IS NULL`);
+
+        const transformed = gscRows.data.map((row) => {
+            const landing = toLandingPath(row.page);
+            return {
+                row_key: this.rowKey(row.date, landing),
+                date: row.date || null,
+                landing_page: landing,
+                organic_google_search_clicks: row.clicks,
+                organic_google_search_impressions: row.impressions,
+                ctr: row.ctr,
+                average_position: row.position,
+                synced_at: new Date(),
+            };
+        });
+
+        await this.batchUpsert(manager, fullTable, transformed, ['row_key']);
+
+        console.log(`✅ Synced ${transformed.length} rows to search_console (${physicalTableName})`);
         return transformed.length;
     }
 
@@ -1458,6 +1540,7 @@ export class GoogleAnalyticsDriver implements IAPIDriver {
                 return [
                     ...base,
                     { name: 'row_key', type: 'VARCHAR(32)', nullable: false },
+                    { name: 'date', type: 'DATE', nullable: true },
                     { name: 'query', type: 'TEXT', nullable: true },
                     { name: 'clicks', type: 'INTEGER', nullable: true },
                     { name: 'impressions', type: 'INTEGER', nullable: true },
@@ -1495,6 +1578,22 @@ function toIsoDate(value: any): string | null {
         return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
     }
     return s;
+}
+
+/**
+ * Normalize a Search Console `page` URL to the GA4 `landingPagePlusQueryString`
+ * form (path + query string, no protocol/host) so Search Console page metrics
+ * join onto the GA4 landing-page rows.
+ */
+function toLandingPath(value: any): string {
+    const s = value === null || value === undefined ? '' : String(value).trim();
+    if (!s) return '(not set)';
+    try {
+        const url = new URL(s);
+        return `${url.pathname}${url.search}` || '/';
+    } catch {
+        return s;
+    }
 }
 
 /**
