@@ -984,9 +984,20 @@ onMounted(fetchOverview)
                     <p class="text-xs text-gray-500">Organic Google Search queries and the landing pages they bring traffic to.</p>
                 </div>
 
+                <div class="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                    <span aria-hidden="true">⚠️</span>
+                    <p>
+                        Both tables show the same Google organic search traffic from Search Console, but they are grouped
+                        differently, so their totals are not expected to match. Search Console omits anonymized (rare)
+                        queries from the query table to protect user privacy, while those clicks are still counted in the
+                        landing-page table. The query totals are therefore lower than the landing-page totals.
+                    </p>
+                </div>
+
                 <!-- Organic Google Search queries -->
                 <div class="bg-white border border-gray-200 rounded-xl p-4">
-                    <h3 class="text-sm font-semibold text-gray-700 mb-3">Organic Google Search queries</h3>
+                    <h3 class="text-sm font-semibold text-gray-700 mb-1">Organic Google Search queries</h3>
+                    <p class="text-xs text-gray-500 mb-3">Excludes anonymized (rare) queries, so these totals are lower than the landing-page table below.</p>
                     <div v-if="organicSearchQueries.length" class="overflow-x-auto overflow-y-auto max-h-[32rem]">
                         <table class="min-w-full text-sm">
                             <thead class="sticky top-0 bg-white">
@@ -1026,7 +1037,8 @@ onMounted(fetchOverview)
 
                 <!-- Landing page + query string -->
                 <div class="bg-white border border-gray-200 rounded-xl p-4">
-                    <h3 class="text-sm font-semibold text-gray-700 mb-3">Landing page + query string</h3>
+                    <h3 class="text-sm font-semibold text-gray-700 mb-1">Landing page + query string</h3>
+                    <p class="text-xs text-gray-500 mb-3">Includes every organic click, including anonymized queries, so these totals are higher than the query table above.</p>
                     <div v-if="organicSearchLandingPages.length" class="overflow-x-auto overflow-y-auto max-h-[32rem]">
                         <table class="min-w-full text-sm">
                             <thead class="sticky top-0 bg-white">
