@@ -6,19 +6,36 @@ import { GoogleOAuthService } from './GoogleOAuthService.js';
  * Google Search Console (Search Analytics) service.
  *
  * The GA4 Data API can return the four `organicGoogleSearch*` metrics but has
- * no organic-search *query* dimension, so query-level rows are only available
- * from the Search Console API. This service reuses the GA4 connection's OAuth
- * token (the `webmasters.readonly` scope is bundled with the GA4 consent) and
- * exposes:
+ * no organic-search *query* dimension, and it rejects `date` alongside the
+ * organic search landing-page dimension, so date-grained organic rows are only
+ * available from the Search Console API. This service reuses the GA4
+ * connection's OAuth token (the `webmasters.readonly` scope is bundled with the
+ * GA4 consent) and exposes:
  *   - `resolveSiteUrl` — match a GA4 property to one of its linked Search
- *     Console sites (via the property's web data stream URL), and
- *   - `queryByQuery` — the organic search clicks/impressions/CTR/position per
- *     search query over a date range.
+ *     Console sites (via the property's web data stream URL),
+ *   - `queryByQuery` — organic clicks/impressions/CTR/position per search query
+ *     per day over a date range, and
+ *   - `queryByPage` — the same metrics per landing page per day.
  */
 
-/** One query-level Search Console row (aggregated over the requested range). */
+/**
+ * One query-level Search Console row for a single day. Rows are stored per
+ * day so the acquisition report can be filtered to the selected date range
+ * (the GA4 Data API cannot return the organic search metrics by date).
+ */
 export interface IGscQueryRow {
     query: string;
+    date: string;
+    clicks: number;
+    impressions: number;
+    ctr: number;
+    position: number;
+}
+
+/** One landing-page Search Console row for a single day. */
+export interface IGscPageRow {
+    page: string;
+    date: string;
     clicks: number;
     impressions: number;
     ctr: number;
@@ -141,17 +158,19 @@ export class GoogleSearchConsoleService {
     }
 
     /**
-     * Fetch organic search clicks/impressions/CTR/position per search query,
-     * paginating until the range is exhausted.
+     * Run a Search Analytics query for the given dimensions, paginating until
+     * the range is exhausted. Each returned row carries raw `keys` (ordered
+     * like `dimensions`), `clicks`, `impressions`, `ctr` and `position`.
      */
-    public async queryByQuery(
+    private async queryDimensions(
         connectionDetails: IAPIConnectionDetails,
         siteUrl: string,
         startDate: string,
         endDate: string,
-    ): Promise<IGscQueryRow[]> {
+        dimensions: string[],
+    ): Promise<any[]> {
         const client = this.getSearchConsoleClient(connectionDetails);
-        const out: IGscQueryRow[] = [];
+        const out: any[] = [];
         let startRow = 0;
 
         while (out.length < GSC_MAX_ROWS) {
@@ -160,26 +179,61 @@ export class GoogleSearchConsoleService {
                 requestBody: {
                     startDate,
                     endDate,
-                    dimensions: ['query'],
+                    dimensions,
                     rowLimit: GSC_PAGE_SIZE,
                     startRow,
                 },
             });
             const rows: any[] = res?.data?.rows || [];
-            for (const row of rows) {
-                out.push({
-                    query: row?.keys?.[0] || '(not set)',
-                    clicks: Number(row?.clicks) || 0,
-                    impressions: Number(row?.impressions) || 0,
-                    ctr: Number(row?.ctr) || 0,
-                    position: Number(row?.position) || 0,
-                });
-            }
+            for (const row of rows) out.push(row);
             if (rows.length < GSC_PAGE_SIZE) break;
             startRow += GSC_PAGE_SIZE;
         }
 
         return out;
+    }
+
+    /**
+     * Fetch organic search clicks/impressions/CTR/position per search query for
+     * each day in the range, paginating until the range is exhausted.
+     */
+    public async queryByQuery(
+        connectionDetails: IAPIConnectionDetails,
+        siteUrl: string,
+        startDate: string,
+        endDate: string,
+    ): Promise<IGscQueryRow[]> {
+        const rows = await this.queryDimensions(connectionDetails, siteUrl, startDate, endDate, ['query', 'date']);
+        return rows.map((row) => ({
+            query: row?.keys?.[0] || '(not set)',
+            date: row?.keys?.[1] || '',
+            clicks: Number(row?.clicks) || 0,
+            impressions: Number(row?.impressions) || 0,
+            ctr: Number(row?.ctr) || 0,
+            position: Number(row?.position) || 0,
+        }));
+    }
+
+    /**
+     * Fetch organic search clicks/impressions/CTR/position per landing page for
+     * each day in the range. The `page` value is the full URL as reported by
+     * Search Console.
+     */
+    public async queryByPage(
+        connectionDetails: IAPIConnectionDetails,
+        siteUrl: string,
+        startDate: string,
+        endDate: string,
+    ): Promise<IGscPageRow[]> {
+        const rows = await this.queryDimensions(connectionDetails, siteUrl, startDate, endDate, ['page', 'date']);
+        return rows.map((row) => ({
+            page: row?.keys?.[0] || '',
+            date: row?.keys?.[1] || '',
+            clicks: Number(row?.clicks) || 0,
+            impressions: Number(row?.impressions) || 0,
+            ctr: Number(row?.ctr) || 0,
+            position: Number(row?.position) || 0,
+        }));
     }
 
     /** Clamp a lookback window to Search Console's 16-month limit. */
