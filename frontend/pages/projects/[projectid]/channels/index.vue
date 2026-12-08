@@ -536,12 +536,11 @@ function getSyncFrequency(dataSource: any): string | null {
     if (dataSource.data_type !== 'google_analytics' && dataSource.data_type !== 'google_ad_manager' && dataSource.data_type !== 'google_ads' && dataSource.data_type !== 'meta_ads' && dataSource.data_type !== 'linkedin_ads' && dataSource.data_type !== 'hubspot' && dataSource.data_type !== 'klaviyo') return null;
     const frequency = dataSource.connection_details?.api_connection_details?.api_config?.sync_frequency || 'manual';
     const isGAM = dataSource.data_type === 'google_ad_manager';
-    const isMeta = dataSource.data_type === 'meta_ads';
-    const isAds = dataSource.data_type === 'google_ads';
-    const isLinkedIn = dataSource.data_type === 'linkedin_ads';
     const isHubSpot = dataSource.data_type === 'hubspot';
     const isKlaviyo = dataSource.data_type === 'klaviyo';
-    return (isAds || isMeta || isLinkedIn || isHubSpot || isKlaviyo) ? 'Manual' : (isGAM ? gam.getSyncFrequencyText(frequency) : analytics.getSyncFrequencyText(frequency));
+    // HubSpot and Klaviyo don't expose a sync frequency yet.
+    if (isHubSpot || isKlaviyo) return 'Manual';
+    return isGAM ? gam.getSyncFrequencyText(frequency) : analytics.getSyncFrequencyText(frequency);
 }
 
 /**
