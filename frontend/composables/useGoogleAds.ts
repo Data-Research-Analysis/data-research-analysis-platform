@@ -186,7 +186,10 @@ export const useGoogleAds = () => {
         
         const last90Days = new Date(today);
         last90Days.setDate(last90Days.getDate() - 90);
-        
+
+        const last365Days = new Date(today);
+        last365Days.setDate(last365Days.getDate() - 365);
+
         return [
             { 
                 value: 'last_7_days',
@@ -204,6 +207,12 @@ export const useGoogleAds = () => {
                 value: 'last_90_days',
                 label: 'Last 90 days', 
                 startDate: formatDateISO(last90Days), 
+                endDate: formatDateISO(today) 
+            },
+            { 
+                value: 'last_365_days',
+                label: 'Last 365 days', 
+                startDate: formatDateISO(last365Days), 
                 endDate: formatDateISO(today) 
             }
         ];

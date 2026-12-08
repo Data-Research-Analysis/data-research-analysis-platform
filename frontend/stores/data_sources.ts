@@ -919,7 +919,8 @@ export const useDataSourceStore = defineStore('dataSourcesDRA', () => {
                     adAccountName: config.adAccountName,
                     projectId,
                     startDate: config.startDate,
-                    endDate: config.endDate
+                    endDate: config.endDate,
+                    sync_frequency: config.sync_frequency
                 })
             });
 

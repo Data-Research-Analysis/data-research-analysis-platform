@@ -111,6 +111,7 @@ export interface ILinkedInOAuthSyncConfig {
     adAccountName: string;
     startDate?: string;   // ISO YYYY-MM-DD (optional)
     endDate?: string;     // ISO YYYY-MM-DD (optional)
+    sync_frequency?: 'hourly' | 'daily' | 'weekly' | 'manual';
 }
 
 export interface ILinkedInSyncConfig {

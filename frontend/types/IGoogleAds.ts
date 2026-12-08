@@ -33,5 +33,6 @@ export interface IGoogleAdsSyncConfig {
     reportTypes: string[];
     startDate: string;
     endDate: string;
+    sync_frequency?: 'hourly' | 'daily' | 'weekly' | 'manual';
     project_id?: number;         // Project the data source belongs to
 }

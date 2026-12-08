@@ -26,6 +26,7 @@ interface State {
     selectedClientAccount: any;
     loadingAccounts: boolean;
     dataSourceName: string;
+    syncFrequency: string;
     selectedReportTypes: any[];
     reportTypes: any[];
     dateRange: string;
@@ -55,6 +56,7 @@ const state = reactive<State>({
 
     // Configuration
     dataSourceName: '',
+    syncFrequency: 'weekly' as 'hourly' | 'daily' | 'weekly' | 'manual',
     selectedReportTypes: [] as string[],
     reportTypes: [] as IGoogleAdsReportTypeDefinition[],
     dateRange: 'last_30_days' as string,
@@ -326,6 +328,7 @@ async function connectDataSource() {
             reportTypes: state.selectedReportTypes,
             startDate: dateRange.startDate,
             endDate: dateRange.endDate,
+            sync_frequency: state.syncFrequency,
             project_id: parseInt(projectId)
         };
 
@@ -586,31 +589,12 @@ function cancel() {
                     </div>
                 </div>
 
-                <!-- Date Range -->
-                <div class="mb-6">
-                    <label class="block text-sm font-semibold text-gray-800 mb-2">Date Range *</label>
-                    <select v-model="state.dateRange"
-                        class="w-full px-4 py-3 text-base border-2 border-gray-300 rounded-lg transition-all duration-200 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100">
-                        <option value="last_7_days">Last 7 Days</option>
-                        <option value="last_30_days">Last 30 Days</option>
-                        <option value="last_90_days">Last 90 Days</option>
-                        <option value="custom">Custom Range</option>
-                    </select>
-                </div>
-
-                <!-- Custom Date Range -->
-                <div v-if="state.dateRange === 'custom'" class="mb-6 grid grid-cols-2 gap-4">
-                    <div>
-                        <label for="start-date" class="block text-sm font-semibold text-gray-800 mb-2">Start Date *</label>
-                        <input id="start-date" v-model="state.customStartDate" type="date"
-                            class="w-full px-4 py-3 text-base border-2 border-gray-300 rounded-lg transition-all duration-200 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100" />
-                    </div>
-                    <div>
-                        <label for="end-date" class="block text-sm font-semibold text-gray-800 mb-2">End Date *</label>
-                        <input id="end-date" v-model="state.customEndDate" type="date"
-                            class="w-full px-4 py-3 text-base border-2 border-gray-300 rounded-lg transition-all duration-200 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100" />
-                    </div>
-                </div>
+                <!-- Sync Frequency + Date Range -->
+                <SyncConfigControls
+                    v-model:frequency="state.syncFrequency"
+                    v-model:range="state.dateRange"
+                    v-model:startDate="state.customStartDate"
+                    v-model:endDate="state.customEndDate" />
 
                 <!-- Selected Account Summary -->
                 <div class="p-5 bg-gray-50 rounded-lg mb-6">

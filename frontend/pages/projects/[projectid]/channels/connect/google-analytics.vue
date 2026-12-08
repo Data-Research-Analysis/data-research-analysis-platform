@@ -26,8 +26,9 @@ interface State {
     loadingProperties: boolean;
     dataSourceName: string;
     syncFrequency: string;
-    syncWindowDays: number;
-    syncWindowPreset: string;
+    dateRange: string;
+    customStartDate: string;
+    customEndDate: string;
     loading: boolean;
     error: any;
     showAlert: boolean;
@@ -52,8 +53,9 @@ const state = reactive<State>({
     // Configuration
     dataSourceName: '',
     syncFrequency: 'weekly' as 'hourly' | 'daily' | 'weekly' | 'manual',
-    syncWindowDays: 90,
-    syncWindowPreset: 'last_90_days',
+    dateRange: 'last_90_days' as string,
+    customStartDate: '',
+    customEndDate: '',
     
     // UI state
     loading: false,
@@ -180,6 +182,28 @@ function validateConfiguration(): boolean {
 }
 
 /**
+ * Resolve the selected import range into the sync window the backend expects.
+ * GA4 syncs are expressed as a number of days + a preset label; custom ranges
+ * are converted to a day count (capped at 365) and reported as 'custom'.
+ */
+function getSyncWindow(): { days: number; preset: string } {
+    const presetDays: Record<string, number> = {
+        last_7_days: 7,
+        last_30_days: 30,
+        last_90_days: 90,
+        last_365_days: 365,
+    };
+    if (state.dateRange === 'custom') {
+        const start = new Date(state.customStartDate);
+        const end = new Date(state.customEndDate);
+        const diff = Math.round((end.getTime() - start.getTime()) / (24 * 60 * 60 * 1000)) + 1;
+        const days = Math.max(1, Math.min(365, Number.isFinite(diff) ? diff : 30));
+        return { days, preset: 'custom' };
+    }
+    return { days: presetDays[state.dateRange] ?? 90, preset: state.dateRange };
+}
+
+/**
  * Final step: Connect and sync
  */
 async function connectAndSync() {
@@ -196,6 +220,7 @@ async function connectAndSync() {
         state.connecting = true;
         state.error = null;
         
+        const syncWindow = getSyncWindow();
         const config = {
             name: state.dataSourceName,
             property_id: state.selectedProperty!.name,
@@ -205,8 +230,8 @@ async function connectAndSync() {
             project_id: parseInt(projectId),
             sync_frequency: state.syncFrequency,
             account_name: state.selectedProperty!.displayName,
-            sync_window_days: state.syncWindowDays,
-            sync_window_preset: state.syncWindowPreset
+            sync_window_days: syncWindow.days,
+            sync_window_preset: syncWindow.preset
         };
         
         const dataSourceId = await analytics.addDataSource(config as any);
@@ -429,50 +454,11 @@ function cancel() {
                     <small class="block mt-1 text-xs text-gray-600">This name will appear in your data sources list</small>
                 </div>
 
-                <div class="mb-6">
-                    <label class="block text-sm font-semibold text-gray-800 mb-2">Sync Frequency</label>
-                    <div class="flex flex-col gap-3">
-                        <label class="flex items-center gap-2 p-3 border-2 border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:border-gray-400 hover:bg-gray-50">
-                            <input type="radio" v-model="state.syncFrequency" value="manual" class="cursor-pointer" />
-                            <span>Manual (sync on demand)</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-3 border-2 border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:border-gray-400 hover:bg-gray-50">
-                            <input type="radio" v-model="state.syncFrequency" value="daily" class="cursor-pointer" />
-                            <span>Daily (every night at 2 AM)</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-3 border-2 border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:border-gray-400 hover:bg-gray-50">
-                            <input type="radio" v-model="state.syncFrequency" value="weekly" class="cursor-pointer" />
-                            <span>Weekly (every Sunday at 2 AM)</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-3 border-2 border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:border-gray-400 hover:bg-gray-50">
-                            <input type="radio" v-model="state.syncFrequency" value="hourly" class="cursor-pointer" />
-                            <span>Hourly</span>
-                        </label>
-                    </div>
-                </div>
-
-                <div class="mb-6">
-                    <label class="block text-sm font-semibold text-gray-800 mb-2">Date Range to Import</label>
-                    <p class="text-xs text-gray-500 mb-3">How far back to sync your Google Analytics data. Reports (acquisition, funnels, attribution) will only be able to look back this far.</p>
-                    <div class="flex flex-col gap-3">
-                        <label class="flex items-center gap-2 p-3 border-2 border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:border-gray-400 hover:bg-gray-50" :class="state.syncWindowDays === 7 ? 'border-primary-blue-100 bg-blue-50' : ''">
-                            <input type="radio" v-model="state.syncWindowDays" :value="7" class="cursor-pointer" @change="state.syncWindowPreset = 'last_7_days'" />
-                            <span>Last 7 days</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-3 border-2 border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:border-gray-400 hover:bg-gray-50" :class="state.syncWindowDays === 30 ? 'border-primary-blue-100 bg-blue-50' : ''">
-                            <input type="radio" v-model="state.syncWindowDays" :value="30" class="cursor-pointer" @change="state.syncWindowPreset = 'last_30_days'" />
-                            <span>Last 30 days</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-3 border-2 border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:border-gray-400 hover:bg-gray-50" :class="state.syncWindowDays === 90 ? 'border-primary-blue-100 bg-blue-50' : ''">
-                            <input type="radio" v-model="state.syncWindowDays" :value="90" class="cursor-pointer" @change="state.syncWindowPreset = 'last_90_days'" />
-                            <span>Last 90 days</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-3 border-2 border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:border-gray-400 hover:bg-gray-50" :class="state.syncWindowDays === 365 ? 'border-primary-blue-100 bg-blue-50' : ''">
-                            <input type="radio" v-model="state.syncWindowDays" :value="365" class="cursor-pointer" @change="state.syncWindowPreset = 'last_365_days'" />
-                            <span>Last 365 days</span>
-                        </label>
-                    </div>
-                </div>
+                <SyncConfigControls
+                    v-model:frequency="state.syncFrequency"
+                    v-model:range="state.dateRange"
+                    v-model:startDate="state.customStartDate"
+                    v-model:endDate="state.customEndDate" />
 
                 <div class="p-5 bg-indigo-50 rounded-lg mb-6">
                     <h4 class="text-base font-semibold text-gray-900 mb-4">📊 Data Reports Included</h4>

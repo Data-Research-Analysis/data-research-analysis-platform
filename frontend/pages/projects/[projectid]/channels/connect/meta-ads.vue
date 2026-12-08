@@ -20,6 +20,7 @@ interface State {
     loadingAccounts: boolean;
     dataSourceName: string;
     selectedReportTypes: any[];
+    syncFrequency: string;
     dateRange: string;
     customStartDate: string;
     customEndDate: string;
@@ -55,6 +56,7 @@ const state = reactive<State>({
         'creatives',
         'custom_conversions',
     ] as string[],
+    syncFrequency: 'weekly' as 'hourly' | 'daily' | 'weekly' | 'manual',
     dateRange: 'last_30_days' as string,
     customStartDate: '',
     customEndDate: '',
@@ -237,6 +239,9 @@ function getDateRange() {
         case 'last_90_days':
             startDate = new Date(today.getTime() - 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
             break;
+        case 'last_365_days':
+            startDate = new Date(today.getTime() - 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+            break;
         case 'custom':
             startDate = state.customStartDate;
             return { startDate, endDate: state.customEndDate };
@@ -271,7 +276,8 @@ async function connectDataSource() {
             accessToken: state.accessToken,
             syncTypes: state.selectedReportTypes,
             startDate: startDate,
-            endDate: endDate
+            endDate: endDate,
+            sync_frequency: state.syncFrequency
         };
 
         const dataSourceId = await dataSourcesStore.addMetaAdsDataSource(syncConfig, parseInt(projectId));
@@ -460,28 +466,12 @@ definePageMeta({
                     </div>
                 </div>
 
-                <!-- Date Range -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Date Range</label>
-                    <select v-model="state.dateRange" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
-                        <option value="last_7_days">Last 7 Days</option>
-                        <option value="last_30_days">Last 30 Days</option>
-                        <option value="last_90_days">Last 90 Days</option>
-                        <option value="custom">Custom Range</option>
-                    </select>
-                </div>
-
-                <!-- Custom Date Range -->
-                <div v-if="state.dateRange === 'custom'" class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
-                        <input v-model="state.customStartDate" type="date" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500" />
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">End Date</label>
-                        <input v-model="state.customEndDate" type="date" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500" />
-                    </div>
-                </div>
+                <!-- Sync Frequency + Date Range -->
+                <SyncConfigControls
+                    v-model:frequency="state.syncFrequency"
+                    v-model:range="state.dateRange"
+                    v-model:startDate="state.customStartDate"
+                    v-model:endDate="state.customEndDate" />
 
                 <!-- Connect Button -->
                 <div class="pt-6 border-t border-gray-200">

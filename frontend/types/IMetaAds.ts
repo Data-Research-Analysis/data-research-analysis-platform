@@ -170,6 +170,7 @@ export interface IMetaSyncConfig {
     syncTypes: string[];           // e.g. campaigns/adsets/ads/insights/creatives/custom_conversions
     startDate: string;             // YYYY-MM-DD
     endDate: string;               // YYYY-MM-DD
+    sync_frequency?: 'hourly' | 'daily' | 'weekly' | 'manual';
 }
 
 /**
