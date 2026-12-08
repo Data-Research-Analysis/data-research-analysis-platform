@@ -276,8 +276,8 @@ async function triggerSync() {
 
         if (success) {
             await $swal.fire({
-                title: 'Sync Started!',
-                text: `${serviceName} sync has been initiated`,
+                title: 'Sync Complete!',
+                text: `${serviceName} data has been updated`,
                 icon: 'success',
                 timer: 2000
             });

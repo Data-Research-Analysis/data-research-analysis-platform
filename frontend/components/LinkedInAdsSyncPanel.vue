@@ -40,8 +40,8 @@ async function triggerSync() {
         const success = await linkedInAds.syncNow(props.dataSourceId);
         if (success) {
             await $swal.fire({
-                title: 'Sync Started!',
-                text: 'LinkedIn Ads sync has been initiated',
+                title: 'Sync Complete!',
+                text: 'LinkedIn Ads data has been updated',
                 icon: 'success',
                 timer: 2000,
                 showConfirmButton: false,
