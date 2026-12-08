@@ -192,6 +192,10 @@ export class GoogleOAuthService {
     /**
      * Get Google Analytics scopes.
      *
+     * `analytics.readonly` covers both the GA4 Data API and the Admin API we
+     * read (properties/data streams); the broad `analytics` read/write scope is
+     * not requested, per Google's least-privilege requirement.
+     *
      * `webmasters.readonly` (Search Console) is bundled with the GA4 consent so
      * the organic search *query* report can be pulled from the Search Console
      * API using the same account the property is linked to. The GA4 Data API
@@ -202,7 +206,6 @@ export class GoogleOAuthService {
     public static getGoogleAnalyticsScopes(): string[] {
         return [
             'https://www.googleapis.com/auth/analytics.readonly',
-            'https://www.googleapis.com/auth/analytics',
             'https://www.googleapis.com/auth/webmasters.readonly',
         ];
     }
@@ -213,7 +216,10 @@ export class GoogleOAuthService {
      */
     public static getGoogleAdManagerScopes(): string[] {
         return [
-            'https://www.googleapis.com/auth/dfp', // DoubleClick for Publishers (Ad Manager)
+            // Read-only Ad Manager scope. The legacy `dfp` scope (reported by
+            // Google as the broader `admanager` scope) is being retired; we
+            // request the narrower read-only scope the app actually needs.
+            'https://www.googleapis.com/auth/admanager.readonly',
         ];
     }
     
