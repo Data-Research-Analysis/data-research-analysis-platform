@@ -6,6 +6,7 @@ import { GoogleAnalyticsProcessor } from '../processors/GoogleAnalyticsProcessor
 import { GoogleAdManagerProcessor } from '../processors/GoogleAdManagerProcessor.js';
 import { GoogleAdsProcessor } from '../processors/GoogleAdsProcessor.js';
 import { MetaAdsProcessor } from '../processors/MetaAdsProcessor.js';
+import { LinkedInAdsProcessor } from '../processors/LinkedInAdsProcessor.js';
 import { EDataSourceType } from '../types/EDataSourceType.js';
 import { EUserType } from '../types/EUserType.js';
 import { ITokenDetails } from '../types/ITokenDetails.js';
@@ -213,6 +214,10 @@ export class SchedulerService {
 
                 case EDataSourceType.META_ADS:
                     await MetaAdsProcessor.getInstance().syncMetaAdsDataSource(dataSource.id, user.id);
+                    break;
+
+                case EDataSourceType.LINKEDIN_ADS:
+                    await LinkedInAdsProcessor.getInstance().syncLinkedInAdsDataSource(dataSource.id, user.id);
                     break;
 
                 default:

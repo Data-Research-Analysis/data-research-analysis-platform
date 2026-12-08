@@ -9,6 +9,7 @@ import { DRAUsersPlatform } from "../models/DRAUsersPlatform.js";
 import { EDataSourceType } from "../types/EDataSourceType.js";
 import { UtilityService } from "../services/UtilityService.js";
 import { META_DEFAULT_SYNC_TYPES } from "../types/IMetaAds.js";
+import { computeNextScheduledSync, SyncSchedule } from "../utils/SyncScheduleUtils.js";
 
 export class MetaAdsProcessor {
     private static instance: MetaAdsProcessor;
@@ -94,6 +95,16 @@ export class MetaAdsProcessor {
             dataSource.organization_id = project.organization_id;
             dataSource.workspace_id = project.workspace_id;
             dataSource.created_at = new Date();
+
+            // Persist the connect-screen sync frequency into the schedule columns
+            // the scheduler and data source page read.
+            const syncFrequency: SyncSchedule =
+                (connectionDetails.api_config?.sync_frequency as SyncSchedule) || 'manual';
+            dataSource.sync_schedule = syncFrequency;
+            dataSource.sync_schedule_time = null;
+            dataSource.sync_enabled = true;
+            dataSource.next_scheduled_sync = computeNextScheduledSync(syncFrequency, null);
+
             const saved = await manager.save(dataSource);
             console.log('✅ Meta Ads data source added successfully with ID:', saved.id);
             return resolve(saved.id);
@@ -184,7 +195,8 @@ export class MetaAdsProcessor {
         startDate: string,
         endDate: string,
         tokenDetails: ITokenDetails,
-        projectId: number
+        projectId: number,
+        syncFrequency?: string
     ): Promise<number | null> {
         const expiryDate = new Date();
         expiryDate.setDate(expiryDate.getDate() + 60);
@@ -197,6 +209,7 @@ export class MetaAdsProcessor {
                 report_types: this.normalizeReportTypes(syncTypes),
                 start_date: startDate,
                 end_date: endDate,
+                sync_frequency: (syncFrequency as 'hourly' | 'daily' | 'weekly' | 'manual') || 'manual',
             },
         };
         return this.addMetaAdsDataSource(name, apiConnectionDetails, tokenDetails, projectId);

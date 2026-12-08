@@ -160,6 +160,7 @@ router.post('/add', validateJWT, requiresProductionAccess, async (req, res) => {
             projectId,
             startDate,
             endDate,
+            sync_frequency,
         } = req.body;
 
         if (!name || !accessToken || !adAccountId || !projectId) {
@@ -184,7 +185,8 @@ router.post('/add', validateJWT, requiresProductionAccess, async (req, res) => {
             projectId,
             startDate || defaultStart,
             endDate || new Date().toISOString().split('T')[0],
-            req.body.tokenDetails
+            req.body.tokenDetails,
+            sync_frequency
         );
 
         if (!dataSourceId) {

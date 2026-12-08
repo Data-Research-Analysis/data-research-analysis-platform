@@ -122,7 +122,8 @@ router.post('/add', validateJWT, async (req, res) => {
             syncConfig.startDate || defaultStart,
             syncConfig.endDate || new Date().toISOString().split('T')[0],
             req.body.tokenDetails,
-            req.body.projectId
+            req.body.projectId,
+            syncConfig.sync_frequency
         );
         
         if (dataSourceId) {

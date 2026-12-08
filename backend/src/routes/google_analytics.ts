@@ -91,7 +91,7 @@ router.post('/add-data-source',
         body('sync_frequency').optional().isIn(['hourly', 'daily', 'weekly', 'manual']),
         body('account_name').optional().trim(),
         body('sync_window_days').optional().isInt({ min: 1, max: 365 }).toInt().withMessage('Sync window days must be between 1 and 365'),
-        body('sync_window_preset').optional().isIn(['last_7_days', 'last_30_days', 'last_90_days', 'last_365_days']),
+        body('sync_window_preset').optional().isIn(['last_7_days', 'last_30_days', 'last_90_days', 'last_365_days', 'custom']),
     ]),
     async (req: Request, res: Response) => {
         try {

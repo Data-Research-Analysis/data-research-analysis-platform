@@ -9,6 +9,7 @@ import { EDataSourceType } from "../types/EDataSourceType.js";
 import { UtilityService } from "../services/UtilityService.js";
 import { NotificationHelperService } from "../services/NotificationHelperService.js";
 import { GOOGLE_DEFAULT_SYNC_TYPES, GOOGLE_LEGACY_SYNC_TYPES } from "../types/IGoogleAds.js";
+import { computeNextScheduledSync, SyncSchedule } from "../utils/SyncScheduleUtils.js";
 
 export class GoogleAdsProcessor {
     private static instance: GoogleAdsProcessor;
@@ -106,6 +107,7 @@ export class GoogleAdsProcessor {
                     report_types: this.normalizeReportTypes(syncConfig.reportTypes),
                     start_date: syncConfig.startDate,
                     end_date: syncConfig.endDate,
+                    sync_frequency: (syncConfig.sync_frequency as 'hourly' | 'daily' | 'weekly' | 'manual') || 'manual',
                 },
             };
 
@@ -125,6 +127,16 @@ export class GoogleAdsProcessor {
             dataSource.organization_id = project.organization_id;
             dataSource.workspace_id = project.workspace_id;
             dataSource.created_at = new Date();
+
+            // Persist the connect-screen sync frequency into the schedule columns
+            // the scheduler and data source page read.
+            const syncFrequency: SyncSchedule =
+                (apiConnectionDetails.api_config?.sync_frequency as SyncSchedule) || 'manual';
+            dataSource.sync_schedule = syncFrequency;
+            dataSource.sync_schedule_time = null;
+            dataSource.sync_enabled = true;
+            dataSource.next_scheduled_sync = computeNextScheduledSync(syncFrequency, null);
+
             const saved = await manager.save(dataSource);
             console.log('✅ Google Ads data source added successfully with ID:', saved.id);
             return resolve(saved.id);
