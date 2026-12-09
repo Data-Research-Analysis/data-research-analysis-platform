@@ -100,46 +100,53 @@ function scrollToPricing(event: any) {
         }
     }
 }
+
+// Header navigation structure (fixes the IA: Platform and Solutions dropdowns).
+const platformNavItems = [
+    { label: 'Features', to: '/features' },
+    { label: 'Sample Plan', to: '/sample-plan' },
+    { label: 'Pricing', to: '/#pricing' },
+];
+
+const solutionsNavItems = [
+    { label: 'Prove Marketing ROI', to: '/prove-marketing-roi' },
+    { label: 'Connect Spend to Revenue', to: '/connect-marketing-spend-to-revenue' },
+    { label: 'Stop Data Drudgery', to: '/invisible-drain' },
+];
 </script>
 <template>
     <div class="relative bg-primary-blue-100 text-white h-10 lg:h-15 shadow-lg z-10" id="top">
         <img src="/logo-words.svg" class="absolute top-0 -left-1 h-18 lg:h-22 bg-black p-2 pl-5 pr-[130px] [clip-path:polygon(0_0,100%_0,70%_100%,0_100%)]" fetchpriority="high" alt="Data Research Analysis" />
-        <div class="absolute top-[5px] right-5 w-3/5 flex flex-row justify-end flex lg:hidden">
+        <div class="absolute top-[5px] right-5 w-3/5 flex flex-row justify-end flex xl:hidden">
             <button type="button" aria-label="Open menu" class="text-2xl cursor-pointer hover:text-gray-300" @click="openDrawer">
                 <font-awesome icon="fas fa-bars" />
             </button>
         </div>
-        <div v-if="!isPublicDashboard" class="absolute lg:top-2 lg:right-10 lg:h-10 hidden lg:block">
+        <div v-if="!isPublicDashboard" class="absolute xl:top-2 xl:right-10 xl:h-10 hidden xl:block">
             <div v-if="!authenticated" class="flex flex-row justify-between items-center h-full">
-                <div class="flex flex-row items-center -mt-2">
+                <div class="flex flex-row items-center">
                     <div class="text-xl font-bold hover:text-gray-300 cursor-pointer">
                         <NuxtLink to="/">Home</NuxtLink>
                     </div>
+                    <nav-dropdown label="Platform" :items="platformNavItems" class="ml-5" />
+                    <div class="text-xl font-bold hover:text-gray-300 cursor-pointer ml-5">
+                        <NuxtLink to="/agencies">Agencies</NuxtLink>
+                    </div>
+                    <div class="text-xl font-bold hover:text-gray-300 cursor-pointer ml-5">
+                        <NuxtLink to="/for-in-house-teams">In-house</NuxtLink>
+                    </div>
+                    <nav-dropdown label="Solutions" :items="solutionsNavItems" class="ml-5" />
                     <div class="text-xl font-bold hover:text-gray-300 cursor-pointer ml-5">
                         <NuxtLink to="/articles">Blog</NuxtLink>
                     </div>
                     <div class="text-xl font-bold hover:text-gray-300 cursor-pointer ml-5">
                         <NuxtLink to="/#pricing">Pricing</NuxtLink>
                     </div>
-                    <div class="text-xl font-bold hover:text-gray-300 cursor-pointer ml-5">
-                        <NuxtLink to="/agencies">Agencies</NuxtLink>
-                    </div>
-                    <div class="text-xl font-bold hover:text-gray-300 cursor-pointer ml-5">
-                        <NuxtLink to="/features">Features</NuxtLink>
-                    </div>
-                    <div class="text-xl font-bold hover:text-gray-300 cursor-pointer ml-5">
+                    <div class="text-xl font-bold hover:text-gray-300 cursor-pointer ml-5 mr-8">
                         <NuxtLink to="/login" class="text-xl font-bold hover:text-gray-300">Login</NuxtLink>
                     </div>
                 </div>
-                <div class="flex flex-row">
-                    <div class="flex flex-row mr-5">
-                        <button type="button" aria-label="GitHub" class="ml-5 text-4xl hover:text-gray-300 cursor-pointer" @click="openGithub()">
-                            <font-awesome icon="fab fa-github-square" />
-                        </button>
-                        <button type="button" aria-label="LinkedIn" class="ml-5 text-4xl hover:text-gray-300 cursor-pointer" @click="openLinkedin()">
-                            <font-awesome icon="fab fa-linkedin" />
-                        </button>
-                    </div>
+                <div class="flex flex-row items-center h-full">
                     <div class="flex flex-row mr-5 hidden lg:block">
                         <combo-button label="Start free" color="white" class="w-full h-10 mr-2 shadow-lg cursor-pointer" @click="gotoRegister()"/>
                     </div>
