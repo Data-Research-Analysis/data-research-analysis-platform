@@ -41,7 +41,8 @@ describe('GoogleOAuthService - OAuth Extension for GAM', () => {
             expect(scopes).toBeDefined();
             expect(Array.isArray(scopes)).toBe(true);
             expect(scopes.length).toBeGreaterThan(0);
-            expect(scopes).toContain('https://www.googleapis.com/auth/admanager.readonly');
+            expect(scopes).toContain('https://www.googleapis.com/auth/admanager');
+            expect(scopes).not.toContain('https://www.googleapis.com/auth/admanager.readonly');
         });
         
         it('should return combined scopes for all Google services', () => {
@@ -123,7 +124,8 @@ describe('GoogleOAuthService - OAuth Extension for GAM', () => {
             expect(authUrl).toBeDefined();
             expect(typeof authUrl).toBe('string');
             expect(authUrl).toContain('https://accounts.google.com/o/oauth2');
-            expect(authUrl).toContain('admanager.readonly');
+            expect(authUrl).toContain('admanager');
+            expect(authUrl).not.toContain('admanager.readonly');
             expect(authUrl).toContain('state=gam-test-state');
         });
         
@@ -137,7 +139,8 @@ describe('GoogleOAuthService - OAuth Extension for GAM', () => {
             expect(authUrl).toContain('scope=');
             // Should include both GA and GAM scopes
             expect(authUrl).toContain('analytics');
-            expect(authUrl).toContain('admanager.readonly');
+            expect(authUrl).toContain('admanager');
+            expect(authUrl).not.toContain('admanager.readonly');
         });
         
         it('should include offline access type', () => {

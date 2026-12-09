@@ -19,7 +19,7 @@ jest.mock('../../../services/GoogleOAuthService.js', () => ({
             revokeToken: jest.fn()
         })),
         getGoogleAnalyticsScopes: jest.fn(() => ['https://www.googleapis.com/auth/analytics.readonly']),
-        getGoogleAdManagerScopes: jest.fn(() => ['https://www.googleapis.com/auth/dfp']),
+        getGoogleAdManagerScopes: jest.fn(() => ['https://www.googleapis.com/auth/admanager']),
         getGoogleAdsScopes: jest.fn(() => ['https://www.googleapis.com/auth/adwords'])
     }
 }));

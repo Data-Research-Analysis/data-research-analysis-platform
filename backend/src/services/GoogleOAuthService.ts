@@ -216,10 +216,15 @@ export class GoogleOAuthService {
      */
     public static getGoogleAdManagerScopes(): string[] {
         return [
-            // Read-only Ad Manager scope. The legacy `dfp` scope (reported by
-            // Google as the broader `admanager` scope) is being retired; we
-            // request the narrower read-only scope the app actually needs.
-            'https://www.googleapis.com/auth/admanager.readonly',
+            // Full read/write Ad Manager scope. `admanager.readonly` is not
+            // sufficient: the app builds ad-hoc reports it runs on demand, and
+            // Google's Ad Manager API only allows
+            // `ReportService.CreateReport` (and `UpdateReport`) with the full
+            // `admanager` scope (`admanager.readonly` returns
+            // ACCESS_TOKEN_SCOPE_INSUFFICIENT / 403). Read access is already
+            // restricted by Ad Manager user roles, so this remains least
+            // privilege for the reporting flow we offer.
+            'https://www.googleapis.com/auth/admanager',
         ];
     }
     
