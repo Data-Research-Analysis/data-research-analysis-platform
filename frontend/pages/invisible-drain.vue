@@ -230,6 +230,7 @@ useHead({
                 </div>
             </div>
         </section>
+        <related-problems self="drain" />
         <partner-trust-badges />
     </div>
 </template>
