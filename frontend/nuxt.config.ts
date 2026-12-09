@@ -164,6 +164,16 @@ export default defineNuxtConfig({
     build: {
       target: 'esnext',
     },
+    // The vite-node SSR module loader defaults to a 60s request timeout. When the
+    // dev server performs a cold build (dependency pre-bundling, first SSR module
+    // transforms) inside Docker or on a busy machine, a single module can take
+    // longer than that, which surfaces as "Request timeout after 60000ms for
+    // type: module" and crashes the render. Give slow cold builds more headroom.
+    // NOTE: this must live here, not in the NUXT_VITE_NODE_OPTIONS env var, which
+    // @nuxt/vite-builder overwrites with its own serialized options at runtime.
+    viteNode: {
+      requestTimeout: 180000,
+    },
   },
   plugins: [
     { src: '~/plugins/recaptcha.ts', mode: 'client' },
