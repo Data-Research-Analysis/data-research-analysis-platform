@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ARTICLE_LISTING_SILOS, getSiloByKey } from '@/constants/articleSilos';
+
 const route = useRoute();
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl || 'https://www.dataresearchanalysis.com';
@@ -12,16 +14,32 @@ const { articles: allArticles, pending, error } = await usePublicArticles();
 
 const PAGE_SIZE = 12;
 
-// Filter to only show published articles and sort by date (newest first)
+// Active category from `?category=` (only a known silo key is honoured).
+const activeCategory = computed<string | null>(() => {
+    const raw = route.query.category;
+    if (typeof raw !== 'string' || !raw) return null;
+    return getSiloByKey(raw) ? raw : null;
+});
+
+const activeSilo = computed(() =>
+    activeCategory.value ? getSiloByKey(activeCategory.value) : undefined
+);
+
+// Filter to only show published articles and sort by date (newest first).
 const publishedArticles = computed(() => {
     if (!allArticles.value) return [];
-    return allArticles.value
-        .filter((article: any) => article.article.publish_status === 'published')
-        .sort((a: any, b: any) => {
-            const dateA = new Date(a.article.updated_at || a.article.created_at);
-            const dateB = new Date(b.article.updated_at || b.article.created_at);
-            return dateB.getTime() - dateA.getTime(); // Descending order (newest first)
-        });
+    let list = allArticles.value.filter((article: any) => article.article.publish_status === 'published');
+
+    if (activeSilo.value) {
+        const siloSlugs = new Set(activeSilo.value.slugs);
+        list = list.filter((article: any) => siloSlugs.has(article.article.slug));
+    }
+
+    return list.sort((a: any, b: any) => {
+        const dateA = new Date(a.article.updated_at || a.article.created_at);
+        const dateB = new Date(b.article.updated_at || b.article.created_at);
+        return dateB.getTime() - dateA.getTime(); // Descending order (newest first)
+    });
 });
 
 const totalPages = computed(() => Math.max(1, Math.ceil(publishedArticles.value.length / PAGE_SIZE)));
@@ -37,7 +55,27 @@ const paginatedArticles = computed(() => {
     return publishedArticles.value.slice(start, start + PAGE_SIZE);
 });
 
-const pageUrl = (page: number) => page <= 1 ? `${siteUrl}/articles` : `${siteUrl}/articles?page=${page}`;
+function buildListingPath(page: number): string {
+    const params = new URLSearchParams();
+    if (activeCategory.value) params.set('category', activeCategory.value);
+    if (page > 1) params.set('page', String(page));
+    const query = params.toString();
+    return query ? `/articles?${query}` : '/articles';
+}
+
+const pageUrl = (page: number) => `${siteUrl}${buildListingPath(page)}`;
+
+const pageTitle = computed(() =>
+    activeSilo.value
+        ? `${activeSilo.value.label} Articles | Data Research Analysis`
+        : 'Marketing Analytics Articles | Data Research Analysis'
+);
+
+const pageDescription = computed(() =>
+    activeSilo.value
+        ? activeSilo.value.description
+        : 'Practical articles on marketing analytics, attribution, GA4, dashboards, and proving ROI — written for CMOs and marketing teams who need clear answers.'
+);
 
 function formatDate(dateString?: string) {
     if (!dateString) return 'N/A';
@@ -48,68 +86,23 @@ function formatDate(dateString?: string) {
 
 // SEO Meta Tags
 useHead({
-    title: 'Marketing Analytics Articles | Data Research Analysis',
+    title: pageTitle,
     meta: [
-        {
-            name: 'description',
-            content: 'Practical articles on marketing analytics, attribution, GA4, dashboards, and proving ROI — written for CMOs and marketing teams who need clear answers.'
-        },
-        {
-            name: 'author',
-            content: 'Data Research Analysis'
-        },
-        {
-            name: 'robots',
-            content: 'index, follow'
-        },
-        {
-            property: 'og:type',
-            content: 'website'
-        },
-        {
-            property: 'og:title',
-            content: 'Marketing Analytics Articles | Data Research Analysis'
-        },
-        {
-            property: 'og:description',
-            content: 'Practical articles on marketing analytics, attribution, GA4, dashboards, and proving ROI for CMOs and marketing teams.'
-        },
-        {
-            property: 'og:url',
-            content: () => pageUrl(currentPage.value)
-        },
-        {
-            property: 'og:image',
-            content: OG_IMAGE
-        },
-        {
-            property: 'og:image:width',
-            content: '1200'
-        },
-        {
-            property: 'og:image:height',
-            content: '630'
-        },
-        {
-            property: 'og:image:alt',
-            content: 'Data Research Analysis — marketing analytics articles'
-        },
-        {
-            name: 'twitter:card',
-            content: 'summary_large_image'
-        },
-        {
-            name: 'twitter:title',
-            content: 'Marketing Analytics Articles | Data Research Analysis'
-        },
-        {
-            name: 'twitter:description',
-            content: 'Practical articles on marketing analytics, attribution, GA4, dashboards, and proving ROI.'
-        },
-        {
-            name: 'twitter:image',
-            content: OG_IMAGE
-        }
+        { name: 'description', content: pageDescription },
+        { name: 'author', content: 'Data Research Analysis' },
+        { name: 'robots', content: 'index, follow' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:title', content: pageTitle },
+        { property: 'og:description', content: pageDescription },
+        { property: 'og:url', content: () => pageUrl(currentPage.value) },
+        { property: 'og:image', content: OG_IMAGE },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'Data Research Analysis — marketing analytics articles' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: pageTitle },
+        { name: 'twitter:description', content: pageDescription },
+        { name: 'twitter:image', content: OG_IMAGE },
     ],
     link: computed(() => {
         const links: Array<Record<string, string>> = [
@@ -147,11 +140,40 @@ useHead({
         <!-- Breadcrumbs -->
         <breadcrumbs-schema :items="[
             { name: 'Home', path: '/' },
-            { name: 'Articles' }
+            ...(activeSilo ? [{ name: 'Articles', path: '/articles' }, { name: activeSilo.label }] : [{ name: 'Articles' }])
         ]" class="mb-4 ml-2" />
-        
-        <h1 class="mb-5 ml-2">Marketing Analytics Articles</h1>
-        
+
+        <h1 class="mb-2 ml-2">{{ activeSilo ? activeSilo.label : 'Marketing Analytics Articles' }}</h1>
+        <p v-if="activeSilo" class="mb-5 ml-2 text-gray-600 max-w-3xl">{{ activeSilo.description }}</p>
+
+        <!-- Category filter -->
+        <nav v-if="!pending && !error" class="ml-2 mb-6 flex flex-wrap items-center gap-2" aria-label="Article categories">
+            <NuxtLink
+                to="/articles"
+                :class="[
+                    'px-4 py-2 rounded-full font-semibold text-sm border transition-colors',
+                    !activeSilo
+                        ? 'bg-primary-blue-100 text-white border-primary-blue-100'
+                        : 'bg-white text-primary-blue-100 border-primary-blue-100 hover:bg-primary-blue-100 hover:text-white'
+                ]"
+            >
+                All
+            </NuxtLink>
+            <NuxtLink
+                v-for="silo in ARTICLE_LISTING_SILOS"
+                :key="silo.key"
+                :to="`/articles?category=${silo.key}`"
+                :class="[
+                    'px-4 py-2 rounded-full font-semibold text-sm border transition-colors',
+                    activeCategory === silo.key
+                        ? 'bg-primary-blue-100 text-white border-primary-blue-100'
+                        : 'bg-white text-primary-blue-100 border-primary-blue-100 hover:bg-primary-blue-100 hover:text-white'
+                ]"
+            >
+                {{ silo.label }}
+            </NuxtLink>
+        </nav>
+
         <!-- Loading State -->
         <div v-if="pending" class="flex flex-col h-full mt-20">
             <div class="justify-center text-center text-gray-500 text-2xl font-bold">
@@ -203,7 +225,7 @@ useHead({
             <nav v-if="totalPages > 1" class="flex justify-center items-center gap-3 mt-8" aria-label="Articles pagination">
                 <NuxtLink
                     v-if="currentPage > 1"
-                    :to="currentPage === 2 ? '/articles' : `/articles?page=${currentPage - 1}`"
+                    :to="buildListingPath(currentPage - 1)"
                     class="px-4 h-10 flex items-center border border-primary-blue-100 rounded font-semibold hover:bg-primary-blue-100 hover:text-white transition-colors"
                 >
                     Previous
@@ -211,7 +233,7 @@ useHead({
                 <span class="px-4 h-10 flex items-center text-gray-600">Page {{ currentPage }} of {{ totalPages }}</span>
                 <NuxtLink
                     v-if="currentPage < totalPages"
-                    :to="`/articles?page=${currentPage + 1}`"
+                    :to="buildListingPath(currentPage + 1)"
                     class="px-4 h-10 flex items-center border border-primary-blue-100 rounded font-semibold hover:bg-primary-blue-100 hover:text-white transition-colors"
                 >
                     Next
@@ -222,7 +244,12 @@ useHead({
         <!-- No Articles -->
         <div v-else class="flex flex-col h-full mt-20">
             <div class="justify-center text-center text-gray-500 text-2xl font-bold">
-                No articles available at the moment.
+                No articles available in this category yet.
+            </div>
+            <div v-if="activeSilo && activeSilo.hub !== buildListingPath(1)" class="justify-center text-center mt-4">
+                <NuxtLink :to="activeSilo.hub" class="inline-block px-4 py-2 bg-primary-blue-100 text-white font-bold rounded hover:bg-primary-blue-200">
+                    Explore {{ activeSilo.anchor }}
+                </NuxtLink>
             </div>
         </div>
     </tab-content-panel>
