@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useLoggedInUserStore } from "@/stores/logged_in_user";
-import { getArticleSilo } from "@/constants/articleSilos";
+import { slugifyCategory } from "@/composables/Utils";
 const route = useRoute();
 const router = useRouter();
 const slug = computed(() => String(route.params.articleslug));
@@ -32,16 +32,29 @@ const { getArticleSchema, getBreadcrumbSchema } = useStructuredData();
 // Find the current article by slug
 const article = computed(() => articleData.value);
 
-// Silo the article belongs to (navigation architecture fix). Drives the
-// up-link and the breadcrumb so every article points up to its topic hub.
-const articleSilo = computed(() => getArticleSilo(slug.value));
+// Primary category of the article (first actual category from the backend).
+// Drives the up-link and the breadcrumb so the article points up to its real
+// category listing rather than a hard-coded silo.
+const primaryCategory = computed(() => {
+    const cats = article.value?.categories ?? [];
+    if (!cats.length) return null;
+    const category = cats[0];
+    const slug = slugifyCategory(category.title) || String(category.id);
+    return {
+        id: category.id,
+        title: category.title,
+        slug,
+        to: `/articles?category=${slug}`,
+    };
+});
 
 const breadcrumbItems = computed(() => {
-    const items: Array<{ name: string; path?: string }> = [{ name: 'Home', path: '/' }];
-    if (articleSilo.value) {
-        items.push({ name: articleSilo.value.anchor, path: articleSilo.value.hub });
-    } else {
-        items.push({ name: 'Articles', path: '/articles' });
+    const items: Array<{ name: string; path?: string }> = [
+        { name: 'Home', path: '/' },
+        { name: 'Articles', path: '/articles' },
+    ];
+    if (primaryCategory.value) {
+        items.push({ name: primaryCategory.value.title, path: primaryCategory.value.to });
     }
     items.push({ name: article.value?.article?.title ?? '' });
     return items;
@@ -216,10 +229,11 @@ useHead({
         });
 
         const breadcrumbSchema = getBreadcrumbSchema(
-            articleSilo.value
+            primaryCategory.value
                 ? [
                     { name: 'Home', url: siteUrl },
-                    { name: articleSilo.value.anchor, url: `${siteUrl}${articleSilo.value.hub}` },
+                    { name: 'Articles', url: `${siteUrl}/articles` },
+                    { name: primaryCategory.value.title, url: `${siteUrl}${primaryCategory.value.to}` },
                     { name: data.title, url: `${siteUrl}/articles/${slug.value}` }
                 ]
                 : [
@@ -363,12 +377,12 @@ useHead({
                      itemtype="https://schema.org/Article">
                 <header>
                     <NuxtLink
-                        v-if="articleSilo"
-                        :to="articleSilo.hub"
+                        v-if="primaryCategory"
+                        :to="primaryCategory.to"
                         class="inline-flex items-center gap-2 mb-4 text-sm font-semibold text-primary-blue-100 hover:text-primary-blue-200"
                     >
                         <font-awesome icon="fas fa-arrow-left" class="text-xs" />
-                        {{ articleSilo.anchor }}
+                        {{ primaryCategory.title }}
                     </NuxtLink>
                     <h1 class="mb-5" itemprop="headline">{{ article.article.title }}</h1>
                     <div class="flex flex-col mb-4 pb-4 border-b border-gray-200">
