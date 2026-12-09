@@ -83,6 +83,13 @@ export function isPlatformLoginEnabled() {
 export function cleanString(str: string) {
     return str.replace(/[^a-zA-Z0-9]/g, "");
 }
+export function slugifyCategory(title: string) {
+    return title
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
 export function countryCodes() {
     return [
             {"name":"Afghanistan","iso_2":"AF","iso_3":"AFG","code":"93"},
