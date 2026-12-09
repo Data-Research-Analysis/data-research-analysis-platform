@@ -432,6 +432,17 @@ export class GoogleAdManagerService {
             console.error('❌ Failed to run GAM report:', error);
             console.error('❌ Error details:', JSON.stringify(error, null, 2));
             
+            // A 403 ACCESS_TOKEN_SCOPE_INSUFFICIENT means the connected account
+            // was authorized without the full `admanager` scope this reporting
+            // flow needs (e.g. a stale `admanager.readonly` consent). The only
+            // fix is for the user to reconnect the data source.
+            const statusCode = error?.code ?? error?.status ?? error?.response?.status;
+            const scopeErrorBody =
+                `${error?.cause?.message ?? ''} ${error?.message ?? ''}`;
+            if (statusCode === 403 && scopeErrorBody.includes('ACCESS_TOKEN_SCOPE_INSUFFICIENT')) {
+                throw new Error('Google Ad Manager permission is missing or insufficient. Please reconnect your Google account for this data source.');
+            }
+            
             // Provide user-friendly error messages
             if (error.code === 7 || error.code === 16) {
                 throw new Error('Authentication failed. Please reconnect your Google account.');
