@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ARTICLE_LISTING_SILOS, getSiloByKey } from '@/constants/articleSilos';
+import { slugifyCategory } from '@/composables/Utils';
 
 const route = useRoute();
 const config = useRuntimeConfig();
@@ -14,35 +14,52 @@ const { articles: allArticles, pending, error } = await usePublicArticles();
 
 const PAGE_SIZE = 12;
 
-// Active category from `?category=` (only a known silo key is honoured).
-const activeCategory = computed<string | null>(() => {
-    const raw = route.query.category;
-    if (typeof raw !== 'string' || !raw) return null;
-    return getSiloByKey(raw) ? raw : null;
-});
-
-const activeSilo = computed(() =>
-    activeCategory.value ? getSiloByKey(activeCategory.value) : undefined
-);
-
-// Filter to only show published articles and sort by date (newest first).
+// All published articles, newest first. The list endpoint is already filtered
+// to published articles; this is a defensive re-check plus date sort.
 const publishedArticles = computed(() => {
     if (!allArticles.value) return [];
-    let list = allArticles.value.filter((article: any) => article.article.publish_status === 'published');
-
-    if (activeSilo.value) {
-        const siloSlugs = new Set(activeSilo.value.slugs);
-        list = list.filter((article: any) => siloSlugs.has(article.article.slug));
-    }
-
-    return list.sort((a: any, b: any) => {
-        const dateA = new Date(a.article.updated_at || a.article.created_at);
-        const dateB = new Date(b.article.updated_at || b.article.created_at);
-        return dateB.getTime() - dateA.getTime(); // Descending order (newest first)
-    });
+    return allArticles.value
+        .filter((article: any) => article.article.publish_status === 'published')
+        .sort((a: any, b: any) => {
+            const dateA = new Date(a.article.updated_at || a.article.created_at);
+            const dateB = new Date(b.article.updated_at || b.article.created_at);
+            return dateB.getTime() - dateA.getTime(); // Descending order (newest first)
+        });
 });
 
-const totalPages = computed(() => Math.max(1, Math.ceil(publishedArticles.value.length / PAGE_SIZE)));
+// Distinct actual categories attached to published articles, sorted by title.
+const categories = computed(() => {
+    const map = new Map<number, { id: number; title: string; slug: string }>();
+    for (const article of publishedArticles.value) {
+        for (const category of article.categories ?? []) {
+            if (!map.has(category.id)) {
+                map.set(category.id, {
+                    id: category.id,
+                    title: category.title,
+                    slug: slugifyCategory(category.title) || String(category.id),
+                });
+            }
+        }
+    }
+    return [...map.values()].sort((a, b) => a.title.localeCompare(b.title));
+});
+
+// Active category from `?category=` (a slugified category title).
+const activeCategory = computed(() => {
+    const raw = route.query.category;
+    if (typeof raw !== 'string' || !raw) return undefined;
+    return categories.value.find((category) => category.slug === raw);
+});
+
+const filteredArticles = computed(() => {
+    if (!activeCategory.value) return publishedArticles.value;
+    const categoryId = activeCategory.value.id;
+    return publishedArticles.value.filter((article: any) =>
+        (article.categories ?? []).some((category: any) => category.id === categoryId)
+    );
+});
+
+const totalPages = computed(() => Math.max(1, Math.ceil(filteredArticles.value.length / PAGE_SIZE)));
 
 const currentPage = computed(() => {
     const raw = parseInt(String(route.query.page ?? '1'), 10);
@@ -52,12 +69,12 @@ const currentPage = computed(() => {
 
 const paginatedArticles = computed(() => {
     const start = (currentPage.value - 1) * PAGE_SIZE;
-    return publishedArticles.value.slice(start, start + PAGE_SIZE);
+    return filteredArticles.value.slice(start, start + PAGE_SIZE);
 });
 
 function buildListingPath(page: number): string {
     const params = new URLSearchParams();
-    if (activeCategory.value) params.set('category', activeCategory.value);
+    if (activeCategory.value) params.set('category', activeCategory.value.slug);
     if (page > 1) params.set('page', String(page));
     const query = params.toString();
     return query ? `/articles?${query}` : '/articles';
@@ -66,14 +83,14 @@ function buildListingPath(page: number): string {
 const pageUrl = (page: number) => `${siteUrl}${buildListingPath(page)}`;
 
 const pageTitle = computed(() =>
-    activeSilo.value
-        ? `${activeSilo.value.label} Articles | Data Research Analysis`
+    activeCategory.value
+        ? `${activeCategory.value.title} Articles | Data Research Analysis`
         : 'Marketing Analytics Articles | Data Research Analysis'
 );
 
 const pageDescription = computed(() =>
-    activeSilo.value
-        ? activeSilo.value.description
+    activeCategory.value
+        ? `Practical articles and guides on ${activeCategory.value.title.toLowerCase()} — written for CMOs and marketing teams who need clear answers.`
         : 'Practical articles on marketing analytics, attribution, GA4, dashboards, and proving ROI — written for CMOs and marketing teams who need clear answers.'
 );
 
@@ -140,19 +157,18 @@ useHead({
         <!-- Breadcrumbs -->
         <breadcrumbs-schema :items="[
             { name: 'Home', path: '/' },
-            ...(activeSilo ? [{ name: 'Articles', path: '/articles' }, { name: activeSilo.label }] : [{ name: 'Articles' }])
+            ...(activeCategory ? [{ name: 'Articles', path: '/articles' }, { name: activeCategory.title }] : [{ name: 'Articles' }])
         ]" class="mb-4 ml-2" />
 
-        <h1 class="mb-2 ml-2">{{ activeSilo ? activeSilo.label : 'Marketing Analytics Articles' }}</h1>
-        <p v-if="activeSilo" class="mb-5 ml-2 text-gray-600 max-w-3xl">{{ activeSilo.description }}</p>
+        <h1 class="mb-2 ml-2">{{ activeCategory ? activeCategory.title : 'Marketing Analytics Articles' }}</h1>
 
         <!-- Category filter -->
-        <nav v-if="!pending && !error" class="ml-2 mb-6 flex flex-wrap items-center gap-2" aria-label="Article categories">
+        <nav v-if="categories.length" class="ml-2 mb-6 flex flex-wrap items-center gap-2" aria-label="Article categories">
             <NuxtLink
                 to="/articles"
                 :class="[
                     'px-4 py-2 rounded-full font-semibold text-sm border transition-colors',
-                    !activeSilo
+                    !activeCategory
                         ? 'bg-primary-blue-100 text-white border-primary-blue-100'
                         : 'bg-white text-primary-blue-100 border-primary-blue-100 hover:bg-primary-blue-100 hover:text-white'
                 ]"
@@ -160,17 +176,17 @@ useHead({
                 All
             </NuxtLink>
             <NuxtLink
-                v-for="silo in ARTICLE_LISTING_SILOS"
-                :key="silo.key"
-                :to="`/articles?category=${silo.key}`"
+                v-for="category in categories"
+                :key="category.id"
+                :to="`/articles?category=${category.slug}`"
                 :class="[
                     'px-4 py-2 rounded-full font-semibold text-sm border transition-colors',
-                    activeCategory === silo.key
+                    activeCategory?.id === category.id
                         ? 'bg-primary-blue-100 text-white border-primary-blue-100'
                         : 'bg-white text-primary-blue-100 border-primary-blue-100 hover:bg-primary-blue-100 hover:text-white'
                 ]"
             >
-                {{ silo.label }}
+                {{ category.title }}
             </NuxtLink>
         </nav>
 
@@ -189,7 +205,7 @@ useHead({
         </div>
 
         <!-- Articles List -->
-        <div v-else-if="paginatedArticles && paginatedArticles.length">
+        <div v-else-if="paginatedArticles.length">
             <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 <div v-for="article in paginatedArticles" :key="article.article.id">
                     <div class="flex flex-col justify-between bg-white border border-primary-blue-100 border-solid p-4 rounded shadow hover:shadow-lg transition-shadow duration-200 min-h-80 h-full">
@@ -245,11 +261,6 @@ useHead({
         <div v-else class="flex flex-col h-full mt-20">
             <div class="justify-center text-center text-gray-500 text-2xl font-bold">
                 No articles available in this category yet.
-            </div>
-            <div v-if="activeSilo && activeSilo.hub !== buildListingPath(1)" class="justify-center text-center mt-4">
-                <NuxtLink :to="activeSilo.hub" class="inline-block px-4 py-2 bg-primary-blue-100 text-white font-bold rounded hover:bg-primary-blue-200">
-                    Explore {{ activeSilo.anchor }}
-                </NuxtLink>
             </div>
         </div>
     </tab-content-panel>
