@@ -57,14 +57,14 @@ function closeDrawer() {
 </script>
 <template>
     <div>
-        <div class="bg-black opacity-50 w-full h-full z-40 fixed top-0 left-0 lg:hidden"
+        <div class="bg-black opacity-50 w-full h-full z-40 fixed top-0 left-0 xl:hidden"
             :class="{
                 'hidden': !props.drawerOpen,
                 'block': props.drawerOpen
             }"
              @click="closeDrawer"
         ></div>
-        <div class="bg-primary-blue-200 w-2/3 h-full z-50 fixed top-0 left-0 lg:hidden 
+        <div class="bg-primary-blue-200 w-2/3 h-full z-50 fixed top-0 left-0 xl:hidden overflow-y-auto
                     transition-all duration-500 transform"
             :class="{
                 'translate-x-0': props.drawerOpen,
@@ -76,21 +76,37 @@ function closeDrawer() {
             </div>
             
             <!-- Unauthenticated Menu -->
-            <div v-if="!authenticated" class="flex flex-col mt-20 ml-2">
-                <div class="text-xl font-bold hover:text-gray-300 cursor-pointer" @click="closeDrawer">
-                    <NuxtLink to="/">Home</NuxtLink>
+            <div v-if="!authenticated" class="flex flex-col pt-24 pb-20 pr-4 ml-2">
+                <div class="text-sm uppercase tracking-wider text-gray-300 font-bold">Platform</div>
+                <div class="text-xl font-bold mt-2 ml-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
+                    <NuxtLink to="/features">Features</NuxtLink>
                 </div>
-                <div class="text-xl font-bold mt-2 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
-                    <NuxtLink to="/articles">Blog</NuxtLink>
+                <div class="text-xl font-bold mt-2 ml-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
+                    <NuxtLink to="/sample-plan">Sample Plan</NuxtLink>
                 </div>
-                <div class="text-xl font-bold mt-2 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
+                <div class="text-xl font-bold mt-2 ml-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
                     <NuxtLink to="/#pricing">Pricing</NuxtLink>
                 </div>
-                <div class="text-xl font-bold mt-2 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
+                <div class="w-3/4 h-1 bg-white mt-4"></div>
+                <div class="text-xl font-bold mt-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
                     <NuxtLink to="/agencies">Agencies</NuxtLink>
                 </div>
                 <div class="text-xl font-bold mt-2 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
-                    <NuxtLink to="/features">Features</NuxtLink>
+                    <NuxtLink to="/for-in-house-teams">In-house</NuxtLink>
+                </div>
+                <div class="text-sm uppercase tracking-wider text-gray-300 font-bold mt-4">Solutions</div>
+                <div class="text-xl font-bold mt-2 ml-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
+                    <NuxtLink to="/prove-marketing-roi">Prove Marketing ROI</NuxtLink>
+                </div>
+                <div class="text-xl font-bold mt-2 ml-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
+                    <NuxtLink to="/connect-marketing-spend-to-revenue">Connect Spend to Revenue</NuxtLink>
+                </div>
+                <div class="text-xl font-bold mt-2 ml-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
+                    <NuxtLink to="/invisible-drain">Stop Data Drudgery</NuxtLink>
+                </div>
+                <div class="w-3/4 h-1 bg-white mt-4"></div>
+                <div class="text-xl font-bold mt-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
+                    <NuxtLink to="/articles">Blog</NuxtLink>
                 </div>
                 <div class="flex flex-row mr-5 mt-5 gap-3">
                     <NuxtLink to="/login" class="text-xl font-bold hover:text-gray-300" @click="closeDrawer()">Login</NuxtLink>
@@ -106,7 +122,7 @@ function closeDrawer() {
             </div>
             
             <!-- Authenticated Menu -->
-            <div v-else class="flex flex-col mt-20 ml-2">
+            <div v-else class="flex flex-col pt-24 pb-20 pr-4 ml-2">
                 <!-- Organization Switcher -->
                 <div class="mb-4">
                     <organization-switcher />
