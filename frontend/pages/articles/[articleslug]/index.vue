@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useLoggedInUserStore } from "@/stores/logged_in_user";
+import { getArticleSilo } from "@/constants/articleSilos";
 const route = useRoute();
 const router = useRouter();
 const slug = computed(() => String(route.params.articleslug));
@@ -30,6 +31,21 @@ const { getArticleSchema, getBreadcrumbSchema } = useStructuredData();
 
 // Find the current article by slug
 const article = computed(() => articleData.value);
+
+// Silo the article belongs to (navigation architecture fix). Drives the
+// up-link and the breadcrumb so every article points up to its topic hub.
+const articleSilo = computed(() => getArticleSilo(slug.value));
+
+const breadcrumbItems = computed(() => {
+    const items: Array<{ name: string; path?: string }> = [{ name: 'Home', path: '/' }];
+    if (articleSilo.value) {
+        items.push({ name: articleSilo.value.anchor, path: articleSilo.value.hub });
+    } else {
+        items.push({ name: 'Articles', path: '/articles' });
+    }
+    items.push({ name: article.value?.article?.title ?? '' });
+    return items;
+});
 
 // Never render a fallback/soft-404 page with a 200 status for a real article.
 // A transient backend failure (e.g. rate limiting) must return 503 so search
@@ -199,11 +215,19 @@ useHead({
             image: articleImage
         });
 
-        const breadcrumbSchema = getBreadcrumbSchema([
-            { name: 'Home', url: siteUrl },
-            { name: 'Articles', url: `${siteUrl}/articles` },
-            { name: data.title, url: `${siteUrl}/articles/${slug.value}` }
-        ]);
+        const breadcrumbSchema = getBreadcrumbSchema(
+            articleSilo.value
+                ? [
+                    { name: 'Home', url: siteUrl },
+                    { name: articleSilo.value.anchor, url: `${siteUrl}${articleSilo.value.hub}` },
+                    { name: data.title, url: `${siteUrl}/articles/${slug.value}` }
+                ]
+                : [
+                    { name: 'Home', url: siteUrl },
+                    { name: 'Articles', url: `${siteUrl}/articles` },
+                    { name: data.title, url: `${siteUrl}/articles/${slug.value}` }
+                ]
+        );
 
         return [articleSchema, breadcrumbSchema].map((schema) => ({
             type: 'application/ld+json',
@@ -302,11 +326,7 @@ useHead({
     <div class="flex flex-col">
         <!-- Breadcrumbs -->
         <div v-if="article && !pending" class="max-w-200 mx-auto w-full px-4 md:px-10 mt-5">
-            <breadcrumbs-schema :items="[
-                { name: 'Home', path: '/' },
-                { name: 'Articles', path: '/articles' },
-                { name: article.article.title }
-            ]" />
+            <breadcrumbs-schema :items="breadcrumbItems" />
         </div>
 
         <!-- Loading State -->
@@ -342,6 +362,14 @@ useHead({
                      itemscope 
                      itemtype="https://schema.org/Article">
                 <header>
+                    <NuxtLink
+                        v-if="articleSilo"
+                        :to="articleSilo.hub"
+                        class="inline-flex items-center gap-2 mb-4 text-sm font-semibold text-primary-blue-100 hover:text-primary-blue-200"
+                    >
+                        <font-awesome icon="fas fa-arrow-left" class="text-xs" />
+                        {{ articleSilo.anchor }}
+                    </NuxtLink>
                     <h1 class="mb-5" itemprop="headline">{{ article.article.title }}</h1>
                     <div class="flex flex-col mb-4 pb-4 border-b border-gray-200">
                         <div class="flex items-center text-sm text-gray-600 space-x-4">
