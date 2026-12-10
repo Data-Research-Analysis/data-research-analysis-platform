@@ -114,5 +114,6 @@ const securityPoints = [
                 </div>
             </div>
         </section>
+        <hub-articles />
     </div>
 </template>

@@ -33,5 +33,6 @@ useHead({
             </p>
         </section>
         <faq-section />
+        <hub-articles />
     </div>
 </template>

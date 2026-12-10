@@ -32,5 +32,6 @@ useHead({
         <ai-showcase />
         <pricing-section id="pricing" hide-faq />
         <faq-section />
+        <hub-articles />
     </div>
 </template>

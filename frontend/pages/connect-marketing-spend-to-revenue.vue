@@ -215,6 +215,7 @@ useHead({
             </div>
         </section>
         <related-problems self="spend" />
+        <hub-articles />
         <partner-trust-badges />
     </div>
 </template>
