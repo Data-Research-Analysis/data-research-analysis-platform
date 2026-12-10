@@ -3,6 +3,7 @@ import { DRAUsersPlatform } from './DRAUsersPlatform.js';
 import { DRAArticleCategory } from './DRAArticleCategory.js';
 import { DRAArticleVersion } from './DRAArticleVersion.js';
 import { DRAAuthor } from './DRAAuthor.js';
+import { DRAHub } from './DRAHub.js';
 import { EPublishStatus } from '../types/EPublishStatus.js';
 @Entity('dra_articles')
 export class DRAArticle {
@@ -28,6 +29,13 @@ export class DRAArticle {
   @ManyToOne(() => DRAAuthor, (author) => author.articles, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'author_id', referencedColumnName: 'id' })
   author?: Relation<DRAAuthor> | null
+
+  @Column({ type: 'integer', nullable: true })
+  hub_id?: number | null;
+
+  @ManyToOne(() => DRAHub, (hub) => hub.articles, { onDelete: 'SET NULL', nullable: true })
+  @JoinColumn({ name: 'hub_id', referencedColumnName: 'id' })
+  hub?: Relation<DRAHub> | null
   
   @OneToMany(() => DRAArticleCategory, (dataArticleCategory) => dataArticleCategory.article)
   dra_articles_categories!: Relation<DRAArticleCategory>[]
