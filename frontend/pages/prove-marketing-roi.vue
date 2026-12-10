@@ -203,7 +203,8 @@ useHead({
                 </div>
             </div>
         </section>
-        <pricing-section id="pricing" />
+        <partner-trust-badges />
+        <pricing-section id="pricing" hide-faq />
         <section id="faq" class="py-16 px-6 bg-white">
             <div class="container mx-auto px-4 max-w-4xl">
                 <h2 class="text-3xl font-bold text-primary-blue-100 text-center mb-12">Frequently Asked Questions</h2>
@@ -217,6 +218,5 @@ useHead({
         </section>
         <related-problems self="roi" />
         <hub-articles />
-        <partner-trust-badges />
     </div>
 </template>
