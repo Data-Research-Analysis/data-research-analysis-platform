@@ -51,10 +51,15 @@ const primaryCategory = computed(() => {
 const breadcrumbItems = computed(() => {
     const items: Array<{ name: string; path?: string }> = [
         { name: 'Home', path: '/' },
-        { name: 'Articles', path: '/articles' },
     ];
-    if (primaryCategory.value) {
-        items.push({ name: primaryCategory.value.title, path: primaryCategory.value.to });
+    const articleHub = article.value?.article?.hub;
+    if (articleHub) {
+        items.push({ name: articleHub.label, path: articleHub.url });
+    } else {
+        items.push({ name: 'Articles', path: '/articles' });
+        if (primaryCategory.value) {
+            items.push({ name: primaryCategory.value.title, path: primaryCategory.value.to });
+        }
     }
     items.push({ name: article.value?.article?.title ?? '' });
     return items;
@@ -229,18 +234,23 @@ useHead({
         });
 
         const breadcrumbSchema = getBreadcrumbSchema(
-            primaryCategory.value
-                ? [
-                    { name: 'Home', url: siteUrl },
-                    { name: 'Articles', url: `${siteUrl}/articles` },
-                    { name: primaryCategory.value.title, url: `${siteUrl}${primaryCategory.value.to}` },
-                    { name: data.title, url: `${siteUrl}/articles/${slug.value}` }
-                ]
-                : [
-                    { name: 'Home', url: siteUrl },
-                    { name: 'Articles', url: `${siteUrl}/articles` },
-                    { name: data.title, url: `${siteUrl}/articles/${slug.value}` }
-                ]
+            (() => {
+                const items: Array<{ name: string; url: string }> = [{ name: 'Home', url: siteUrl }];
+                const articleHub = current.article?.hub;
+                if (articleHub) {
+                    const hubUrl = articleHub.url.startsWith('http')
+                        ? articleHub.url
+                        : `${siteUrl}${articleHub.url}`;
+                    items.push({ name: articleHub.label, url: hubUrl });
+                } else {
+                    items.push({ name: 'Articles', url: `${siteUrl}/articles` });
+                    if (primaryCategory.value) {
+                        items.push({ name: primaryCategory.value.title, url: `${siteUrl}${primaryCategory.value.to}` });
+                    }
+                }
+                items.push({ name: data.title, url: `${siteUrl}/articles/${slug.value}` });
+                return items;
+            })()
         );
 
         return [articleSchema, breadcrumbSchema].map((schema) => ({
@@ -377,12 +387,20 @@ useHead({
                      itemtype="https://schema.org/Article">
                 <header>
                     <NuxtLink
-                        v-if="primaryCategory"
-                        :to="primaryCategory.to"
+                        v-if="article.article.hub"
+                        :to="article.article.hub.url"
                         class="inline-flex items-center gap-2 mb-4 text-sm font-semibold text-primary-blue-100 hover:text-primary-blue-200"
                     >
                         <font-awesome icon="fas fa-arrow-left" class="text-xs" />
-                        {{ primaryCategory.title }}
+                        {{ article.article.hub.anchor }}
+                    </NuxtLink>
+                    <NuxtLink
+                        v-if="primaryCategory && (!article.article.hub || primaryCategory.to !== article.article.hub.url)"
+                        :to="primaryCategory.to"
+                        class="inline-flex items-center gap-2 mb-4 text-sm font-semibold text-gray-600 hover:text-primary-blue-100"
+                    >
+                        <font-awesome icon="fas fa-folder-open" class="text-xs" />
+                        Back to {{ primaryCategory.title }}
                     </NuxtLink>
                     <h1 class="mb-5" itemprop="headline">{{ article.article.title }}</h1>
                     <div class="flex flex-col mb-4 pb-4 border-b border-gray-200">
