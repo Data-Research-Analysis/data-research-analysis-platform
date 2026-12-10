@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useAdminArticle } from '@/composables/useAdminArticles';
+import { useAdminHubs } from '@/composables/useAdminHubs';
 const router = useRouter();
 const route = useRoute();
 const { $swal } = useNuxtApp();
@@ -12,6 +13,7 @@ const { data: articleData, pending: articlePending, error: articleError, refresh
 // Fetch categories using SSR-compatible composable
 const { categories, pending: categoriesPending, error: categoriesError } = useCategories();
 const { authors, pending: authorsPending } = useAuthors();
+const { data: hubs, pending: hubsPending } = useAdminHubs();
 
 // SEO Meta Tags for Article Edit Page
 useHead({
@@ -28,6 +30,7 @@ interface State {
     menuFilteredData: any[];
     selectedMenuItems: any[];
     authorId: number | string;
+    hubId: number | string;
 }
 const state = reactive<State>({
     title: '',
@@ -36,6 +39,7 @@ const state = reactive<State>({
     menuFilteredData: [],
     selectedMenuItems: [],
     authorId: 0,
+    hubId: 0,
 })
 
 // Track unsaved changes
@@ -99,6 +103,19 @@ const authorOptions = computed(() => {
     return options;
 });
 
+const hubOptions = computed(() => {
+    const options: { value: number; label: string }[] = [
+        { value: 0, label: 'None' },
+    ];
+    if (hubs.value) {
+        for (const hub of hubs.value) {
+            if (hub.active === false) continue;
+            options.push({ value: hub.id, label: `${hub.label} — ${hub.url}` });
+        }
+    }
+    return options;
+});
+
 // Determine content and format for editor
 const editorContent = computed(() => {
     // Prefer markdown if available, otherwise use HTML
@@ -155,6 +172,7 @@ async function updateArticle() {
                 content_markdown: state.contentMarkdown,  // NEW: Send markdown
                 categories: categories,
                 author_id: state.authorId ? Number(state.authorId) : null,
+                hub_id: state.hubId ? Number(state.hubId) : null,
             }
         });
         hasUnsavedChanges.value = false // Clear unsaved changes flag
@@ -269,6 +287,7 @@ watchEffect(() => {
         state.contentMarkdown = article.value.article?.content_markdown || '';  // NEW: Load markdown
         state.content = article.value.article?.content || '';  // HTML fallback
         state.authorId = article.value.article?.author?.id ?? 0;
+        state.hubId = article.value.article?.hub?.id ?? 0;
         state.selectedMenuItems = categoriesKeys.value.filter((item) => {
             return article.value?.categories?.find((category) => category.id === item.id) !== undefined;
         });
@@ -427,6 +446,16 @@ async function restoreVersion(versionNumber: number) {
                     <div v-else class="text-gray-500 p-2">
                         No categories available.
                     </div>
+                </div>
+                <div class="mb-3">
+                    <BaseFormField label="Hub" hint="Links this article up to a topic hub (used for the up-link and hub page cluster).">
+                        <BaseSelect
+                            id="hub"
+                            v-model="state.hubId"
+                            :options="hubOptions"
+                            :disabled="hubsPending"
+                        />
+                    </BaseFormField>
                 </div>
                 <!-- Version History Panel -->
                 <div class="mt-3 mb-3">

@@ -236,6 +236,7 @@ async function unpublishArticle(articleId: number): Promise<void> {
                                         </div>
                                     </th>
                                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categories</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Hub</th>
                                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 select-none" @click="toggleSort('created_at')">
                                         <div class="flex items-center gap-2">
                                             <span>Created/Updated</span>
@@ -268,6 +269,12 @@ async function unpublishArticle(articleId: number): Promise<void> {
                                             </span>
                                         </div>
                                         <div v-else class="text-gray-400 text-xs">No categories</div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">
+                                        <span v-if="article.article.hub" class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-medium">
+                                            {{ article.article.hub.label }}
+                                        </span>
+                                        <span v-else class="text-gray-400 text-xs">None</span>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                                         <div class="text-xs">

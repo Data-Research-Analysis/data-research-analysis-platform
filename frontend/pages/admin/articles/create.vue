@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useArticlesStore } from '@/stores/articles';
+import { useAdminHubs } from '@/composables/useAdminHubs';
 const router = useRouter();
 const { $swal } = useNuxtApp();
 const articlesStore = useArticlesStore();
@@ -8,6 +9,7 @@ const { revalidateContent } = useContentRevalidation();
 // Fetch categories using SSR-compatible composable
 const { categories, pending: categoriesPending, error: categoriesError } = useCategories();
 const { authors, pending: authorsPending } = useAuthors();
+const { data: hubs, pending: hubsPending } = useAdminHubs();
 
 // SEO Meta Tags for Article Create Page
 useHead({
@@ -23,6 +25,7 @@ interface State {
     contentMarkdown: string;
     menuFilteredData: any[];
     authorId: number | string;
+    hubId: number | string;
 }
 const state = reactive<State>({
     title: '',
@@ -30,6 +33,7 @@ const state = reactive<State>({
     contentMarkdown: '',  // NEW: Markdown content
     menuFilteredData: [],
     authorId: 0,
+    hubId: 0,
 })
 
 // Track unsaved changes
@@ -89,6 +93,19 @@ const authorOptions = computed(() => {
     }
     return options;
 });
+
+const hubOptions = computed(() => {
+    const options: { value: number; label: string }[] = [
+        { value: 0, label: 'None' },
+    ];
+    if (hubs.value) {
+        for (const hub of hubs.value) {
+            if (hub.active === false) continue;
+            options.push({ value: hub.id, label: `${hub.label} — ${hub.url}` });
+        }
+    }
+    return options;
+});
 function updateContent(content: string): void {
     state.content = content;
 }
@@ -116,6 +133,7 @@ async function postData(publishStatus: string): Promise<any> {
             content_markdown: state.contentMarkdown,  // NEW: Send markdown
             categories: categories,
             author_id: state.authorId ? Number(state.authorId) : null,
+            hub_id: state.hubId ? Number(state.hubId) : null,
             publish_status: publishStatus,
         }
     });
@@ -225,6 +243,16 @@ async function saveAsDraft() {
                     <div v-else class="text-gray-500 p-2">
                         No categories available.
                     </div>
+                </div>
+                <div class="mb-3">
+                    <BaseFormField label="Hub" hint="Links this article up to a topic hub (used for the up-link and hub page cluster).">
+                        <BaseSelect
+                            id="hub"
+                            v-model="state.hubId"
+                            :options="hubOptions"
+                            :disabled="hubsPending"
+                        />
+                    </BaseFormField>
                 </div>
                 <div>
                     <text-editor 
