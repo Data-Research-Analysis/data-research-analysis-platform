@@ -77,7 +77,10 @@ function closeDrawer() {
             
             <!-- Unauthenticated Menu -->
             <div v-if="!authenticated" class="flex flex-col pt-24 pb-20 pr-4 ml-2">
-                <div class="text-sm uppercase tracking-wider text-gray-300 font-bold">Platform</div>
+                <div class="text-xl font-bold hover:text-gray-300 cursor-pointer" @click="closeDrawer">
+                    <NuxtLink to="/">Home</NuxtLink>
+                </div>
+                <div class="text-sm uppercase tracking-wider text-gray-300 font-bold mt-4">Platform</div>
                 <div class="text-xl font-bold mt-2 ml-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
                     <NuxtLink to="/features">Features</NuxtLink>
                 </div>
