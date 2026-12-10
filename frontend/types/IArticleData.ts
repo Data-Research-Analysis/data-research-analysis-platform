@@ -3,6 +3,7 @@
  * This matches the DRAArticle model structure
  */
 import type { IAuthor } from "./IAuthor";
+import type { IHub } from "./IHub";
 
 export interface IArticleData {
     id: number;
@@ -14,4 +15,6 @@ export interface IArticleData {
     created_at: string; // Date as string for easier handling in UI
     updated_at?: string; // Date as string for easier handling in UI
     author?: IAuthor | null;
+    hub_id?: number | null;
+    hub?: IHub | null;
 }
