@@ -386,22 +386,24 @@ useHead({
                      itemscope 
                      itemtype="https://schema.org/Article">
                 <header>
-                    <NuxtLink
-                        v-if="article.article.hub"
-                        :to="article.article.hub.url"
-                        class="inline-flex items-center gap-2 mb-4 text-sm font-semibold text-primary-blue-100 hover:text-primary-blue-200"
-                    >
-                        <font-awesome icon="fas fa-arrow-left" class="text-xs" />
-                        {{ article.article.hub.anchor }}
-                    </NuxtLink>
-                    <NuxtLink
-                        v-if="primaryCategory && (!article.article.hub || primaryCategory.to !== article.article.hub.url)"
-                        :to="primaryCategory.to"
-                        class="inline-flex items-center gap-2 mb-4 text-sm font-semibold text-gray-600 hover:text-primary-blue-100"
-                    >
-                        <font-awesome icon="fas fa-folder-open" class="text-xs" />
-                        Back to {{ primaryCategory.title }}
-                    </NuxtLink>
+                    <div class="flex flex-col items-start gap-1 mb-4">
+                        <NuxtLink
+                            v-if="article.article.hub"
+                            :to="article.article.hub.url"
+                            class="flex items-center gap-2 text-sm font-semibold text-primary-blue-100 hover:text-primary-blue-200"
+                        >
+                            <font-awesome icon="fas fa-arrow-left" class="text-xs" />
+                            {{ article.article.hub.anchor }}
+                        </NuxtLink>
+                        <NuxtLink
+                            v-if="primaryCategory && (!article.article.hub || primaryCategory.to !== article.article.hub.url)"
+                            :to="primaryCategory.to"
+                            class="flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-primary-blue-100"
+                        >
+                            <font-awesome icon="fas fa-folder-open" class="text-xs" />
+                            Back to {{ primaryCategory.title }}
+                        </NuxtLink>
+                    </div>
                     <h1 class="mb-5" itemprop="headline">{{ article.article.title }}</h1>
                     <div class="flex flex-col mb-4 pb-4 border-b border-gray-200">
                         <div class="flex items-center text-sm text-gray-600 space-x-4">
