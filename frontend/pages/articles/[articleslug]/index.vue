@@ -225,7 +225,7 @@ useHead({
             dateModified: toSafeISOString(data.updated_at),
             author: {
                 name: authorName.value,
-                jobTitle: 'Data Analytics Experts'
+                jobTitle: author.value?.job_title ?? undefined,
             },
             categories: categories,
             slug: slug.value,
@@ -477,6 +477,7 @@ useHead({
                                 <h3 class="text-lg font-bold">{{ author.name }}</h3>
                             </NuxtLink>
                             <h3 v-else class="text-lg font-bold">{{ author.name }}</h3>
+                            <p v-if="author.job_title" class="text-sm font-semibold text-gray-600 mt-1">{{ author.job_title }}</p>
                             <p v-if="author.bio" class="text-gray-700 mt-2 leading-relaxed">{{ author.bio }}</p>
                             <div class="flex flex-wrap gap-4 mt-3 text-sm">
                                 <a

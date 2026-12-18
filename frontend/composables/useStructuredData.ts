@@ -120,7 +120,7 @@ export const useStructuredData = () => {
       author: {
         '@type': 'Person',
         name: article.author?.name || 'Data Research Analysis Team',
-        jobTitle: article.author?.jobTitle || 'Data Analytics Expert',
+        jobTitle: article.author?.jobTitle || undefined,
         url: `${baseUrl}/about`
       },
       publisher: {

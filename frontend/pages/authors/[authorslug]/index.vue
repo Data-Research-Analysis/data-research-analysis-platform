@@ -24,6 +24,7 @@ useHead({
             url: `${siteUrl}/authors/${slug.value}`,
         };
         if (author.value.bio) person.description = author.value.bio;
+        if (author.value.job_title) person.jobTitle = author.value.job_title;
         if (author.value.picture) person.image = author.value.picture;
         const sameAs = [author.value.linkedin_url, author.value.website_url].filter(Boolean);
         if (sameAs.length) person.sameAs = sameAs;
@@ -135,6 +136,7 @@ useHead({
                     </div>
                     <div class="flex flex-col">
                         <h1 class="text-3xl font-bold">{{ author.name }}</h1>
+                        <p v-if="author.job_title" class="text-gray-600 font-medium mt-1">{{ author.job_title }}</p>
                         <p v-if="author.bio" class="text-gray-700 mt-3 leading-relaxed">{{ author.bio }}</p>
                         <div class="flex flex-wrap gap-4 mt-4 text-sm">
                             <a
