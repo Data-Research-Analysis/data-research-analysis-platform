@@ -10,6 +10,7 @@ export interface IAuthorInput {
     linkedin_url?: string | null;
     website_url?: string | null;
     bio?: string | null;
+    job_title?: string | null;
 }
 
 export class AuthorProcessor {
@@ -103,6 +104,7 @@ export class AuthorProcessor {
             author.linkedin_url = input.linkedin_url ?? null;
             author.website_url = input.website_url ?? null;
             author.bio = input.bio ?? null;
+            author.job_title = input.job_title ?? null;
             return await manager.save(author);
         } catch (error) {
             console.log('addAuthor error', error);
@@ -129,6 +131,7 @@ export class AuthorProcessor {
             author.linkedin_url = input.linkedin_url ?? null;
             author.website_url = input.website_url ?? null;
             author.bio = input.bio ?? null;
+            author.job_title = input.job_title ?? null;
             await manager.save(author);
             return true;
         } catch (error) {

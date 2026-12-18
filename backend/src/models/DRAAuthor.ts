@@ -32,6 +32,9 @@ export class DRAAuthor {
     @Column({ type: 'varchar', length: 512, nullable: true })
     bio?: string | null;
 
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    job_title?: string | null;
+
     @CreateDateColumn({ type: 'timestamptz' })
     created_at!: Date;
 

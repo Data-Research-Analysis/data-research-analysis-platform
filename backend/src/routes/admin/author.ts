@@ -14,6 +14,7 @@ function buildAuthorInput(data: any): IAuthorInput {
         linkedin_url: data.linkedin_url ?? null,
         website_url: data.website_url ?? null,
         bio: data.bio ?? null,
+        job_title: data.job_title ?? null,
     };
 }
 
@@ -33,6 +34,7 @@ router.post('/add', async (req: Request, res: Response, next: any) => {
     body('linkedin_url').optional({ nullable: true, checkFalsy: true }).trim().isURL(),
     body('website_url').optional({ nullable: true, checkFalsy: true }).trim().isURL(),
     body('bio').optional({ nullable: true }).trim().isLength({ max: 512 }),
+    body('job_title').optional({ nullable: true }).trim().isLength({ max: 255 }),
 ]), async (req: Request, res: Response) => {
     const data = matchedData(req);
     const author = await AuthorProcessor.getInstance().addAuthor(buildAuthorInput(data));
@@ -53,6 +55,7 @@ router.post('/edit', async (req: Request, res: Response, next: any) => {
     body('linkedin_url').optional({ nullable: true, checkFalsy: true }).trim().isURL(),
     body('website_url').optional({ nullable: true, checkFalsy: true }).trim().isURL(),
     body('bio').optional({ nullable: true }).trim().isLength({ max: 512 }),
+    body('job_title').optional({ nullable: true }).trim().isLength({ max: 255 }),
 ]), async (req: Request, res: Response) => {
     const data = matchedData(req);
     const result = await AuthorProcessor.getInstance().editAuthor(data.author_id, buildAuthorInput(data));
