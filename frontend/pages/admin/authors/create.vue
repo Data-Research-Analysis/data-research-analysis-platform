@@ -4,6 +4,7 @@ const { $swal } = useNuxtApp();
 
 interface State {
     name: string;
+    job_title: string;
     slug: string;
     slugManuallyEdited: boolean;
     picture: string;
@@ -16,6 +17,7 @@ interface State {
 
 const state = reactive<State>({
     name: '',
+    job_title: '',
     slug: '',
     slugManuallyEdited: false,
     picture: '',
@@ -113,6 +115,7 @@ async function submitForm(): Promise<void> {
                 linkedin_url: state.linkedin_url.trim() || null,
                 website_url: state.website_url.trim() || null,
                 bio: state.bio.trim() || null,
+                job_title: state.job_title.trim() || null,
             },
         });
         await $swal.fire({ icon: 'success', title: 'Success!', text: 'The author has been added.' });
@@ -137,6 +140,10 @@ async function submitForm(): Promise<void> {
                 <form class="max-w-3xl" @submit.prevent="submitForm">
                     <BaseFormField label="Name" required>
                         <BaseInput id="name" v-model="state.name" placeholder="Author name" required />
+                    </BaseFormField>
+
+                    <BaseFormField label="Job Title" hint="Shown on this author's articles and profile.">
+                        <BaseInput id="job_title" v-model="state.job_title" placeholder="e.g. Marketing Data Analyst" />
                     </BaseFormField>
 
                     <BaseFormField label="Slug" hint="Auto-generated from the name. You can edit it.">

@@ -6,6 +6,7 @@ export interface IAuthor {
     linkedin_url?: string | null;
     website_url?: string | null;
     bio?: string | null;
+    job_title?: string | null;
     created_at?: string;
     updated_at?: string;
 }
