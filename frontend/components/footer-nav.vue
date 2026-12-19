@@ -127,7 +127,7 @@ onMounted(() => {
                 <!-- Brand / Description -->
                 <div class="text-center lg:text-left">
                     <p class="hover:text-gray-200 cursor-pointer text-lg leading-relaxed font-bold" @click="openGithub()">
-                        DRA is an AI paid-media operating system built around one loop: Plan → Prove. Plan Studio builds a channel-by-channel plan from your website — budgets, targets, and creative direction. Campaign Intelligence then connects Google Ads, GA4, GAM, Meta Ads, SQL, CSV, Excel, and PDF to track actuals against the plan, attribute revenue, and prove ROI. Built for mid-market marketing teams. Open source (MIT).
+                        DRA is an AI paid-media operating system built around one loop: Plan → Prove. Plan Studio builds a channel-by-channel plan from your website — budgets, targets, and creative direction. Campaign Intelligence then tracks actuals against the plan, attributes revenue, and proves ROI. Built for marketing agencies and in-house teams. Open source (MIT).
                     </p>
                 </div>
 
