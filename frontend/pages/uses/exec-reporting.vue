@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import screenshotImage from '/assets/images/dashboard.png';
+import screenshotImage from '/assets/images/campaign-performance.webp';
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl || 'https://www.dataresearchanalysis.com';
 const { getSoftwareApplicationSchema, getWebPageSchema, injectMultipleSchemas } = useStructuredData();
@@ -56,7 +56,7 @@ useHead({
                     <p>DRA reports actuals against the approved targets and keeps the spend visible. Drill from the summary to the channel, the campaign, and the underlying data. The executive gets the headline, and the analyst gets the detail.</p>
                     <p>A good exec dashboard is not a wall of charts. It is a decision surface. The CMO sees what to act on, and the CFO sees the money reconciled to outcome.</p>
                 </div>
-                <platform-screenshot :src="screenshotImage" alt="Marketing dashboard showing KPIs for executive reporting" caption="A dashboard a CMO reads in five seconds" />
+                <platform-screenshot :src="screenshotImage" alt="Campaign performance dashboard with spend, conversions, and ROAS by campaign" caption="Campaign performance against plan targets" />
                 <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How does reporting back internal KPIs?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Every KPI traces to the plan and its actuals. DRA sets the KPI targets in the plan, writes them into the campaigns, and compares the synced actuals back. Reporting is a review of progress, not a reconstruction after the month ends.</p>

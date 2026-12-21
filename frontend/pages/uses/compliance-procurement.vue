@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import screenshotImage from '/assets/images/platform.gif';
+import screenshotImage from '/assets/images/north_star_targets_vs_actual.webp';
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl || 'https://www.dataresearchanalysis.com';
 const { getSoftwareApplicationSchema, getWebPageSchema, injectMultipleSchemas } = useStructuredData();
@@ -56,7 +56,7 @@ useHead({
                     <p>It also includes predictable commercial terms. Credit-based pricing with an immutable ledger and spend caps is easier for procurement to model than open-ended seats. Every run charges only on success, and the ledger reconciles.</p>
                     <p>Procurement-ready means the platform works with enterprise review, not around it. The questionnaire is a passing checklist, and the evidence is clear enough for legal, security, and finance.</p>
                 </div>
-                <platform-screenshot :src="screenshotImage" alt="The DRA platform showing governed connections, models, and reports" caption="The DRA platform — governed connections, models, and reports" />
+                <platform-screenshot :src="screenshotImage" alt="North Star targets versus actual performance" caption="Plan targets versus actual performance" />
                 <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How do you meet enterprise data governance requirements?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Meet them by design, not by retrofit. Data flows through governed connections, models, and reports with a clear lineage. The workspace owns one credit pool and the access controls sit with the admin.</p>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import screenshotImage from '/assets/images/platform.gif';
+import screenshotImage from '/assets/images/north_star_targets_vs_actual.webp';
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl || 'https://www.dataresearchanalysis.com';
 const { getSoftwareApplicationSchema, getWebPageSchema, injectMultipleSchemas } = useStructuredData();
@@ -56,7 +56,7 @@ useHead({
                     <p>Coverage matters. DRA handles market research, audience, channels, targets, tracking, and reporting in one workspace. The analyst is not building dashboards all week; the platform syncs and compares the data.</p>
                     <p>Proof matters most. A small team survives on defensible numbers. When the one analyst leaves, the plans and reports stay in the workspace. The knowledge is not trapped in one person.</p>
                 </div>
-                <platform-screenshot :src="screenshotImage" alt="The DRA platform showing the full plan-and-prove loop in one workspace" caption="The full plan-and-prove loop in one workspace" />
+                <platform-screenshot :src="screenshotImage" alt="North Star targets versus actual performance" caption="Plan targets versus actual performance" />
                 <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How do you do more with a small internal team?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Automate the pipeline and keep judgment in-house. DRA charges only when a run succeeds, so a small team pays for work done, not for idle infrastructure or per-seat licenses.</p>
