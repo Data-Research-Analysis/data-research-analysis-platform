@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Marketing analytics software with SOC 2 | DRA", "Pass procurement on day one. DRA meets enterprise security, SOC 2, and data governance requirements.", `${siteUrl}/uses/compliance-procurement`),
+    getWebPageSchema("Marketing analytics software with SOC 2 | DRA", "Marketing analytics software with SOC 2 that meets enterprise security, procurement, and data governance requirements from day one — approved faster.", `${siteUrl}/uses/compliance-procurement`),
 ]);
 
 useHead({
     title: "Marketing analytics software with SOC 2 | DRA",
     meta: [
-        { name: 'description', content: "Pass procurement on day one. DRA meets enterprise security, SOC 2, and data governance requirements." },
+        { name: 'description', content: "Marketing analytics software with SOC 2 that meets enterprise security, procurement, and data governance requirements from day one — approved faster." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Marketing analytics software with SOC 2" },
-        { property: 'og:description', content: "Pass procurement on day one. DRA meets enterprise security, SOC 2, and data governance requirements." },
+        { property: 'og:description', content: "Marketing analytics software with SOC 2 that meets enterprise security, procurement, and data governance requirements from day one — approved faster." },
         { property: 'og:url', content: `${siteUrl}/uses/compliance-procurement` },
         { name: 'twitter:title', content: "Marketing analytics software with SOC 2" },
-        { name: 'twitter:description', content: "Pass procurement on day one. DRA meets enterprise security, SOC 2, and data governance requirements." }
+        { name: 'twitter:description', content: "Marketing analytics software with SOC 2 that meets enterprise security, procurement, and data governance requirements from day one — approved faster." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/compliance-procurement` }]
 });

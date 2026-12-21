@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Paid media onboarding tool for agencies | DRA", "Stand up new client accounts fast. DRA converts a client brief and website into a launch-ready media plan at onboarding, so you start billing sooner.", `${siteUrl}/uses/client-onboarding`),
+    getWebPageSchema("Paid media onboarding tool for agencies | DRA", "A paid media onboarding tool for agencies: turn a client brief and website into a launch-ready media plan so new accounts start billing sooner.", `${siteUrl}/uses/client-onboarding`),
 ]);
 
 useHead({
     title: "Paid media onboarding tool for agencies | DRA",
     meta: [
-        { name: 'description', content: "Stand up new client accounts fast. DRA converts a client brief and website into a launch-ready media plan at onboarding, so you start billing sooner." },
+        { name: 'description', content: "A paid media onboarding tool for agencies: turn a client brief and website into a launch-ready media plan so new accounts start billing sooner." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Paid media onboarding tool for agencies" },
-        { property: 'og:description', content: "Stand up new client accounts fast. DRA converts a client brief and website into a launch-ready media plan at onboarding, so you start billing sooner." },
+        { property: 'og:description', content: "A paid media onboarding tool for agencies: turn a client brief and website into a launch-ready media plan so new accounts start billing sooner." },
         { property: 'og:url', content: `${siteUrl}/uses/client-onboarding` },
         { name: 'twitter:title', content: "Paid media onboarding tool for agencies" },
-        { name: 'twitter:description', content: "Stand up new client accounts fast. DRA converts a client brief and website into a launch-ready media plan at onboarding, so you start billing sooner." }
+        { name: 'twitter:description', content: "A paid media onboarding tool for agencies: turn a client brief and website into a launch-ready media plan so new accounts start billing sooner." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/client-onboarding` }]
 });

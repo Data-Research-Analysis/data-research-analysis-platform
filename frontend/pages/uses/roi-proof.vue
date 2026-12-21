@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("How to prove marketing ROI to the CFO | DRA", "Prove which channels drive revenue. DRA connects ad spend to revenue and hands you the proof a CFO will actually sign off on.", `${siteUrl}/uses/roi-proof`),
+    getWebPageSchema("How to prove marketing ROI to the CFO | DRA", "Learn how to prove marketing ROI to the CFO: connect ad spend to revenue and present a plan-vs-actual report a CFO will actually sign off on.", `${siteUrl}/uses/roi-proof`),
 ]);
 
 useHead({
     title: "How to prove marketing ROI to the CFO | DRA",
     meta: [
-        { name: 'description', content: "Prove which channels drive revenue. DRA connects ad spend to revenue and hands you the proof a CFO will actually sign off on." },
+        { name: 'description', content: "Learn how to prove marketing ROI to the CFO: connect ad spend to revenue and present a plan-vs-actual report a CFO will actually sign off on." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "How to prove marketing ROI to the CFO" },
-        { property: 'og:description', content: "Prove which channels drive revenue. DRA connects ad spend to revenue and hands you the proof a CFO will actually sign off on." },
+        { property: 'og:description', content: "Learn how to prove marketing ROI to the CFO: connect ad spend to revenue and present a plan-vs-actual report a CFO will actually sign off on." },
         { property: 'og:url', content: `${siteUrl}/uses/roi-proof` },
         { name: 'twitter:title', content: "How to prove marketing ROI to the CFO" },
-        { name: 'twitter:description', content: "Prove which channels drive revenue. DRA connects ad spend to revenue and hands you the proof a CFO will actually sign off on." }
+        { name: 'twitter:description', content: "Learn how to prove marketing ROI to the CFO: connect ad spend to revenue and present a plan-vs-actual report a CFO will actually sign off on." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/roi-proof` }]
 });

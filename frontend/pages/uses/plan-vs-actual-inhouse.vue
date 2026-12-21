@@ -11,19 +11,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Track media plan vs actuals in-house | DRA", "Flag channel underperformance early. DRA compares plan targets to actuals internally so you correct course fast.", `${siteUrl}/uses/plan-vs-actual-inhouse`),
+    getWebPageSchema("Track media plan vs actuals in-house | DRA", "Track media plan vs actuals in-house: compare targets to live results, flag underperformance early, and show leadership the plan is on track.", `${siteUrl}/uses/plan-vs-actual-inhouse`),
 ]);
 
 useHead({
     title: "Track media plan vs actuals in-house | DRA",
     meta: [
-        { name: 'description', content: "Flag channel underperformance early. DRA compares plan targets to actuals internally so you correct course fast." },
+        { name: 'description', content: "Track media plan vs actuals in-house: compare targets to live results, flag underperformance early, and show leadership the plan is on track." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Track media plan vs actuals in-house" },
-        { property: 'og:description', content: "Flag channel underperformance early. DRA compares plan targets to actuals internally so you correct course fast." },
+        { property: 'og:description', content: "Track media plan vs actuals in-house: compare targets to live results, flag underperformance early, and show leadership the plan is on track." },
         { property: 'og:url', content: `${siteUrl}/uses/plan-vs-actual-inhouse` },
         { name: 'twitter:title', content: "Track media plan vs actuals in-house" },
-        { name: 'twitter:description', content: "Flag channel underperformance early. DRA compares plan targets to actuals internally so you correct course fast." }
+        { name: 'twitter:description', content: "Track media plan vs actuals in-house: compare targets to live results, flag underperformance early, and show leadership the plan is on track." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/plan-vs-actual-inhouse` }]
 });

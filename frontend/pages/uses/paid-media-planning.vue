@@ -50,13 +50,13 @@ injectMultipleSchemas([
 useHead({
     title: 'Paid media planning tool for agencies | DRA',
     meta: [
-        { name: 'description', content: 'Build a defensible paid media plan with forecasting in minutes. DRA turns a client\'s website and brief into a channel-by-channel plan with forecast targets you can track.' },
+        { name: 'description', content: "A paid media planning tool for agencies that turns a website and brief into a channel-by-channel plan with forecast targets you can defend. Plan then prove." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: 'Paid media planning tool for agencies | DRA' },
-        { property: 'og:description', content: 'Build a defensible paid media plan with forecasting in minutes. One all-in-one tool: planning, forecasting, and plan-to-actual tracking.' },
+        { property: 'og:description', content: "A paid media planning tool for agencies that turns a website and brief into a channel-by-channel plan with forecast targets you can defend. Plan then prove." },
         { property: 'og:url', content: `${siteUrl}/uses/paid-media-planning` },
         { name: 'twitter:title', content: 'Paid media planning tool for agencies | DRA' },
-        { name: 'twitter:description', content: 'Build a defensible paid media plan with forecasting in minutes — then track actuals against it.' }
+        { name: 'twitter:description', content: "A paid media planning tool for agencies that turns a website and brief into a channel-by-channel plan with forecast targets you can defend. Plan then prove." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/paid-media-planning` }]
 });

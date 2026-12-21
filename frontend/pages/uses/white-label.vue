@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("White label media planning tool | DRA", "Put your brand on it. White-label DRA so your agency delivers plans and reports fully branded to your clients.", `${siteUrl}/uses/white-label`),
+    getWebPageSchema("White label media planning tool | DRA", "A white label media planning tool that puts your agency brand on DRA plans, decks, and reports — delivered to clients as your own.", `${siteUrl}/uses/white-label`),
 ]);
 
 useHead({
     title: "White label media planning tool | DRA",
     meta: [
-        { name: 'description', content: "Put your brand on it. White-label DRA so your agency delivers plans and reports fully branded to your clients." },
+        { name: 'description', content: "A white label media planning tool that puts your agency brand on DRA plans, decks, and reports — delivered to clients as your own." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "White label media planning tool" },
-        { property: 'og:description', content: "Put your brand on it. White-label DRA so your agency delivers plans and reports fully branded to your clients." },
+        { property: 'og:description', content: "A white label media planning tool that puts your agency brand on DRA plans, decks, and reports — delivered to clients as your own." },
         { property: 'og:url', content: `${siteUrl}/uses/white-label` },
         { name: 'twitter:title', content: "White label media planning tool" },
-        { name: 'twitter:description', content: "Put your brand on it. White-label DRA so your agency delivers plans and reports fully branded to your clients." }
+        { name: 'twitter:description', content: "A white label media planning tool that puts your agency brand on DRA plans, decks, and reports — delivered to clients as your own." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/white-label` }]
 });

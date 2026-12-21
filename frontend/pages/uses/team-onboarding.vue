@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Marketing team onboarding tool | DRA", "Onboard brands, regions, and new hires onto one plan. DRA keeps in-house planning centralized as your team grows.", `${siteUrl}/uses/team-onboarding`),
+    getWebPageSchema("Marketing team onboarding tool | DRA", "A marketing team onboarding tool that keeps media planning centralized as you add new brands, regions, and team members onto one plan.", `${siteUrl}/uses/team-onboarding`),
 ]);
 
 useHead({
     title: "Marketing team onboarding tool | DRA",
     meta: [
-        { name: 'description', content: "Onboard brands, regions, and new hires onto one plan. DRA keeps in-house planning centralized as your team grows." },
+        { name: 'description', content: "A marketing team onboarding tool that keeps media planning centralized as you add new brands, regions, and team members onto one plan." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Marketing team onboarding tool" },
-        { property: 'og:description', content: "Onboard brands, regions, and new hires onto one plan. DRA keeps in-house planning centralized as your team grows." },
+        { property: 'og:description', content: "A marketing team onboarding tool that keeps media planning centralized as you add new brands, regions, and team members onto one plan." },
         { property: 'og:url', content: `${siteUrl}/uses/team-onboarding` },
         { name: 'twitter:title', content: "Marketing team onboarding tool" },
-        { name: 'twitter:description', content: "Onboard brands, regions, and new hires onto one plan. DRA keeps in-house planning centralized as your team grows." }
+        { name: 'twitter:description', content: "A marketing team onboarding tool that keeps media planning centralized as you add new brands, regions, and team members onto one plan." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/team-onboarding` }]
 });

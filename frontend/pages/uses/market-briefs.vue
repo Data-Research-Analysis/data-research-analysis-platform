@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Market research brief tool for agencies | DRA", "Brief a category in minutes. DRA researches the market, audience, and competitors and turns it into the foundation of a media plan.", `${siteUrl}/uses/market-briefs`),
+    getWebPageSchema("Market research brief tool for agencies | DRA", "A market research brief tool for agencies: research the market, audience, and competitors, and turn it into a media plan foundation in minutes.", `${siteUrl}/uses/market-briefs`),
 ]);
 
 useHead({
     title: "Market research brief tool for agencies | DRA",
     meta: [
-        { name: 'description', content: "Brief a category in minutes. DRA researches the market, audience, and competitors and turns it into the foundation of a media plan." },
+        { name: 'description', content: "A market research brief tool for agencies: research the market, audience, and competitors, and turn it into a media plan foundation in minutes." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Market research brief tool for agencies" },
-        { property: 'og:description', content: "Brief a category in minutes. DRA researches the market, audience, and competitors and turns it into the foundation of a media plan." },
+        { property: 'og:description', content: "A market research brief tool for agencies: research the market, audience, and competitors, and turn it into a media plan foundation in minutes." },
         { property: 'og:url', content: `${siteUrl}/uses/market-briefs` },
         { name: 'twitter:title', content: "Market research brief tool for agencies" },
-        { name: 'twitter:description', content: "Brief a category in minutes. DRA researches the market, audience, and competitors and turns it into the foundation of a media plan." }
+        { name: 'twitter:description', content: "A market research brief tool for agencies: research the market, audience, and competitors, and turn it into a media plan foundation in minutes." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/market-briefs` }]
 });

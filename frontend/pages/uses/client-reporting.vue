@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Client reporting tool for agencies | DRA", "Automate client reporting that ties results back to the plan. DRA maps actuals to plan targets so every report proves what the spend delivered.", `${siteUrl}/uses/client-reporting`),
+    getWebPageSchema("Client reporting tool for agencies | DRA", "A client reporting tool for agencies that ties live results back to plan targets, so every report proves what the media spend delivered.", `${siteUrl}/uses/client-reporting`),
 ]);
 
 useHead({
     title: "Client reporting tool for agencies | DRA",
     meta: [
-        { name: 'description', content: "Automate client reporting that ties results back to the plan. DRA maps actuals to plan targets so every report proves what the spend delivered." },
+        { name: 'description', content: "A client reporting tool for agencies that ties live results back to plan targets, so every report proves what the media spend delivered." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Client reporting tool for agencies" },
-        { property: 'og:description', content: "Automate client reporting that ties results back to the plan. DRA maps actuals to plan targets so every report proves what the spend delivered." },
+        { property: 'og:description', content: "A client reporting tool for agencies that ties live results back to plan targets, so every report proves what the media spend delivered." },
         { property: 'og:url', content: `${siteUrl}/uses/client-reporting` },
         { name: 'twitter:title', content: "Client reporting tool for agencies" },
-        { name: 'twitter:description', content: "Automate client reporting that ties results back to the plan. DRA maps actuals to plan targets so every report proves what the spend delivered." }
+        { name: 'twitter:description', content: "A client reporting tool for agencies that ties live results back to plan targets, so every report proves what the media spend delivered." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/client-reporting` }]
 });

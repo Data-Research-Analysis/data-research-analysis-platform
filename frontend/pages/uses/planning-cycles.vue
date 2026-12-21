@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Marketing planning software for QBRs | DRA", "Turn annual marketing goals into monthly channel targets. DRA runs the full planning cycle from strategy to a trackable plan.", `${siteUrl}/uses/planning-cycles`),
+    getWebPageSchema("Marketing planning software for QBRs | DRA", "Marketing planning software for QBRs that turns annual goals into monthly channel targets and proves the plan every quarterly review.", `${siteUrl}/uses/planning-cycles`),
 ]);
 
 useHead({
     title: "Marketing planning software for QBRs | DRA",
     meta: [
-        { name: 'description', content: "Turn annual marketing goals into monthly channel targets. DRA runs the full planning cycle from strategy to a trackable plan." },
+        { name: 'description', content: "Marketing planning software for QBRs that turns annual goals into monthly channel targets and proves the plan every quarterly review." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Marketing planning software for QBRs" },
-        { property: 'og:description', content: "Turn annual marketing goals into monthly channel targets. DRA runs the full planning cycle from strategy to a trackable plan." },
+        { property: 'og:description', content: "Marketing planning software for QBRs that turns annual goals into monthly channel targets and proves the plan every quarterly review." },
         { property: 'og:url', content: `${siteUrl}/uses/planning-cycles` },
         { name: 'twitter:title', content: "Marketing planning software for QBRs" },
-        { name: 'twitter:description', content: "Turn annual marketing goals into monthly channel targets. DRA runs the full planning cycle from strategy to a trackable plan." }
+        { name: 'twitter:description', content: "Marketing planning software for QBRs that turns annual goals into monthly channel targets and proves the plan every quarterly review." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/planning-cycles` }]
 });

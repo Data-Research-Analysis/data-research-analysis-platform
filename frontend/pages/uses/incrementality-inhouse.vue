@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("In-house media mix modeling software | DRA", "Run MMM without an agency. DRA puts media mix modeling and incrementality in-house.", `${siteUrl}/uses/incrementality-inhouse`),
+    getWebPageSchema("In-house media mix modeling software | DRA", "In-house media mix modeling software that puts MMM and incrementality inside your team — run measurement without an agency or a black box.", `${siteUrl}/uses/incrementality-inhouse`),
 ]);
 
 useHead({
     title: "In-house media mix modeling software | DRA",
     meta: [
-        { name: 'description', content: "Run MMM without an agency. DRA puts media mix modeling and incrementality in-house." },
+        { name: 'description', content: "In-house media mix modeling software that puts MMM and incrementality inside your team — run measurement without an agency or a black box." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "In-house media mix modeling software" },
-        { property: 'og:description', content: "Run MMM without an agency. DRA puts media mix modeling and incrementality in-house." },
+        { property: 'og:description', content: "In-house media mix modeling software that puts MMM and incrementality inside your team — run measurement without an agency or a black box." },
         { property: 'og:url', content: `${siteUrl}/uses/incrementality-inhouse` },
         { name: 'twitter:title', content: "In-house media mix modeling software" },
-        { name: 'twitter:description', content: "Run MMM without an agency. DRA puts media mix modeling and incrementality in-house." }
+        { name: 'twitter:description', content: "In-house media mix modeling software that puts MMM and incrementality inside your team — run measurement without an agency or a black box." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/incrementality-inhouse` }]
 });

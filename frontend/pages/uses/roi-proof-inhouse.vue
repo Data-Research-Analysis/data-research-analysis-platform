@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("How to prove marketing ROI to the CFO | DRA", "Show the CFO the connection from spend to revenue. DRA proves which channels drive company revenue.", `${siteUrl}/uses/roi-proof-inhouse`),
+    getWebPageSchema("How to prove marketing ROI to the CFO | DRA", "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue and run incrementality proof without an agency.", `${siteUrl}/uses/roi-proof-inhouse`),
 ]);
 
 useHead({
     title: "How to prove marketing ROI to the CFO | DRA",
     meta: [
-        { name: 'description', content: "Show the CFO the connection from spend to revenue. DRA proves which channels drive company revenue." },
+        { name: 'description', content: "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue and run incrementality proof without an agency." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "How to prove marketing ROI to the CFO" },
-        { property: 'og:description', content: "Show the CFO the connection from spend to revenue. DRA proves which channels drive company revenue." },
+        { property: 'og:description', content: "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue and run incrementality proof without an agency." },
         { property: 'og:url', content: `${siteUrl}/uses/roi-proof-inhouse` },
         { name: 'twitter:title', content: "How to prove marketing ROI to the CFO" },
-        { name: 'twitter:description', content: "Show the CFO the connection from spend to revenue. DRA proves which channels drive company revenue." }
+        { name: 'twitter:description', content: "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue and run incrementality proof without an agency." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/roi-proof-inhouse` }]
 });

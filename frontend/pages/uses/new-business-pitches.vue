@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Marketing agency pitch deck tool | DRA", "Win pitches with a ready-to-defend media plan. DRA builds the plan, targets, and forecast you present before the client signs.", `${siteUrl}/uses/new-business-pitches`),
+    getWebPageSchema("Marketing agency pitch deck tool | DRA", "A marketing agency pitch deck tool that turns a website and brief into a pitch-ready media plan, targets, and forecast before the client signs.", `${siteUrl}/uses/new-business-pitches`),
 ]);
 
 useHead({
     title: "Marketing agency pitch deck tool | DRA",
     meta: [
-        { name: 'description', content: "Win pitches with a ready-to-defend media plan. DRA builds the plan, targets, and forecast you present before the client signs." },
+        { name: 'description', content: "A marketing agency pitch deck tool that turns a website and brief into a pitch-ready media plan, targets, and forecast before the client signs." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Marketing agency pitch deck tool" },
-        { property: 'og:description', content: "Win pitches with a ready-to-defend media plan. DRA builds the plan, targets, and forecast you present before the client signs." },
+        { property: 'og:description', content: "A marketing agency pitch deck tool that turns a website and brief into a pitch-ready media plan, targets, and forecast before the client signs." },
         { property: 'og:url', content: `${siteUrl}/uses/new-business-pitches` },
         { name: 'twitter:title', content: "Marketing agency pitch deck tool" },
-        { name: 'twitter:description', content: "Win pitches with a ready-to-defend media plan. DRA builds the plan, targets, and forecast you present before the client signs." }
+        { name: 'twitter:description', content: "A marketing agency pitch deck tool that turns a website and brief into a pitch-ready media plan, targets, and forecast before the client signs." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/new-business-pitches` }]
 });

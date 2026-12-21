@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Media budget forecasting tool | DRA", "Defend the budget with a forecast you can prove. DRA forecasts channel results before a dollar is spent and tracks actuals against it.", `${siteUrl}/uses/budget-forecasting`),
+    getWebPageSchema("Media budget forecasting tool | DRA", "A media budget forecasting tool that projects channel results before a dollar is spent and defends the budget to the CFO with trackable targets.", `${siteUrl}/uses/budget-forecasting`),
 ]);
 
 useHead({
     title: "Media budget forecasting tool | DRA",
     meta: [
-        { name: 'description', content: "Defend the budget with a forecast you can prove. DRA forecasts channel results before a dollar is spent and tracks actuals against it." },
+        { name: 'description', content: "A media budget forecasting tool that projects channel results before a dollar is spent and defends the budget to the CFO with trackable targets." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Media budget forecasting tool" },
-        { property: 'og:description', content: "Defend the budget with a forecast you can prove. DRA forecasts channel results before a dollar is spent and tracks actuals against it." },
+        { property: 'og:description', content: "A media budget forecasting tool that projects channel results before a dollar is spent and defends the budget to the CFO with trackable targets." },
         { property: 'og:url', content: `${siteUrl}/uses/budget-forecasting` },
         { name: 'twitter:title', content: "Media budget forecasting tool" },
-        { name: 'twitter:description', content: "Defend the budget with a forecast you can prove. DRA forecasts channel results before a dollar is spent and tracks actuals against it." }
+        { name: 'twitter:description', content: "A media budget forecasting tool that projects channel results before a dollar is spent and defends the budget to the CFO with trackable targets." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/budget-forecasting` }]
 });

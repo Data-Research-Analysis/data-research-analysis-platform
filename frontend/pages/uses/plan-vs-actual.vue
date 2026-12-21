@@ -11,19 +11,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Media plan tracking software | DRA", "See plan targets versus live results in one view. DRA flags over- and under-performing channels against your plan in real time.", `${siteUrl}/uses/plan-vs-actual`),
+    getWebPageSchema("Media plan tracking software | DRA", "Media plan tracking software that compares targets to live results in one view and flags over- and under-performing channels against the plan.", `${siteUrl}/uses/plan-vs-actual`),
 ]);
 
 useHead({
     title: "Media plan tracking software | DRA",
     meta: [
-        { name: 'description', content: "See plan targets versus live results in one view. DRA flags over- and under-performing channels against your plan in real time." },
+        { name: 'description', content: "Media plan tracking software that compares targets to live results in one view and flags over- and under-performing channels against the plan." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Media plan tracking software" },
-        { property: 'og:description', content: "See plan targets versus live results in one view. DRA flags over- and under-performing channels against your plan in real time." },
+        { property: 'og:description', content: "Media plan tracking software that compares targets to live results in one view and flags over- and under-performing channels against the plan." },
         { property: 'og:url', content: `${siteUrl}/uses/plan-vs-actual` },
         { name: 'twitter:title', content: "Media plan tracking software" },
-        { name: 'twitter:description', content: "See plan targets versus live results in one view. DRA flags over- and under-performing channels against your plan in real time." }
+        { name: 'twitter:description', content: "Media plan tracking software that compares targets to live results in one view and flags over- and under-performing channels against the plan." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/plan-vs-actual` }]
 });

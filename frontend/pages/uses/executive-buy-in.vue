@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("How to get executive buy-in for a media budget | DRA", "Get the budget. DRA produces an exec-ready media plan and forecast that makes leadership buy-in a foregone conclusion.", `${siteUrl}/uses/executive-buy-in`),
+    getWebPageSchema("How to get executive buy-in for a media budget | DRA", "Learn how to get executive buy-in for a media budget with an exec-ready media plan and forecast that makes leadership approval a foregone conclusion.", `${siteUrl}/uses/executive-buy-in`),
 ]);
 
 useHead({
     title: "How to get executive buy-in for a media budget | DRA",
     meta: [
-        { name: 'description', content: "Get the budget. DRA produces an exec-ready media plan and forecast that makes leadership buy-in a foregone conclusion." },
+        { name: 'description', content: "Learn how to get executive buy-in for a media budget with an exec-ready media plan and forecast that makes leadership approval a foregone conclusion." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "How to get executive buy-in for a media budget" },
-        { property: 'og:description', content: "Get the budget. DRA produces an exec-ready media plan and forecast that makes leadership buy-in a foregone conclusion." },
+        { property: 'og:description', content: "Learn how to get executive buy-in for a media budget with an exec-ready media plan and forecast that makes leadership approval a foregone conclusion." },
         { property: 'og:url', content: `${siteUrl}/uses/executive-buy-in` },
         { name: 'twitter:title', content: "How to get executive buy-in for a media budget" },
-        { name: 'twitter:description', content: "Get the budget. DRA produces an exec-ready media plan and forecast that makes leadership buy-in a foregone conclusion." }
+        { name: 'twitter:description', content: "Learn how to get executive buy-in for a media budget with an exec-ready media plan and forecast that makes leadership approval a foregone conclusion." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/executive-buy-in` }]
 });

@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Media planning software for lean marketing teams | DRA", "Small team, enterprise-grade proof. DRA plans and proves paid media without a big data team.", `${siteUrl}/uses/lean-inhouse`),
+    getWebPageSchema("Media planning software for lean marketing teams | DRA", "Media planning software for lean marketing teams: a team of one or two gets enterprise-grade planning and proof without a big data team.", `${siteUrl}/uses/lean-inhouse`),
 ]);
 
 useHead({
     title: "Media planning software for lean marketing teams | DRA",
     meta: [
-        { name: 'description', content: "Small team, enterprise-grade proof. DRA plans and proves paid media without a big data team." },
+        { name: 'description', content: "Media planning software for lean marketing teams: a team of one or two gets enterprise-grade planning and proof without a big data team." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Media planning software for lean marketing teams" },
-        { property: 'og:description', content: "Small team, enterprise-grade proof. DRA plans and proves paid media without a big data team." },
+        { property: 'og:description', content: "Media planning software for lean marketing teams: a team of one or two gets enterprise-grade planning and proof without a big data team." },
         { property: 'og:url', content: `${siteUrl}/uses/lean-inhouse` },
         { name: 'twitter:title', content: "Media planning software for lean marketing teams" },
-        { name: 'twitter:description', content: "Small team, enterprise-grade proof. DRA plans and proves paid media without a big data team." }
+        { name: 'twitter:description', content: "Media planning software for lean marketing teams: a team of one or two gets enterprise-grade planning and proof without a big data team." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/lean-inhouse` }]
 });

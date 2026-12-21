@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Fractional CMO toolbox | DRA", "One practitioner, full-stack proof. DRA gives fractional CMOs the planning and reporting firepower of a whole analytics team.", `${siteUrl}/uses/fractional-cmo`),
+    getWebPageSchema("Fractional CMO toolbox | DRA", "A fractional CMO toolbox that gives one practitioner the planning and reporting firepower of a whole analytics team. Plan then prove.", `${siteUrl}/uses/fractional-cmo`),
 ]);
 
 useHead({
     title: "Fractional CMO toolbox | DRA",
     meta: [
-        { name: 'description', content: "One practitioner, full-stack proof. DRA gives fractional CMOs the planning and reporting firepower of a whole analytics team." },
+        { name: 'description', content: "A fractional CMO toolbox that gives one practitioner the planning and reporting firepower of a whole analytics team. Plan then prove." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Fractional CMO toolbox" },
-        { property: 'og:description', content: "One practitioner, full-stack proof. DRA gives fractional CMOs the planning and reporting firepower of a whole analytics team." },
+        { property: 'og:description', content: "A fractional CMO toolbox that gives one practitioner the planning and reporting firepower of a whole analytics team. Plan then prove." },
         { property: 'og:url', content: `${siteUrl}/uses/fractional-cmo` },
         { name: 'twitter:title', content: "Fractional CMO toolbox" },
-        { name: 'twitter:description', content: "One practitioner, full-stack proof. DRA gives fractional CMOs the planning and reporting firepower of a whole analytics team." }
+        { name: 'twitter:description', content: "A fractional CMO toolbox that gives one practitioner the planning and reporting firepower of a whole analytics team. Plan then prove." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/fractional-cmo` }]
 });

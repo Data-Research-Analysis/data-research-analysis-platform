@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Media planning software for in-house teams | DRA", "Plan paid media that survives leadership review. DRA builds an org-wide media plan aligned to internal marketing KPIs.", `${siteUrl}/uses/media-planning-inhouse`),
+    getWebPageSchema("Media planning software for in-house teams | DRA", "Media planning software for in-house teams that builds one org-wide paid media plan aligned to internal marketing KPIs that survives leadership review.", `${siteUrl}/uses/media-planning-inhouse`),
 ]);
 
 useHead({
     title: "Media planning software for in-house teams | DRA",
     meta: [
-        { name: 'description', content: "Plan paid media that survives leadership review. DRA builds an org-wide media plan aligned to internal marketing KPIs." },
+        { name: 'description', content: "Media planning software for in-house teams that builds one org-wide paid media plan aligned to internal marketing KPIs that survives leadership review." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Media planning software for in-house teams" },
-        { property: 'og:description', content: "Plan paid media that survives leadership review. DRA builds an org-wide media plan aligned to internal marketing KPIs." },
+        { property: 'og:description', content: "Media planning software for in-house teams that builds one org-wide paid media plan aligned to internal marketing KPIs that survives leadership review." },
         { property: 'og:url', content: `${siteUrl}/uses/media-planning-inhouse` },
         { name: 'twitter:title', content: "Media planning software for in-house teams" },
-        { name: 'twitter:description', content: "Plan paid media that survives leadership review. DRA builds an org-wide media plan aligned to internal marketing KPIs." }
+        { name: 'twitter:description', content: "Media planning software for in-house teams that builds one org-wide paid media plan aligned to internal marketing KPIs that survives leadership review." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/media-planning-inhouse` }]
 });

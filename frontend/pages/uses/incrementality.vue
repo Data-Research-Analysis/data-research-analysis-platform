@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Incrementality testing tool for agencies | DRA", "Go beyond last click. DRA brings MMM, incrementality, and media analytics into one platform so you know what truly drove results.", `${siteUrl}/uses/incrementality`),
+    getWebPageSchema("Incrementality testing tool for agencies | DRA", "An incrementality testing tool for agencies: MMM, incrementality, and media analytics in one platform, so you know what truly drove results.", `${siteUrl}/uses/incrementality`),
 ]);
 
 useHead({
     title: "Incrementality testing tool for agencies | DRA",
     meta: [
-        { name: 'description', content: "Go beyond last click. DRA brings MMM, incrementality, and media analytics into one platform so you know what truly drove results." },
+        { name: 'description', content: "An incrementality testing tool for agencies: MMM, incrementality, and media analytics in one platform, so you know what truly drove results." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Incrementality testing tool for agencies" },
-        { property: 'og:description', content: "Go beyond last click. DRA brings MMM, incrementality, and media analytics into one platform so you know what truly drove results." },
+        { property: 'og:description', content: "An incrementality testing tool for agencies: MMM, incrementality, and media analytics in one platform, so you know what truly drove results." },
         { property: 'og:url', content: `${siteUrl}/uses/incrementality` },
         { name: 'twitter:title', content: "Incrementality testing tool for agencies" },
-        { name: 'twitter:description', content: "Go beyond last click. DRA brings MMM, incrementality, and media analytics into one platform so you know what truly drove results." }
+        { name: 'twitter:description', content: "An incrementality testing tool for agencies: MMM, incrementality, and media analytics in one platform, so you know what truly drove results." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/incrementality` }]
 });

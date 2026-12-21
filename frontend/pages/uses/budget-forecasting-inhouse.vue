@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Media budget forecasting for in-house teams | DRA", "Model budget shifts before they happen. DRA forecasts internal media budgets and shows what a cut does to results.", `${siteUrl}/uses/budget-forecasting-inhouse`),
+    getWebPageSchema("Media budget forecasting for in-house teams | DRA", "Media budget forecasting for in-house teams: model a budget cut before it happens and show leadership exactly what it does to results.", `${siteUrl}/uses/budget-forecasting-inhouse`),
 ]);
 
 useHead({
     title: "Media budget forecasting for in-house teams | DRA",
     meta: [
-        { name: 'description', content: "Model budget shifts before they happen. DRA forecasts internal media budgets and shows what a cut does to results." },
+        { name: 'description', content: "Media budget forecasting for in-house teams: model a budget cut before it happens and show leadership exactly what it does to results." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Media budget forecasting for in-house teams" },
-        { property: 'og:description', content: "Model budget shifts before they happen. DRA forecasts internal media budgets and shows what a cut does to results." },
+        { property: 'og:description', content: "Media budget forecasting for in-house teams: model a budget cut before it happens and show leadership exactly what it does to results." },
         { property: 'og:url', content: `${siteUrl}/uses/budget-forecasting-inhouse` },
         { name: 'twitter:title', content: "Media budget forecasting for in-house teams" },
-        { name: 'twitter:description', content: "Model budget shifts before they happen. DRA forecasts internal media budgets and shows what a cut does to results." }
+        { name: 'twitter:description', content: "Media budget forecasting for in-house teams: model a budget cut before it happens and show leadership exactly what it does to results." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/budget-forecasting-inhouse` }]
 });

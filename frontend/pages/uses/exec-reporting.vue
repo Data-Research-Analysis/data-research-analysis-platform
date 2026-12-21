@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Marketing reporting software for in-house teams | DRA", "One dashboard your CMO trusts. DRA reports media results against the plan your leadership approved.", `${siteUrl}/uses/exec-reporting`),
+    getWebPageSchema("Marketing reporting software for in-house teams | DRA", "Marketing reporting software for in-house teams: one dashboard your CMO trusts, reporting media results against the plan leadership approved.", `${siteUrl}/uses/exec-reporting`),
 ]);
 
 useHead({
     title: "Marketing reporting software for in-house teams | DRA",
     meta: [
-        { name: 'description', content: "One dashboard your CMO trusts. DRA reports media results against the plan your leadership approved." },
+        { name: 'description', content: "Marketing reporting software for in-house teams: one dashboard your CMO trusts, reporting media results against the plan leadership approved." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Marketing reporting software for in-house teams" },
-        { property: 'og:description', content: "One dashboard your CMO trusts. DRA reports media results against the plan your leadership approved." },
+        { property: 'og:description', content: "Marketing reporting software for in-house teams: one dashboard your CMO trusts, reporting media results against the plan leadership approved." },
         { property: 'og:url', content: `${siteUrl}/uses/exec-reporting` },
         { name: 'twitter:title', content: "Marketing reporting software for in-house teams" },
-        { name: 'twitter:description', content: "One dashboard your CMO trusts. DRA reports media results against the plan your leadership approved." }
+        { name: 'twitter:description', content: "Marketing reporting software for in-house teams: one dashboard your CMO trusts, reporting media results against the plan leadership approved." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/exec-reporting` }]
 });

@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Annual marketing planning software for in-house teams | DRA", "Align quarters across departments. DRA turns annual goals into channel targets every team can execute against.", `${siteUrl}/uses/planning-cycles-inhouse`),
+    getWebPageSchema("Annual marketing planning software for in-house teams | DRA", "Annual marketing planning software for in-house teams that aligns quarters across departments and turns annual goals into monthly channel targets.", `${siteUrl}/uses/planning-cycles-inhouse`),
 ]);
 
 useHead({
     title: "Annual marketing planning software for in-house teams | DRA",
     meta: [
-        { name: 'description', content: "Align quarters across departments. DRA turns annual goals into channel targets every team can execute against." },
+        { name: 'description', content: "Annual marketing planning software for in-house teams that aligns quarters across departments and turns annual goals into monthly channel targets." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Annual marketing planning software for in-house teams" },
-        { property: 'og:description', content: "Align quarters across departments. DRA turns annual goals into channel targets every team can execute against." },
+        { property: 'og:description', content: "Annual marketing planning software for in-house teams that aligns quarters across departments and turns annual goals into monthly channel targets." },
         { property: 'og:url', content: `${siteUrl}/uses/planning-cycles-inhouse` },
         { name: 'twitter:title', content: "Annual marketing planning software for in-house teams" },
-        { name: 'twitter:description', content: "Align quarters across departments. DRA turns annual goals into channel targets every team can execute against." }
+        { name: 'twitter:description', content: "Annual marketing planning software for in-house teams that aligns quarters across departments and turns annual goals into monthly channel targets." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/planning-cycles-inhouse` }]
 });

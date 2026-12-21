@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Post campaign analysis tool | DRA", "Cut what is not working, scale what is. DRA benchmarks every campaign against its plan target so reviews are fast and objective.", `${siteUrl}/uses/campaign-reviews`),
+    getWebPageSchema("Post campaign analysis tool | DRA", "A post campaign analysis tool that benchmarks every campaign against its plan target, so cut-and-scale reviews are fast and objective.", `${siteUrl}/uses/campaign-reviews`),
 ]);
 
 useHead({
     title: "Post campaign analysis tool | DRA",
     meta: [
-        { name: 'description', content: "Cut what is not working, scale what is. DRA benchmarks every campaign against its plan target so reviews are fast and objective." },
+        { name: 'description', content: "A post campaign analysis tool that benchmarks every campaign against its plan target, so cut-and-scale reviews are fast and objective." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Post campaign analysis tool" },
-        { property: 'og:description', content: "Cut what is not working, scale what is. DRA benchmarks every campaign against its plan target so reviews are fast and objective." },
+        { property: 'og:description', content: "A post campaign analysis tool that benchmarks every campaign against its plan target, so cut-and-scale reviews are fast and objective." },
         { property: 'og:url', content: `${siteUrl}/uses/campaign-reviews` },
         { name: 'twitter:title', content: "Post campaign analysis tool" },
-        { name: 'twitter:description', content: "Cut what is not working, scale what is. DRA benchmarks every campaign against its plan target so reviews are fast and objective." }
+        { name: 'twitter:description', content: "A post campaign analysis tool that benchmarks every campaign against its plan target, so cut-and-scale reviews are fast and objective." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/campaign-reviews` }]
 });

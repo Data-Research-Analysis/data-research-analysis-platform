@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Post campaign analysis tool for in-house teams | DRA", "Run readouts leadership respects. DRA reviews each campaign against its target and shows what gets scaled.", `${siteUrl}/uses/campaign-reviews-inhouse`),
+    getWebPageSchema("Post campaign analysis tool for in-house teams | DRA", "A post campaign analysis tool for in-house teams that reviews every campaign against its plan target and shows leadership what gets scaled.", `${siteUrl}/uses/campaign-reviews-inhouse`),
 ]);
 
 useHead({
     title: "Post campaign analysis tool for in-house teams | DRA",
     meta: [
-        { name: 'description', content: "Run readouts leadership respects. DRA reviews each campaign against its target and shows what gets scaled." },
+        { name: 'description', content: "A post campaign analysis tool for in-house teams that reviews every campaign against its plan target and shows leadership what gets scaled." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Post campaign analysis tool for in-house teams" },
-        { property: 'og:description', content: "Run readouts leadership respects. DRA reviews each campaign against its target and shows what gets scaled." },
+        { property: 'og:description', content: "A post campaign analysis tool for in-house teams that reviews every campaign against its plan target and shows leadership what gets scaled." },
         { property: 'og:url', content: `${siteUrl}/uses/campaign-reviews-inhouse` },
         { name: 'twitter:title', content: "Post campaign analysis tool for in-house teams" },
-        { name: 'twitter:description', content: "Run readouts leadership respects. DRA reviews each campaign against its target and shows what gets scaled." }
+        { name: 'twitter:description', content: "A post campaign analysis tool for in-house teams that reviews every campaign against its plan target and shows leadership what gets scaled." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/campaign-reviews-inhouse` }]
 });

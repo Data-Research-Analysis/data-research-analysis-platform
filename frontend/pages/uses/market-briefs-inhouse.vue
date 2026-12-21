@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Market research brief tool for in-house teams | DRA", "Brief a category before launch, in minutes. DRA gives in-house teams fast market, audience, and competitor grounding.", `${siteUrl}/uses/market-briefs-inhouse`),
+    getWebPageSchema("Market research brief tool for in-house teams | DRA", "A market research brief tool for in-house teams: fast market, audience, and competitor grounding before a product launch, without leaving your stack.", `${siteUrl}/uses/market-briefs-inhouse`),
 ]);
 
 useHead({
     title: "Market research brief tool for in-house teams | DRA",
     meta: [
-        { name: 'description', content: "Brief a category before launch, in minutes. DRA gives in-house teams fast market, audience, and competitor grounding." },
+        { name: 'description', content: "A market research brief tool for in-house teams: fast market, audience, and competitor grounding before a product launch, without leaving your stack." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Market research brief tool for in-house teams" },
-        { property: 'og:description', content: "Brief a category before launch, in minutes. DRA gives in-house teams fast market, audience, and competitor grounding." },
+        { property: 'og:description', content: "A market research brief tool for in-house teams: fast market, audience, and competitor grounding before a product launch, without leaving your stack." },
         { property: 'og:url', content: `${siteUrl}/uses/market-briefs-inhouse` },
         { name: 'twitter:title', content: "Market research brief tool for in-house teams" },
-        { name: 'twitter:description', content: "Brief a category before launch, in minutes. DRA gives in-house teams fast market, audience, and competitor grounding." }
+        { name: 'twitter:description', content: "A market research brief tool for in-house teams: fast market, audience, and competitor grounding before a product launch, without leaving your stack." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/market-briefs-inhouse` }]
 });
