@@ -163,10 +163,10 @@ useHead({
                 <div class="flex flex-col lg:flex-row items-center gap-12">
                     <div class="lg:w-1/2">
                         <HeroCarousel :images="[
-                            { image: paidMediaBuilder1, alt: 'Paid media plan builder showing a channel-by-channel plan with recommended budgets and targets' },
-                            { image: paidMediaBuilder2, alt: 'Paid media plan builder generating campaign recommendations from a website' },
-                            { image: paidMediaBuilder3, alt: 'Paid media plan builder campaign playbook with channels, budgets, and creative guidance' },
-                            { image: paidMediaBuilder4, alt: 'Paid media plan summary comparing planned spend against projected results' },
+                            { image: paidMediaBuilder1, alt: 'Client briefing dialog to start a paid media plan' },
+                            { image: paidMediaBuilder2, alt: 'Generated client briefing document' },
+                            { image: paidMediaBuilder3, alt: 'Generated client briefing document' },
+                            { image: paidMediaBuilder4, alt: 'Build Studio results overview showing the list of generated files' },
                             { image: intelligenceOverview, alt: 'Campaign Intelligence overview showing cross-channel spend, revenue, and ROAS' },
                             { image: channelComparison, alt: 'Channel comparison view showing performance by marketing channel' },
                             { image: campaignPerformance, alt: 'Campaign performance dashboard with spend, conversions, and ROAS by campaign' }
