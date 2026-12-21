@@ -1245,14 +1245,14 @@ ${JSON.stringify(alertSummaries, null, 2)}`;
         try {
             const startedAt = Date.now();
             const response = await genAI.models.generateContent({
-                model: 'gemini-2.5-flash',
+                model: 'gemini-3.5-flash-lite',
                 contents: [{ role: 'user', parts: [{ text: prompt }] }],
             });
 
             const usage = response.usageMetadata as any;
             AICallTrackerService.getInstance().track({
                 featureKey: AI_FEATURE_KEYS.ANOMALY_DETECTION,
-                modelId: 'gemini-2.5-flash',
+                modelId: 'gemini-3.5-flash-lite',
                 inputTokens: usage?.promptTokenCount ?? 0,
                 cachedInputTokens: usage?.cachedContentTokenCount ?? 0,
                 outputTokens: usage?.candidatesTokenCount ?? 0,

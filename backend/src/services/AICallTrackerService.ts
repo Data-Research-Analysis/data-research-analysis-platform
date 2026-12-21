@@ -39,10 +39,11 @@ const MODEL_RATES: Record<string, { input: number; output: number; cachedInput: 
     'gemini-2.5-flash': { input: 0.30, output: 2.50, cachedInput: 0.03 },
     'gemini-2.5-flash-lite': { input: 0.10, output: 0.40, cachedInput: 0.01 },
     'gemini-2.5-pro': { input: 1.25, output: 10.00, cachedInput: 0.125 },
+    'gemini-3.5-flash-lite': { input: 0.30, output: 2.50, cachedInput: 0.03 },
 };
 
 /** Fallback when the model id is unknown (treat as flash pricing). */
-const DEFAULT_RATES = MODEL_RATES['gemini-2.5-flash'];
+const DEFAULT_RATES = MODEL_RATES['gemini-3.5-flash-lite'];
 
 export interface IAICallLogInput {
     featureKey: AIFeatureKey;

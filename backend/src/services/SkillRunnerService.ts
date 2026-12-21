@@ -577,6 +577,8 @@ export class SkillRunnerService {
                     tool_call: true,
                     tool_name: call.name,
                     tool_args: call.args,
+                    tool_call_id: call.id ?? null,
+                    thought_signature: functionCallParts[0].thoughtSignature ?? null,
                 });
             } else {
                 const text = modelTurn.parts.map((part: any) => part.text ?? '').join('');
@@ -614,7 +616,11 @@ export class SkillRunnerService {
                 contents.push({ role: 'user', parts: [{ text: row.content }] });
             } else if (row.role === 'assistant') {
                 if (metadata.tool_call) {
-                    contents.push({ role: 'model', parts: [{ functionCall: { name: metadata.tool_name, args: metadata.tool_args ?? {} } }] });
+                    const functionCall: any = { name: metadata.tool_name, args: metadata.tool_args ?? {} };
+                    if (metadata.tool_call_id) functionCall.id = metadata.tool_call_id;
+                    const part: any = { functionCall };
+                    if (metadata.thought_signature) part.thoughtSignature = metadata.thought_signature;
+                    contents.push({ role: 'model', parts: [part] });
                 } else if (row.content.trim()) {
                     contents.push({ role: 'model', parts: [{ text: row.content }] });
                 }

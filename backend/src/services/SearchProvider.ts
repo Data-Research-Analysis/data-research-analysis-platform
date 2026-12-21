@@ -31,7 +31,7 @@ export class SearchProvider {
             throw new Error('GEMINI_API_KEY environment variable is not set');
         }
         const genAI = new GoogleGenAI({ apiKey });
-        const modelId = process.env.PLAN_MODEL ?? 'gemini-2.5-flash';
+        const modelId = process.env.PLAN_MODEL ?? 'gemini-3.5-flash-lite';
         const startedAt = Date.now();
 
         // Fail closed: a zero-balance workspace must not run paid grounding.

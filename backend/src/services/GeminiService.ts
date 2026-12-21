@@ -140,12 +140,12 @@ export class GeminiService {
 
             // Generate response using the full conversation history
             const response = await this.genAI.models.generateContent({
-                model: 'gemini-2.5-flash',
+                model: 'gemini-3.5-flash-lite',
                 contents: session.chat
             });
 
             const responseText = response.text || '';
-            this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODELER_CHAT, 'gemini-2.5-flash', response.usageMetadata, startedAt);
+            this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODELER_CHAT, 'gemini-3.5-flash-lite', response.usageMetadata, startedAt);
 
             // Add assistant response to history
             session.chat.push({
@@ -155,7 +155,7 @@ export class GeminiService {
             
             return responseText;
         } catch (error: any) {
-            this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODELER_CHAT, 'gemini-2.5-flash', null, startedAt, 'failed', error?.message);
+            this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODELER_CHAT, 'gemini-3.5-flash-lite', null, startedAt, 'failed', error?.message);
             console.error('Error sending message to Gemini:', error);
             
             // Provide user-friendly error messages based on error type
@@ -201,7 +201,7 @@ export class GeminiService {
 
             // Generate streaming response
             const response = await this.genAI.models.generateContentStream({
-                model: 'gemini-2.5-flash',
+                model: 'gemini-3.5-flash-lite',
                 contents: session.chat
             });
 
@@ -213,7 +213,7 @@ export class GeminiService {
                 onChunk(chunkText);
             }
 
-            this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODELER_CHAT, 'gemini-2.5-flash', lastUsage, startedAt);
+            this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODELER_CHAT, 'gemini-3.5-flash-lite', lastUsage, startedAt);
 
             // Add assistant response to history
             session.chat.push({
@@ -223,7 +223,7 @@ export class GeminiService {
             
             return fullResponse;
         } catch (error) {
-            this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODELER_CHAT, 'gemini-2.5-flash', lastUsage, startedAt, 'failed', (error as Error)?.message);
+            this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODELER_CHAT, 'gemini-3.5-flash-lite', lastUsage, startedAt, 'failed', (error as Error)?.message);
             console.error('Error streaming message from Gemini:', error);
             throw new Error('Failed to stream AI response');
         }
@@ -339,7 +339,7 @@ export class GeminiService {
      */
     async askQuestion(systemInstruction: string, question: string, meta?: IAICallMeta): Promise<string> {
         await this.assertPerCallAffordable(meta, AI_FEATURE_KEYS.PLAN_CHAT);
-        const modelId = process.env.PLAN_MODEL ?? 'gemini-2.5-flash';
+        const modelId = process.env.PLAN_MODEL ?? 'gemini-3.5-flash-lite';
         const startedAt = Date.now();
         try {
             const response = await this.genAI.models.generateContent({
@@ -369,7 +369,7 @@ export class GeminiService {
      */
     async runWithTools(params: IRunWithToolsParams, meta?: IAICallMeta): Promise<IRunWithToolsResult> {
         await this.assertPerCallAffordable(meta, AI_FEATURE_KEYS.PLAN_BUILD);
-        const model = params.model ?? 'gemini-2.5-flash';
+        const model = params.model ?? 'gemini-3.5-flash-lite';
         const maxToolCalls = params.maxToolCalls ?? 40;
         const contents: any[] = [...params.contents];
         let toolCalls = 0;
@@ -410,8 +410,15 @@ export class GeminiService {
                         fullText += chunk.text;
                         params.onEvent?.({ type: 'text_delta', text: chunk.text });
                     }
-                    if (chunk.functionCalls && chunk.functionCalls.length > 0) {
-                        functionCalls.push(...chunk.functionCalls);
+                    // gemini-3.x attaches a `thought_signature` on the same
+                    // part as each function call and requires it round-tripped
+                    // on the continuation. `chunk.functionCalls` strips it, so
+                    // read the raw parts and carry the signature alongside the
+                    // call.
+                    for (const part of candidate?.content?.parts ?? []) {
+                        if (part.functionCall) {
+                            functionCalls.push({ ...part.functionCall, thoughtSignature: part.thoughtSignature });
+                        }
                     }
                 }
             } catch (error: any) {
@@ -466,6 +473,9 @@ export class GeminiService {
                 const modelPart: any = { functionCall: { name, args } };
                 if (call.id) {
                     modelPart.functionCall.id = call.id;
+                }
+                if (call.thoughtSignature) {
+                    modelPart.thoughtSignature = call.thoughtSignature;
                 }
                 const responsePart: any = { functionResponse: { name, response: result } };
                 if (call.id) {
@@ -533,14 +543,14 @@ Respond with ONLY valid JSON (no markdown fences) matching this exact structure:
         let response: any;
         try {
             response = await this.genAI.models.generateContent({
-                model: 'gemini-2.5-flash',
+                model: 'gemini-3.5-flash-lite',
                 contents: [{ role: 'user', parts: [{ text: prompt }] }]
             });
         } catch (error: any) {
-            this.trackCall(meta, AI_FEATURE_KEYS.REPORT_WIDGET, 'gemini-2.5-flash', null, startedAt, 'failed', error?.message);
+            this.trackCall(meta, AI_FEATURE_KEYS.REPORT_WIDGET, 'gemini-3.5-flash-lite', null, startedAt, 'failed', error?.message);
             throw error;
         }
-        this.trackCall(meta, AI_FEATURE_KEYS.REPORT_WIDGET, 'gemini-2.5-flash', response.usageMetadata, startedAt);
+        this.trackCall(meta, AI_FEATURE_KEYS.REPORT_WIDGET, 'gemini-3.5-flash-lite', response.usageMetadata, startedAt);
 
         const raw = (response.text ?? '').trim();
 
@@ -581,7 +591,7 @@ Respond with ONLY valid JSON (no markdown fences) matching this exact structure:
         let response: any;
         try {
             response = await this.genAI.models.generateContent({
-                model: 'gemini-2.5-flash',
+                model: 'gemini-3.5-flash-lite',
                 contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
                 config: {
                     systemInstruction: systemInstruction,
@@ -589,10 +599,10 @@ Respond with ONLY valid JSON (no markdown fences) matching this exact structure:
                 },
             });
         } catch (error: any) {
-            this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODEL_ANALYSIS, 'gemini-2.5-flash', null, startedAt, 'failed', error?.message);
+            this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODEL_ANALYSIS, 'gemini-3.5-flash-lite', null, startedAt, 'failed', error?.message);
             throw error;
         }
-        this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODEL_ANALYSIS, 'gemini-2.5-flash', response.usageMetadata, startedAt);
+        this.trackCall(meta, AI_FEATURE_KEYS.DATA_MODEL_ANALYSIS, 'gemini-3.5-flash-lite', response.usageMetadata, startedAt);
 
         const raw = (response.text ?? '').trim();
 
@@ -641,7 +651,7 @@ Respond with ONLY valid JSON (no markdown fences) matching this exact structure:
         let response: any;
         try {
             response = await this.genAI.models.generateContent({
-                model: 'gemini-2.5-flash',
+                model: 'gemini-3.5-flash-lite',
                 contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
                 config: {
                     systemInstruction: systemInstruction,
@@ -649,10 +659,10 @@ Respond with ONLY valid JSON (no markdown fences) matching this exact structure:
                 },
             });
         } catch (error: any) {
-            this.trackCall(meta, AI_FEATURE_KEYS.AI_ANALYSIS, 'gemini-2.5-flash', null, startedAt, 'failed', error?.message);
+            this.trackCall(meta, AI_FEATURE_KEYS.AI_ANALYSIS, 'gemini-3.5-flash-lite', null, startedAt, 'failed', error?.message);
             throw error;
         }
-        this.trackCall(meta, AI_FEATURE_KEYS.AI_ANALYSIS, 'gemini-2.5-flash', response.usageMetadata, startedAt);
+        this.trackCall(meta, AI_FEATURE_KEYS.AI_ANALYSIS, 'gemini-3.5-flash-lite', response.usageMetadata, startedAt);
 
         const raw = (response.text ?? '').trim();
 

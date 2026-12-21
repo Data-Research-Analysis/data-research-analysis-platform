@@ -29,7 +29,7 @@ describe('SkillRegistryService', () => {
                 stateWrites: ['core_facts'],
                 systemPromptRef: 'SKILL.md#workflow',
                 outputContract: { type: 'markdown', requiredSections: ['Core facts'] },
-                model: { name: 'gemini-2.5-flash', temperature: 0.3 },
+                model: { name: 'gemini-3.5-flash-lite', temperature: 0.3 },
                 maxToolCalls: 40,
             })
         );

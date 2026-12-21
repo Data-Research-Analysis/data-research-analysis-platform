@@ -871,7 +871,7 @@ Provide:
 Keep it concise and actionable.`;
 
         try {
-            const modelId = 'gemini-2.5-flash';
+            const modelId = 'gemini-3.5-flash-lite';
             const startedAt = Date.now();
             const response = await genAI.models.generateContent({
                 model: modelId,
