@@ -29,6 +29,7 @@ const STATIC_ROUTES = new Set([
     '/connect-marketing-spend-to-revenue',
     '/invisible-drain',
     '/articles',
+    '/uses',
 ]);
 
 export default defineNuxtRouteMiddleware((to) => {

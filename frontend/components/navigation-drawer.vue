@@ -85,6 +85,9 @@ function closeDrawer() {
                     <NuxtLink to="/features">Features</NuxtLink>
                 </div>
                 <div class="text-xl font-bold mt-2 ml-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
+                    <NuxtLink to="/uses">Uses</NuxtLink>
+                </div>
+                <div class="text-xl font-bold mt-2 ml-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">
                     <NuxtLink to="/sample-plan">Sample Plan</NuxtLink>
                 </div>
                 <div class="text-xl font-bold mt-2 ml-4 hover:text-gray-300 cursor-pointer" @click="closeDrawer">

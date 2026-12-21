@@ -104,6 +104,7 @@ function scrollToPricing(event: any) {
 // Header navigation structure (fixes the IA: Platform and Solutions dropdowns).
 const platformNavItems = [
     { label: 'Features', to: '/features' },
+    { label: 'Uses', to: '/uses' },
     { label: 'Sample Plan', to: '/sample-plan' },
     { label: 'Pricing', to: '/#pricing' },
 ];

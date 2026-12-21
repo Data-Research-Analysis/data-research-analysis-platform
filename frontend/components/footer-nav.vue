@@ -32,6 +32,7 @@ const showPeerPushBadge = computed(() => {
         /^\/articles(\/.*)?$/,
         /^\/authors(\/.*)?$/,
         /^\/resources(\/.*)?$/,
+        /^\/uses(\/.*)?$/,
     ];
 
     return (
@@ -45,9 +46,10 @@ const showPeerPushBadge = computed(() => {
 // one click from every page on the domain.
 const footerColumns = [
     {
-        title: 'Product',
+        title: 'Platform',
         links: [
             { label: 'Features', to: '/features' },
+            { label: 'Uses', to: '/uses' },
             { label: 'Sample Plan', to: '/sample-plan' },
             { label: 'Pricing', to: '/pricing' },
         ],
