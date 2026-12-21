@@ -54,13 +54,72 @@ Read any prior media plan or benchmark research and reuse its structure and veri
 
 **Step 3 — Build Targeting & Schedule.** Table: platform, market, language, targeting, placement, ad format, and the campaign month/window columns.
 
-**Step 4 — Build Financials.** Table: platform, market, buying model for each confirmed platform (for example CPC for Search and CPM/CPC for Display, Meta, or LinkedIn when selected), audience size estimate, average frequency, net rate, billing metric, budget share, cost to client, and the forecast columns: CTR%, clicks, impressions, CPC/CPM, click-to-lead rate, leads, CPL. Must reconcile with the Summary totals and include every confirmed platform.
+**Step 4 — Build Financials.** Table: platform, market, buying model for each confirmed platform (for example CPC for Search and CPM/CPC for Display, Meta, or LinkedIn when selected), audience size estimate, average frequency, net rate, billing metric, budget share, cost to client, and the forecast columns: CTR%, clicks, impressions, CPC/CPM, click-to-lead rate, leads, CPL, plus the conversion-and-revenue columns computed per "CONVERSION, REVENUE, AND FREQUENCY" below: frequency, conversions, CPA, revenue, ROAS. Must reconcile with the Summary totals and include every confirmed platform.
 
 **Step 5 — State assumptions and notes.** CTR ranges per platform, CPC/CPM caps as caps not targets, expected click and impression counts, the smoke test reality, the launch dependency on tracking, and placement availability.
 
 **Step 6 — Generate the workbook (if possible).** If openpyxl is available, build the xlsx with the three sheets, styled headers, and values that sum to the totals. Save it in the plan directory.
 
-**Step 7 — Return to the master.** Save to `paid-media-plan-<company-or-website-slug>/10-media-plan.md` and report the platform/market budget allocation, forecast clicks/leads/CPL, and the bid caps for plan state. Note the xlsx path if created.
+**Step 7 — Return to the master.** Save to `paid-media-plan-<company-or-website-slug>/10-media-plan.md` and report the platform/market budget allocation, forecast clicks/leads/CPL, and the bid caps for plan state. Note the xlsx path if created. Then persist the structured per-platform targets and revenue assumptions to plan state with `write_state` exactly as specified in "STRUCTURED TARGET OUTPUT" below. Never skip the structured write just because the tables already contain the numbers.
+
+---
+
+## CONVERSION, REVENUE, AND FREQUENCY (required)
+
+The Financials table must also produce the three numbers the client ultimately holds you to — frequency, CPA, and revenue — plus their dependencies (conversions and ROAS). Compute them per confirmed platform (sum that platform's rows across markets) using these rules:
+
+1. **Frequency** is a targeting assumption, not a derivative of the audience pool. Default `3.0` average frequency across the flight unless the client specifies otherwise; label it `ESTIMATE` and note the basis in assumptions.
+2. **Lead → customer (SQL) conversion rate.** Default `20%` (0.20) unless company historical data or a verified benchmark suggests otherwise; label the chosen rate.
+3. **Average revenue per customer (ARPC).** Derive from company/product context in state and prior deliverables (pricing hints, deal size, ARR per customer). If it cannot be inferred, call `ask_user` once for the average customer lifetime value; otherwise use a clearly-labelled `ESTIMATE`. State the number and its source.
+4. Then for the confirmed platform (aggregating its rows across all markets):
+   - `conversions` = round(`leads` × `lead_to_customer_rate`)
+   - `revenue` = `conversions` × `ARPC`
+   - `cpa` = `cost_to_client` / `conversions`
+   - `roas` = `revenue` / `cost_to_client`
+   - `frequency` = the frequency assumption above
+   - `cpl` = `cost_to_client` / `leads` (as computed today)
+
+Reconcile each platform's `conversions`, `revenue`, `cpa`, and `roas` in the Financials table's new columns and in the Summary notes.
+
+---
+
+## STRUCTURED TARGET OUTPUT (required, in addition to the report)
+
+The markdown tables are not machine-readable. Persist the per-platform target numbers and their assumptions as structured data via `write_state` so downstream tools (targeting forms, exec summary, launch) can read them without parsing prose. Deep-merge this exact shape (numbers only; omit `unit`/`rationale`/`label` never applied to numeric fields):
+
+```json
+{
+  "core_facts": {
+    "targets": {
+      "google_search": {
+        "frequency": 3.0,
+        "conversions": 1400,
+        "cpa": 125.0,
+        "revenue": 262500.0,
+        "roas": 1.5
+      },
+      "meta_ads": {
+        "frequency": 3.0,
+        "conversions": 700,
+        "cpa": 80.0,
+        "revenue": 150000.0,
+        "roas": 1.2
+      }
+    },
+    "revenue_assumptions": {
+      "lead_to_customer_rate": 0.2,
+      "average_revenue_per_customer": 2500,
+      "currency": "USD",
+      "frequency_basis": "assumed 3.0x average frequency (ESTIMATE)"
+    }
+  }
+}
+```
+
+Rules for the structured output:
+- Use exactly the platform keys in `core_facts.platforms` (e.g. `google_search`, `google_display`, `meta_ads`, `linkedin_ads`). Include every confirmed platform; do not add unconfirmed ones.
+- `frequency`, `conversions`, `cpa`, `revenue`, `roas` are plain numbers (rounded sensibly). Keep them identical to the Financials table totals for that platform.
+- `revenue_assumptions.currency` matches the plan currency; `lead_to_customer_rate` and `average_revenue_per_customer` are the numbers used in the calculation.
 
 ---
 
@@ -114,7 +173,8 @@ Total Payable: <amount>
 ---
 
 ## Financials
-| Platform | Market | Buying Model | Audience Size | Net Rate | Budget Share | Cost To Client | CTR% | Clicks | Impressions | CPC/CPM | Click to Lead Rate | Leads | CPL |
+| Platform | Market | Buying Model | Audience Size | Net Rate | Budget Share | Cost To Client | CTR% | Clicks | Impressions | Frequency | CPC/CPM | Click to Lead Rate | Leads | Conversions | CPL | CPA | Revenue | ROAS |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 ---

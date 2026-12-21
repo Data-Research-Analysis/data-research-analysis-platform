@@ -28,7 +28,7 @@ The industry determines the market sizing. In **advanced mode**, confirm the ind
 1. Never fabricate market figures. Use published research house estimates and name each source. Mark estimates clearly (e.g. "range of USD 6-11 bn across research houses").
 2. Label every finding: VERIFIED (a source was found), ESTIMATE (a reasoned range), or NOT VERIFIED (could not be confirmed).
 3. Market sizing must be triangulated across at least 3 research houses when possible (base size, forecast, CAGR), and must state that definitions differ between houses.
-4. Market sizing must be framed as TAM (Total Addressable Market), SAM (Serviceable Available Market), and SOM (Serviceable Obtainable Market), each with a number, a one-line rationale, and a VERIFIED/ESTIMATE label. TAM is the whole global category; SAM is the portion reachable through the plan's confirmed platforms and target markets; SOM is the realistic share the company can capture within the plan window and budget. This funnel is required in every version of this deliverable, including reruns.
+4. Market sizing must be framed as TAM (Total Addressable Market), SAM (Serviceable Available Market), and SOM (Serviceable Obtainable Market), each with a number, a one-line rationale, and a VERIFIED/ESTIMATE label. TAM is the whole global category; SAM is the portion reachable through the plan's confirmed platforms and target markets; SOM is the realistic share the company can capture within the plan window and budget. This funnel is required in every version of this deliverable, including reruns. You must also persist the funnel as structured data (see "STRUCTURED TAM / SAM / SOM OUTPUT" below): write it to plan state with `write_state` AND write the `02-market-research-json` JSON artifact. Never skip either just because the markdown report already contains the table.
 5. Population, internet penetration, and platform penetration figures must name their source and year.
 6. The company audit (social and paid) is evidence based: follower counts, post dates, ad library entries, and site traffic estimates. Where a channel cannot be verified externally (e.g. Meta blocks direct fetch), say so and mark NOT VERIFIED.
 7. Do not recommend a social or paid strategy that the company lacks the capacity to execute. Match recommendations to a realistic team size (ask from state: how many people run marketing).
@@ -61,7 +61,43 @@ The industry determines the market sizing. In **advanced mode**, confirm the ind
 
 **Step 11 — Include sources and optional charts.** Sources section with URLs. If charts are useful, provide them as Chart.js v4 configs in an appendix (category sizes, growth rates, platform penetration, ad spend, trend adoption).
 
-**Step 12 — Return to the master.** Save to `paid-media-plan-<company-or-website-slug>/02-market-research.md` and report the industry facts, the company's social baseline, the paid-social findings, and the strategic implications for plan state.
+**Step 12 — Return to the master.** Save to `paid-media-plan-<company-or-website-slug>/02-market-research.md` via `write_artifact`, write the structured `02-market-research-json` artifact and the `core_facts.market_size` state (see "STRUCTURED TAM / SAM / SOM OUTPUT" below), then report the industry facts, the TAM/SAM/SOM numbers, the company's social baseline, the paid-social findings, and the strategic implications for plan state.
+
+---
+
+## STRUCTURED TAM / SAM / SOM OUTPUT (required, in addition to the report)
+
+The report table in the markdown is not machine-readable. Persist the TAM / SAM / SOM funnel as structured data in **both** forms so downstream tools can read it without parsing prose:
+
+1. **Write to state** with `write_state`, deep-merging this exact shape (numbers only; omit `unit`/`rationale`/`label` never applied):
+
+```json
+{
+  "core_facts": {
+    "market_size": {
+      "tam": { "value": 14000000000, "unit": "USD", "rationale": "global category across research houses", "label": "VERIFIED" },
+      "sam": { "value": 1200000000, "unit": "USD", "rationale": "portion reachable via confirmed platforms in target markets", "label": "ESTIMATE" },
+      "som": { "value": 24000000, "unit": "USD", "rationale": "realistic capture within plan window and budget", "label": "ESTIMATE" }
+    }
+  }
+}
+```
+
+2. **Write the JSON artifact** with `write_artifact` using `artifactKey: "02-market-research-json"`, `kind: "json"`, and content that is exactly the valid JSON object for the funnel (the same `market_size` object above, at the top level):
+
+```json
+{
+  "tam": { "value": 14000000000, "unit": "USD", "rationale": "…", "label": "VERIFIED" },
+  "sam": { "value": 1200000000, "unit": "USD", "rationale": "…", "label": "ESTIMATE" },
+  "som": { "value": 24000000, "unit": "USD", "rationale": "…", "label": "ESTIMATE" }
+}
+```
+
+Rules for the structured output:
+- `value` is a plain number (no currency symbols, no commas, no ranges). When only a range is known, use the midpoint and say so in `rationale`.
+- Keep the numeric values and labels identical between the markdown table, the state write, and the JSON artifact.
+- `unit` is the currency or unit string (e.g. `"USD"`), matching `core_facts.budget.currency` when the plan has one.
+- `label` is one of `VERIFIED`, `ESTIMATE`, or `NOT VERIFIED` and mirrors the report table.
 
 ---
 

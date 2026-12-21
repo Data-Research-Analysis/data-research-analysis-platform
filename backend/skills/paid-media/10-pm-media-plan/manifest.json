@@ -41,7 +41,9 @@
     }
   ],
   "stateWrites": [
-    "step_outputs.pm-media-plan"
+    "step_outputs.pm-media-plan",
+    "core_facts.targets",
+    "core_facts.revenue_assumptions"
   ],
   "systemPromptRef": "SKILL.md#workflow",
   "outputContract": {

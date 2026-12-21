@@ -27,10 +27,17 @@
       "kind": "markdown",
       "path": "02-market-research.md",
       "title": "Market research"
+    },
+    {
+      "key": "02-market-research-json",
+      "kind": "json",
+      "path": "02-market-research-json.json",
+      "title": "Market research (structured TAM / SAM / SOM)"
     }
   ],
   "stateWrites": [
-    "step_outputs.pm-market-research"
+    "step_outputs.pm-market-research",
+    "core_facts.market_size"
   ],
   "systemPromptRef": "SKILL.md#workflow",
   "outputContract": {

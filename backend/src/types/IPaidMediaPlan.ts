@@ -37,6 +37,21 @@ export interface IPlanRunMeta {
     completedAt?: string;
 }
 
+export type MarketSizeLabel = 'VERIFIED' | 'ESTIMATE' | 'NOT VERIFIED';
+
+export interface IMarketSizeEstimate {
+    value: number | null;
+    unit?: string;
+    rationale?: string;
+    label?: MarketSizeLabel;
+}
+
+export interface IMarketSize {
+    tam?: IMarketSizeEstimate;
+    sam?: IMarketSizeEstimate;
+    som?: IMarketSizeEstimate;
+}
+
 export interface IPlanCoreFacts {
     company?: Record<string, any>;
     website?: string | null;
@@ -53,6 +68,28 @@ export interface IPlanCoreFacts {
     tracking?: Record<string, any>;
     guardrails?: Record<string, any>;
     notes?: string | null;
+    /**
+     * TAM / SAM / SOM funnel from the market research step. Written to state
+     * so consumers can read the numbers without parsing the markdown report.
+     */
+    market_size?: IMarketSize;
+    /**
+     * Per-platform north-star targets produced by the media plan step:
+     * frequency, conversions, cpa, revenue, and roas, keyed by the platform
+     * values in `platforms` (e.g. `google_search`, `meta_ads`).
+     */
+    targets?: Record<string, {
+        frequency?: number | null;
+        conversions?: number | null;
+        cpa?: number | null;
+        revenue?: number | null;
+        roas?: number | null;
+    }>;
+    /**
+     * Assumptions behind the `targets` computation (lead→customer rate, average
+     * revenue per customer, currency, frequency basis).
+     */
+    revenue_assumptions?: Record<string, any>;
 }
 
 export interface IPlanStepOutput {
