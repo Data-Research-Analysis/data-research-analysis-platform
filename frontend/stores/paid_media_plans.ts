@@ -146,6 +146,30 @@ export const usePaidMediaPlansStore = defineStore('paidMediaPlans', () => {
     const waitingStep = computed(() => steps.value.find((s) => s.status === 'waiting_for_input') ?? null);
     const nextPendingStep = computed(() => steps.value.find((s) => s.status === 'pending') ?? null);
 
+    /**
+     * TAM / SAM / SOM market sizing for the current plan.
+     *
+     * New plan builds write it to `state.core_facts.market_size`; the reader
+     * prefers that. Plans built before the structured write was introduced (or
+     * plans whose state write was skipped) have it only in the machine-readable
+     * `02-market-research-json` artifact, so parse that as a fallback.
+     */
+    const marketSize = computed(() => {
+        const fromState = currentPlan.value?.state?.core_facts?.market_size;
+        if (fromState && (fromState.tam || fromState.sam || fromState.som)) return fromState;
+
+        const jsonArtifact = artifacts.value.find((a) => a.artifactKey === '02-market-research-json' && a.isCurrent);
+        if (jsonArtifact && typeof jsonArtifact.content === 'string' && jsonArtifact.content.trim()) {
+            try {
+                const parsed = JSON.parse(jsonArtifact.content);
+                if (parsed && typeof parsed === 'object' && (parsed.tam || parsed.sam || parsed.som)) return parsed;
+            } catch {
+                // invalid JSON — fall through and return null
+            }
+        }
+        return null;
+    });
+
     function headers() {
         const { getOrgHeaders } = useOrganizationContext();
         return {
@@ -820,6 +844,7 @@ export const usePaidMediaPlansStore = defineStore('paidMediaPlans', () => {
         runningStep,
         waitingStep,
         nextPendingStep,
+        marketSize,
         fetchPlans,
         fetchPlan,
         refreshPlanState,
