@@ -43,7 +43,7 @@ useHead({
 
         <section class="bg-white w-full py-16 px-6">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">How do you run MMM without an agency?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What should in-house media mix modeling software handle?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Run MMM where the spend data already lives. DRA connects the ad platforms and revenue into one unified model, then applies the media mix and attribution layer on top. No external data science partner required.</p>
                     <p>An in-house analyst runs the model from the workspace. The analysis uses the same campaigns, targets, and revenue the team already tracks. The model estimates contribution per channel and forecasts what budget moves would change.</p>

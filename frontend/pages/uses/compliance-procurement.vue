@@ -50,7 +50,7 @@ useHead({
                     <p>Passing procurement changes the account story. The marketing team stops explaining the tool and starts explaining the plan, because security already passed.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/10-media-plan.pdf" title="DRA media plan workbook: free sample plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What does a procurement-ready marketing platform include?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should marketing analytics software with SOC 2 include?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>The credentials first: security posture, SOC 2, and data governance. Then the operational evidence: who accesses the data, what the data is used for, and how deletions and retention work. DRA documents the plan data path from source to report.</p>
                     <p>It also includes predictable commercial terms. Credit-based pricing with an immutable ledger and spend caps is easier for procurement to model than open-ended seats. Every run charges only on success, and the ledger reconciles.</p>

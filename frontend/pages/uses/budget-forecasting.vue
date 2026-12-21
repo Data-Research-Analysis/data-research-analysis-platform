@@ -50,7 +50,7 @@ useHead({
                     <p>With a forecast attached, budget discussion changes. The client stops negotiating a lump sum and starts reviewing an allocation that maps to results.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/00-digital-marketing-strategy-deck.pdf" title="DRA digital marketing strategy deck: free sample client plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How do you defend a media budget to the CFO?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How does a media budget forecasting tool defend the budget to the CFO?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Show the forecast before the spend, then show the actuals against it. The CFO stops trusting vibes and starts trusting the plan versus actual view. DRA writes the forecast targets into campaign records, and real results sync back.</p>
                     <p>The defense is the loop, not the deck. You planned X, you spent X, and results tracked to the plan. When a channel underperforms, the variance shows early, and you reallocate with the data on the table.</p>

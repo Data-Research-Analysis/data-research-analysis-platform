@@ -57,7 +57,7 @@ useHead({
                     <p>Monthly targets that track back to a yearly goal survive the quarter. The client stops challenging line items and starts reviewing progress against a plan they approved.</p>
                 </div>
                 <platform-screenshot :src="screenshotImage" alt="Budget allocation view showing planned spend across channels" caption="Planned spend across channels, ready to become monthly targets" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What tool supports annual marketing planning?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should marketing planning software for QBRs do?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>A tool that does the whole cycle, not a budgeting tab. Annual planning needs strategy, channel allocation, forecasts, and a way to prove results. Most martech covers one piece. DRA covers the front to back loop.</p>
                     <p>The annual plan becomes the source of truth. Each quarter re-runs against it, and the actuals update it. When the CFO asks where the money went, the answer is in the plan versus actual view, not a deck.</p>

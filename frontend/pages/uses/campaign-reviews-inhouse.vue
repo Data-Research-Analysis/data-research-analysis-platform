@@ -43,7 +43,7 @@ useHead({
 
         <section class="bg-white w-full py-16 px-6">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">How do you review campaign performance internally?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What should a post campaign analysis tool for in-house teams review?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Review against the plan target, not against a vibe. DRA compares each campaign's actual CTR, CPA, CPL, and ROAS to the target set at launch. The review starts with the variance, and the variance decides the conversation.</p>
                     <p>Winners get scaled. Losers get reviewed. Borderline cases get a fix and a re-test window. The variance report gives the internal team a clear, repeatable decision rule every cycle.</p>

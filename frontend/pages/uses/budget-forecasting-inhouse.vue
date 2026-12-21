@@ -50,7 +50,7 @@ useHead({
                     <p>The forecast is the baseline the actuals compare against. Every channel, every month, the plan holds the target. Variance shows where the forecast held and where the market moved.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/00-digital-marketing-strategy-deck.pdf" title="DRA digital marketing strategy deck: free sample plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How do you model what happens when budget is cut?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How does media budget forecasting for in-house teams model a cut?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Model the cut against the plan before accepting it. DRA shows each channel's forecast and its contribution to the target. Cutting one channel changes the expected outcome, and the plan surfaces that trade-off.</p>
                     <p>The team can present the impact of a 10% cut or any other scenario in the platform's terms. Leadership decides with the consequence in front of them instead of approving a blind reduction.</p>

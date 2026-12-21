@@ -52,7 +52,7 @@ useHead({
                 </div>
                 <platform-screenshot :src="targetsFormImage" alt="Set Ad set / Ad group Targets form for defining north-star metrics" caption="Set North Star targets for a campaign or ad set" />
                 <deliverable-proof src="/plan-decks/10-media-plan.pdf" title="DRA media plan workbook: free sample client plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What tool compares plan to actual results?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should media plan tracking software compare?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>The tool needs three things: the plan targets, the live actuals, and a comparison that flags variance. Most tools have live actuals but no plan to compare against. Most plan tools stop before the actuals exist.</p>
                     <p>DRA has both sides because it built the plan. The media plan sets the target. The platform brings the results back. The comparison is structural, not stitched together from two databases.</p>

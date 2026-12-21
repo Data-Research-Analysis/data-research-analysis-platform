@@ -57,7 +57,7 @@ useHead({
                     <p>That is the moat a generic BI tool lacks. DRA is built for the paid media loop from plan to revenue, not a generic chart builder left for the analyst to wire up.</p>
                 </div>
                 <platform-screenshot :src="screenshotImage" alt="Campaign Intelligence overview showing cross-channel spend, revenue, and ROAS" caption="Cross-channel spend, revenue, and ROAS in one view" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How do in-house teams run incrementality proof?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How to prove marketing ROI to the CFO with in-house incrementality proof.</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Run incrementality proof with MMM and incrementality testing inside the platform. DRA estimates each channel's true contribution past last click, so marketing answers the CFO's hardest question: would the revenue have happened without the spend?</p>
                     <p>In-house teams run it without an agency. No external data science retainers, no separate experiment stack. The analysis uses the campaign data, the plan targets, and the revenue the company already tracks.</p>

@@ -50,7 +50,7 @@ useHead({
                     <p>An exec-ready deck also shortens the decision. When the numbers are consistent and the measurement is defined, the question stops being whether to fund and becomes what to start first.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/00-digital-marketing-strategy-deck.pdf" title="DRA digital marketing strategy deck: free sample plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What does an exec-ready media plan include?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How to get executive buy-in for a media budget with one plan.</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>A channel-by-channel allocation, a forecast with targets, and the proof mechanism. Leadership wants to see where the money goes, what it is expected to produce, and how they will know it worked.</p>
                     <p>DRA packages that as the strategy deck plus the XLSX media plan. Targets like CTR, CPC, CPA, CPL, and ROAS are written per channel. The plan communicates in the units finance already uses.</p>

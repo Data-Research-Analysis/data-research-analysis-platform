@@ -43,7 +43,7 @@ useHead({
 
         <section class="bg-white w-full py-16 px-6">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">How do you review campaign performance?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What should a post campaign analysis tool measure?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Open with the plan target, not the story. DRA tracks each campaign against its own CTR, CPA, CPL, and ROAS target from the media plan. The review starts with which campaigns beat plan and which missed.</p>
                     <p>Variance analysis shows the why. Spend versus budget. Results versus forecast. The meeting stops debating opinion and starts deciding on gaps. Cut the losers, scale the winners, reallocate the rest.</p>

@@ -57,7 +57,7 @@ useHead({
                     <p>That turns onboarding from weeks of shadowing into a guided read of the actual asset. The team scales without the senior people repeating the explanation for every hire.</p>
                 </div>
                 <platform-screenshot :src="screenshotImage" alt="Generated client briefing document" caption="Built client briefing document" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How do you centralize planning as the team grows?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should a marketing team onboarding tool centralize?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>One workspace, one credit pool, unlimited seats. Every plan, target, and report lives in the same workspace. A growing team does not bolt on seats per person; the whole team works from the same source of truth.</p>
                     <p>Centralize the process, not the headcount. Each brand still gets its own plan and governance gates, but they share the pipeline and the measurement. The exec team sees all of it in one reporting view.</p>

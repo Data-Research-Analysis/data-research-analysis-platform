@@ -186,7 +186,7 @@ useHead({
 
         <section class="bg-primary-blue-100 w-full py-16 px-6">
             <div class="max-w-7xl mx-auto">
-                <h2 class="font-bold text-white text-center text-4xl mb-4">What should a paid media planning tool include?</h2>
+                <h2 class="font-bold text-white text-center text-4xl mb-4">What should a paid media planning tool for agencies include?</h2>
                 <p class="text-blue-100 text-center text-lg mb-12 max-w-2xl mx-auto">
                     A real one starts at the plan and ends at proof. Many tools stop at a document. That is half a tool. Fail the test if it cannot track what it plans.
                 </p>

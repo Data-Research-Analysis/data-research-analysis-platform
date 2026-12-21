@@ -50,7 +50,7 @@ useHead({
                     <p>Pitches win on specifics. A generic framework loses to a plan that names the channel, the audience, and the target CPA for this exact business.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/00-digital-marketing-strategy-deck.pdf" title="DRA digital marketing strategy deck: free sample client plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How fast can you produce a pitch-ready media plan?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How does a marketing agency pitch deck tool build a pitch-ready plan?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Minutes, not weeks. The first 12 steps run on a website alone, no signup required. You keep the plan when you register. Add your briefing notes and the pipeline finishes the channel plan, forecast, and packaging.</p>
                     <p>Agency owners use the guest plan to test the tool and the prospect in the same afternoon. Send the website, get the plan, build the deck. The client sees speed before they sign, and speed is a buying signal.</p>

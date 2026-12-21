@@ -43,7 +43,7 @@ useHead({
 
         <section class="bg-white w-full py-16 px-6">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">How do in-house teams write a quick market brief?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What should a market research brief tool for in-house teams do?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Start with the product page, not the blank template. Paste the website into the Plan Studio, note the audience and the launch goal, and let DRA run the research steps. The market, audience, and channel views form in minutes.</p>
                     <p>The brief becomes the launch foundation. It feeds the media plan with the researched context leadership expects: category, competitors, and the audience that will actually convert. No external research agency, no two-week wait.</p>

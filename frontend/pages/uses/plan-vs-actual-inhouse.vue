@@ -44,7 +44,7 @@ useHead({
 
         <section class="bg-white w-full py-16 px-6">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">How do you compare media plan targets to actuals internally?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">How do you track media plan vs actuals in-house day to day?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Write the targets into the campaigns first. DRA pushes CTR, CPC, CPA, CPL, ROAS, budgets, and flight dates into campaign and ad set records. Actuals sync back and compare against those same records.</p>
                     <p>The internal view shows pacing per channel in real time. Green where the channel beats plan. Red where it falls behind. Variance on every target. Your team works from the live gap instead of the monthly reconstruction.</p>

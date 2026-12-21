@@ -50,7 +50,7 @@ useHead({
                     <p>A quick brief is a defensible brief. When the client pushes back on a budget line, the research is already there to back it up.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/00-digital-marketing-strategy-deck.pdf" title="DRA digital marketing strategy deck: free sample client plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How does an AI brief feed a media plan?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How does a market research brief tool for agencies feed a media plan?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>The brief is the input. The Plan Studio runs 18 steps around it. Market, audience, and channel views form before the budget is set. Every number in the media plan traces back to the brief and the research.</p>
                     <p>A client's website holds most of the context already: the offer, the positioning, the pricing, the audience signals. DRA reads that and pulls the market layer. The media plan is not invented from a template. It is derived from the client's own business.</p>

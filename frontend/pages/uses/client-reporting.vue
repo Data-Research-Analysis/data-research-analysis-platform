@@ -43,7 +43,7 @@ useHead({
 
         <section class="bg-white w-full py-16 px-6">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What is automated client reporting used for?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What should a client reporting tool for agencies do?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>It is used to end the month-end scramble. Teams waste 14.5 hours a week pulling data and building reports by hand. That time disappears when the report is planned the same way the campaigns are.</p>
                     <p>DRA compares the actuals against the plan targets you set at launch. CPA, CPL, CTR, and ROAS show as measured against the forecast. The client sees progress, not a pile of disconnected numbers.</p>

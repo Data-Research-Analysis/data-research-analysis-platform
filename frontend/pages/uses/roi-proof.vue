@@ -50,7 +50,7 @@ useHead({
                     <p>When the CFO asks which channel drove the pipeline, the answer is a model they can inspect, not a slide they have to take on faith.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/10-media-plan.pdf" title="DRA media plan workbook: free sample client plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should an ROI report show the CFO?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How to prove marketing ROI to the CFO — what the report must show.</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>The CFO wants four things. Spend per channel. Revenue per channel. A way to compare the two. And a reconciliation against the plan that was approved before the money moved.</p>
                     <p>DRA builds that in the plan versus actual view. Budget and flight dates sit next to the results that came back. The report opens with what the spend produced, and the CFO can drill from the summary to the model.</p>

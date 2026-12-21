@@ -43,7 +43,7 @@ useHead({
 
         <section class="bg-white w-full py-16 px-6">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What should a fractional CMO use for planning?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What goes in a fractional CMO toolbox?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>You need one tool that covers the plan front to back. A fractional CMO cannot maintain five point solutions for markets, budgets, creative, and reporting. DRA runs the full planning pipeline from one brief.</p>
                     <p>The tool researches and plans a channel-by-channel strategy in minutes. It produces the deck, the media plan, and the checklists. Your time goes into client judgment, not into spreadsheet janitor work that burns 14.5 hours a week.</p>

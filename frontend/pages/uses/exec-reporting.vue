@@ -50,7 +50,7 @@ useHead({
                     <p>That stops the exec trust gap. Leadership stops guessing whether marketing works and starts reading a report that proves it, in their language, on their cadence.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/10-media-plan.pdf" title="DRA media plan workbook: free sample plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should an exec marketing dashboard show?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should marketing reporting software for in-house teams show?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Spend, results, and variance against the plan. The dashboard opens with a status the executive can read in five seconds: where the plan stands, which channels over-deliver, which under-deliver, and what needs a decision.</p>
                     <p>DRA reports actuals against the approved targets and keeps the spend visible. Drill from the summary to the channel, the campaign, and the underlying data. The executive gets the headline, and the analyst gets the detail.</p>

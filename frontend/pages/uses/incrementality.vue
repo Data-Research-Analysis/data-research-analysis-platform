@@ -50,7 +50,7 @@ useHead({
                     <p>MMM without an agency is now practical. A small data team or a solo analyst can run the model without a dedicated econometrics stack.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/10-media-plan.pdf" title="DRA media plan workbook: free sample client plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How do you measure incrementality of paid media?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should an incrementality testing tool for agencies measure?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Compare what happens with the ads against what would happen without them. Incrementality testing isolates the lift the media itself caused. DRA structures the test against the plan and measures it on the same data the plan uses.</p>
                     <p>Six attribution models sit underneath, from first-touch to data-driven Shapley. The incrementality view lifts beyond attribution into the question the CFO asks: would revenue have happened anyway?</p>

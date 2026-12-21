@@ -43,7 +43,7 @@ useHead({
 
         <section class="bg-white w-full py-16 px-6">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">How do you white label a media platform?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What can a white label media planning tool deliver under your brand?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>White labeling means the client sees your brand, not the tool's. DRA produces branded decks and share links that carry your agency's name. The plans and reports look like your own output.</p>
                     <p>The open-source core can be self-hosted on-prem as well. That is full white-label ownership for agencies that want complete control of the stack and the data. Host it, brand it, run it.</p>

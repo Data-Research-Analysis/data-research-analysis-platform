@@ -43,7 +43,7 @@ useHead({
 
         <section class="bg-white w-full py-16 px-6">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">How do small in-house teams plan paid media?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What should media planning software for lean marketing teams do?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>Work like a big team with a fraction of the payroll. DRA runs the 18-step planning pipeline from a website and a brief. Research, channel allocation, targets, and packaging come out automated, with human gates where judgment matters.</p>
                     <p>The team keeps the decisions. The tool removes the drudgery: the manual data pulling, the spreadsheet assembly, the report rebuilding that burns 14.5 hours a week. The team's hours go to strategy and review, not janitor work.</p>

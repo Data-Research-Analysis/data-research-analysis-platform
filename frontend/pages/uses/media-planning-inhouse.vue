@@ -57,7 +57,7 @@ useHead({
                     <p>KPI alignment removes the disconnect between strategy and execution. The channel owner knows the number, the plan shows the number, and leadership sees progress in the same units they report to the board.</p>
                 </div>
                 <platform-screenshot :src="screenshotImage" alt="Client briefing dialog to start a paid media plan" caption="Client briefing dialog" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should in-house media planning software manage?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should media planning software for in-house teams manage?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>It should manage the full loop, not just the budget tab. Strategy, channel allocation, targets, campaign build, tracking, and the report that proves it. Most internal tools cover one slice, and the team stitches the rest together.</p>
                     <p>DRA manages the plan as one artifact. Versioned, packaged as a ZIP with XLSX, CSVs, a deck, and HTML. Everyone from media buyer to CFO reads the same plan, in the same numbers.</p>

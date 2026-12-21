@@ -57,7 +57,7 @@ useHead({
                     <p>The output is a ZIP plan pack. Markdown, JSON, CSV, XLSX media plan and checklists, a PPTX strategy deck, and HTML. That pack is the onboarding handoff: account team, media buyer, and client all read the same plan.</p>
                 </div>
                 <platform-screenshot :src="screenshotImage" alt="Client briefing dialog to start a paid media plan" caption="Client briefing dialog" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What does a marketing onboarding tool do for agencies?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should a paid media onboarding tool for agencies do?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>A real one ends with a launchable plan, not a PDF. It writes the targets into campaign records. CTR, CPC, CPA, CPL, ROAS, budgets, and flight dates land in the platforms. The client's first month starts with targets already set.</p>
                     <p>It also flags what a human would miss. Budgets that do not match the brief. Channels with no audience. Targets that contradict the market research. Your planner fixes those before launch, not after the first bad week.</p>

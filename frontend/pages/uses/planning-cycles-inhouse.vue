@@ -57,7 +57,7 @@ useHead({
                     <p>Monthly targets that roll up to the annual number give leadership a straight line from goal to execution. The CFO follows the monthly actuals back to the quarter, and the quarter back to the year.</p>
                 </div>
                 <platform-screenshot :src="screenshotImage" alt="Budget allocation view showing planned spend across channels" caption="Planned spend across channels, ready to become monthly targets" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What tool supports enterprise annual planning?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should annual marketing planning software for in-house teams handle?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
                     <p>The tool that keeps one plan authoritative from strategy to proof. DRA manages the annual plan as a single artifact with versioning, so the enterprise does not fork into regional copies that drift.</p>
                     <p>It also needs the reporting layer. Annual planning software that stops at the budget cannot prove the year. DRA's plan versus actual comparison holds every quarter accountable to the annual target.</p>
