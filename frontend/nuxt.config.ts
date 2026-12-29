@@ -117,6 +117,9 @@ export default defineNuxtConfig({
     '/strategic-velocity': { redirect: { to: '/connect-marketing-spend-to-revenue#reporting-lag', statusCode: 301 } },
     '/exhaustion-wall': { redirect: { to: '/invisible-drain#burnout', statusCode: 301 } },
     '/technical-translation-trap': { redirect: { to: '/invisible-drain#no-data-team', statusCode: 301 } },
+    // Compliance/procurement page is not ready yet: commented out from the /uses
+    // index and its marketing copy exceeds shipped capabilities, so 301 it away.
+    '/uses/compliance-procurement': { redirect: { to: '/uses', statusCode: 301 } },
     // Public content pages are cacheable: serving them from the Nitro cache
     // keeps crawler bursts (Googlebot, SEO spiders) from hammering the backend
     // on every request. Non-200 responses are never served from this cache.
