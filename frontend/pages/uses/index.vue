@@ -74,7 +74,7 @@ const inHouseGroups: UseCaseGroup[] = [
     {
         heading: 'Cross-cutting for in-house teams',
         links: [
-            { label: 'Compliance and procurement', to: '/uses/compliance-procurement', description: 'pass security review on day one.' },
+            // { label: 'Compliance and procurement', to: '/uses/compliance-procurement', description: 'pass security review on day one.' },
             { label: 'Lean in-house teams', to: '/uses/lean-inhouse', description: 'small team, enterprise-grade proof.' }
         ]
     }
