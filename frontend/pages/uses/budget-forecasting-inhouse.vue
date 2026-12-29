@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Media budget forecasting for in-house teams | DRA", "Media budget forecasting for in-house teams: model a budget cut before it happens and show leadership exactly what it does to results.", `${siteUrl}/uses/budget-forecasting-inhouse`),
+    getWebPageSchema("Media budget forecasting for in-house teams | DRA", "Media budget forecasting for in-house teams: set forecast targets per channel and show leadership what actuals delivered against them.", `${siteUrl}/uses/budget-forecasting-inhouse`),
 ]);
 
 useHead({
     title: "Media budget forecasting for in-house teams | DRA",
     meta: [
-        { name: 'description', content: "Media budget forecasting for in-house teams: model a budget cut before it happens and show leadership exactly what it does to results." },
+        { name: 'description', content: "Media budget forecasting for in-house teams: set forecast targets per channel and show leadership what actuals delivered against them." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "Media budget forecasting for in-house teams" },
-        { property: 'og:description', content: "Media budget forecasting for in-house teams: model a budget cut before it happens and show leadership exactly what it does to results." },
+        { property: 'og:description', content: "Media budget forecasting for in-house teams: set forecast targets per channel and show leadership what actuals delivered against them." },
         { property: 'og:url', content: `${siteUrl}/uses/budget-forecasting-inhouse` },
         { name: 'twitter:title', content: "Media budget forecasting for in-house teams" },
-        { name: 'twitter:description', content: "Media budget forecasting for in-house teams: model a budget cut before it happens and show leadership exactly what it does to results." }
+        { name: 'twitter:description', content: "Media budget forecasting for in-house teams: set forecast targets per channel and show leadership what actuals delivered against them." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/budget-forecasting-inhouse` }]
 });
@@ -33,7 +33,7 @@ useHead({
             <div class="max-w-5xl mx-auto text-center">
                 <h1 class="font-bold text-4xl md:text-5xl leading-tight mb-6 text-white">Media budget forecasting for in-house teams</h1>
                 <p class="text-xl max-w-2xl mx-auto mb-10 leading-relaxed text-blue-100">
-                    Media budget forecasting for in-house teams models what a budget change does to results before it happens. DRA forecasts channel outcomes up front and tracks actuals against them. When finance asks for a cut, you answer with the impact, not a shrug.
+                    Media budget forecasting for in-house teams sets forecast targets up front, then tracks actuals against them. DRA forecasts channel outcomes before spend and proves the result after. When finance asks what happened, you answer with the variance, not a shrug.
                 </p>
                 <div class="w-72 mx-auto">
                     <combo-button label="Run a free client plan" color="white" class="w-full h-14 text-lg shadow-xl hover:scale-105 transition-transform cursor-pointer" @click="runFreeClientPlan" />
@@ -50,11 +50,11 @@ useHead({
                     <p>The forecast is the baseline the actuals compare against. Every channel, every month, the plan holds the target. Variance shows where the forecast held and where the market moved.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/00-digital-marketing-strategy-deck.pdf" title="DRA digital marketing strategy deck: free sample plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How does media budget forecasting for in-house teams model a cut?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How does media budget forecasting for in-house teams handle a cut?</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
-                    <p>Model the cut against the plan before accepting it. DRA shows each channel's forecast and its contribution to the target. Cutting one channel changes the expected outcome, and the plan surfaces that trade-off.</p>
-                    <p>The team can present the impact of a 10% cut or any other scenario in the platform's terms. Leadership decides with the consequence in front of them instead of approving a blind reduction.</p>
-                    <p>That is the difference between a cost dialogue and a business dialogue. Marketing shows what the company pays for when it cuts, in revenue units leadership already tracks.</p>
+                    <p>Start with the forecast you set, then track every channel against it. DRA shows each channel's forecast and its contribution to the target. When a channel underdelivers, the plan surfaces the variance so the team reallocates within the floors and caps before the gap widens.</p>
+                    <p>The team presents the plan-versus-actual view in the platform's own terms: the target, the spend, and the variance per channel. Leadership decides with the numbers in front of them instead of approving a blind reduction.</p>
+                    <p>That is the difference between a cost dialogue and a business dialogue. Marketing shows what each channel is on track to deliver, in revenue units leadership already tracks.</p>
                 </div>
                 <platform-screenshot :src="screenshotImage" alt="Budget allocation view showing planned spend across channels" caption="Planned spend across channels, before a dollar is spent" />
                 <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How do you defend the budget to the CFO?</h2>
