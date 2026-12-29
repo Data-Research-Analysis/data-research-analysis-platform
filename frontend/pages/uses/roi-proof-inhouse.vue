@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("How to prove marketing ROI to the CFO | DRA", "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue and run incrementality proof without an agency.", `${siteUrl}/uses/roi-proof-inhouse`),
+    getWebPageSchema("How to prove marketing ROI to the CFO | DRA", "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue with attribution and plan-versus-actual proof.", `${siteUrl}/uses/roi-proof-inhouse`),
 ]);
 
 useHead({
     title: "How to prove marketing ROI to the CFO | DRA",
     meta: [
-        { name: 'description', content: "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue and run incrementality proof without an agency." },
+        { name: 'description', content: "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue with attribution and plan-versus-actual proof." },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:title', content: "How to prove marketing ROI to the CFO" },
-        { property: 'og:description', content: "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue and run incrementality proof without an agency." },
+        { property: 'og:description', content: "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue with attribution and plan-versus-actual proof." },
         { property: 'og:url', content: `${siteUrl}/uses/roi-proof-inhouse` },
         { name: 'twitter:title', content: "How to prove marketing ROI to the CFO" },
-        { name: 'twitter:description', content: "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue and run incrementality proof without an agency." }
+        { name: 'twitter:description', content: "How to prove marketing ROI to the CFO with in-house data: tie media spend to company revenue with attribution and plan-versus-actual proof." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/roi-proof-inhouse` }]
 });
@@ -57,10 +57,10 @@ useHead({
                     <p>That is the moat a generic BI tool lacks. DRA is built for the paid media loop from plan to revenue, not a generic chart builder left for the analyst to wire up.</p>
                 </div>
                 <platform-screenshot :src="screenshotImage" alt="Campaign Intelligence overview showing cross-channel spend, revenue, and ROAS" caption="Cross-channel spend, revenue, and ROAS in one view" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How to prove marketing ROI to the CFO with in-house incrementality proof.</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">How to prove marketing ROI to the CFO with in-house measurement.</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
-                    <p>Run incrementality proof with MMM and incrementality testing inside the platform. DRA estimates each channel's true contribution past last click, so marketing answers the CFO's hardest question: would the revenue have happened without the spend?</p>
-                    <p>In-house teams run it without an agency. No external data science retainers, no separate experiment stack. The analysis uses the campaign data, the plan targets, and the revenue the company already tracks.</p>
+                    <p>Prove it with attribution and the plan the CFO already approved. In-house teams run the analysis in the platform: ad spend joined to revenue, credit allocated across six attribution models, and actuals compared to the plan targets. No separate experiment stack.</p>
+                    <p>That is the payoff of working inside the same tool that built the plan. The analysis uses the campaign data, the plan targets, and the revenue the company already tracks. The CFO's hardest question is answered with the numbers, not a retainer's slide.</p>
                     <p>The proof changes the budget conversation. Marketing stops defending spend as a cost center and starts showing the revenue contribution of each channel. The CFO's questions become easier, because the answers are structural.</p>
                 </div>
 
