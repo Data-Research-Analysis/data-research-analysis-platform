@@ -10,19 +10,19 @@ const runFreeClientPlan = () => {
 
 injectMultipleSchemas([
     getSoftwareApplicationSchema(),
-    getWebPageSchema("Incrementality testing tool for agencies | DRA", "An incrementality testing tool for agencies: MMM, incrementality, and media analytics in one platform, so you know what truly drove results.", `${siteUrl}/uses/incrementality`),
+    getWebPageSchema("Incrementality and MMM for agencies | DRA", "DRA's measurement roadmap: media mix modeling and incrementality testing built on six attribution models and plan-versus-actual proof. See what ships today and what is coming.", `${siteUrl}/uses/incrementality`),
 ]);
 
 useHead({
-    title: "Incrementality testing tool for agencies | DRA",
+    title: "Incrementality and MMM for agencies | DRA",
     meta: [
-        { name: 'description', content: "An incrementality testing tool for agencies: MMM, incrementality, and media analytics in one platform, so you know what truly drove results." },
+        { name: 'description', content: "DRA's measurement roadmap: media mix modeling and incrementality testing built on six attribution models and plan-versus-actual proof. See what ships today and what is coming." },
         { name: 'robots', content: 'index, follow' },
-        { property: 'og:title', content: "Incrementality testing tool for agencies" },
-        { property: 'og:description', content: "An incrementality testing tool for agencies: MMM, incrementality, and media analytics in one platform, so you know what truly drove results." },
+        { property: 'og:title', content: "Incrementality and MMM for agencies" },
+        { property: 'og:description', content: "DRA's measurement roadmap: media mix modeling and incrementality testing built on six attribution models and plan-versus-actual proof." },
         { property: 'og:url', content: `${siteUrl}/uses/incrementality` },
-        { name: 'twitter:title', content: "Incrementality testing tool for agencies" },
-        { name: 'twitter:description', content: "An incrementality testing tool for agencies: MMM, incrementality, and media analytics in one platform, so you know what truly drove results." }
+        { name: 'twitter:title', content: "Incrementality and MMM for agencies" },
+        { name: 'twitter:description', content: "DRA's measurement roadmap: media mix modeling and incrementality testing built on six attribution models and plan-versus-actual proof." }
     ],
     link: [{ rel: 'canonical', href: `${siteUrl}/uses/incrementality` }]
 });
@@ -31,9 +31,9 @@ useHead({
     <div>
         <section class="bg-primary-blue-100 w-full relative flex flex-col items-center py-20 px-6">
             <div class="max-w-5xl mx-auto text-center">
-                <h1 class="font-bold text-4xl md:text-5xl leading-tight mb-6 text-white">Incrementality testing tool for agencies</h1>
+                <h1 class="font-bold text-4xl md:text-5xl leading-tight mb-6 text-white">Incrementality and MMM for agencies</h1>
                 <p class="text-xl max-w-2xl mx-auto mb-10 leading-relaxed text-blue-100">
-                    An incrementality testing tool for agencies answers what actually drove revenue, past last click. DRA brings media mix modeling, incrementality testing, and media analytics into one platform. The client sees what the spend produced, not what the last click claimed.
+                    Go past last click. DRA measures true revenue contribution in stages: six attribution models and plan-versus-actual proof ship today, and incrementality testing and media mix modeling are the next step. The client sees what the spend produced, not what the last click claimed.
                 </p>
                 <div class="w-72 mx-auto">
                     <combo-button label="Run a free client plan" color="white" class="w-full h-14 text-lg shadow-xl hover:scale-105 transition-transform cursor-pointer" @click="runFreeClientPlan" />
@@ -43,25 +43,24 @@ useHead({
 
         <section class="bg-white w-full py-16 px-6">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">How do you run media mix modeling?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6">What DRA measures today</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
-                    <p>You run the analysis where the spend data already lives. DRA connects the ad platforms and the revenue data into one model, then applies the attribution and MMM lens on top of that unified view.</p>
-                    <p>The model estimates each channel's contribution to revenue across the full mix. Budget shifts produce a forecast of what changes. The CFO gets a defensible answer about what to protect, and the agency gets a basis for reallocation advice that holds up.</p>
-                    <p>MMM without an agency is now practical. A small data team or a solo analyst can run the model without a dedicated econometrics stack.</p>
+                    <p>Before incrementality, you stare down last-click bias. DRA already replaces it with six attribution models on the same data the plan uses: first-touch, last-touch, linear, time-decay, position-based, and data-driven Shapley. Compare them side by side and see where single-touch models lie.</p>
+                    <p>Attribution answers who touched the conversion. Plan-versus-actual answers whether the targets held. DRA tracks actuals against the plan's targets, so every channel's over- or under-performance is visible in one view.</p>
+                    <p>From there, the Budget Optimizer recommends reallocation within channel floors and caps. It is not last-click CPA dressed up as certainty — it is the first step toward defensible budget decisions.</p>
                 </div>
                 <deliverable-proof src="/plan-decks/10-media-plan.pdf" title="DRA media plan workbook: free sample client plan" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What should an incrementality testing tool for agencies measure?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What's next: incrementality and MMM</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
-                    <p>Compare what happens with the ads against what would happen without them. Incrementality testing isolates the lift the media itself caused. DRA structures the test against the plan and measures it on the same data the plan uses.</p>
-                    <p>Six attribution models sit underneath, from first-touch to data-driven Shapley. The incrementality view lifts beyond attribution into the question the CFO asks: would revenue have happened anyway?</p>
-                    <p>Operate the test inside the platform, not through a separate experiment stack. The plan targets, the ad spend, and the measurement live in one place, so the proof is explainable.</p>
+                    <p>Incrementality testing measures the lift the media itself caused. It compares what happened with the ads against what would have happened without them. DRA is building this on top of the same unified spend-and-revenue data the plan already uses, so the test checks the plan rather than a separate experiment stack.</p>
+                    <p>Media mix modeling is the next layer: estimate each channel's contribution to revenue across the full mix and turn a budget shift into a forecast of what changes. This is on the DRA roadmap, delivered as a self-serve view so a small team can run it without a dedicated econometrics stack.</p>
+                    <p>Both are in active development. When they ship, they will sit alongside the six attribution models and the plan-versus-actual loop, not replace them.</p>
                 </div>
                 <platform-screenshot :src="screenshotImage" alt="Campaign Intelligence overview showing cross-channel spend, revenue, and ROAS" caption="Cross-channel spend, revenue, and ROAS in one view" />
-                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">What is MMM used for at an agency?</h2>
+                <h2 class="font-bold text-primary-blue-100 text-3xl mb-6 mt-16">Why it matters for your agency</h2>
                 <div class="space-y-6 text-lg text-gray-600 leading-relaxed mb-12">
-                    <p>MMM is used to defend media budgets with a causal story. The CFO stops asking about last-click CPA and starts asking about overall contribution. MMM answers with spend-to-outcome across the whole mix.</p>
-                    <p>Agencies use it to move budget with evidence. Cut the channel with flat incrementality. Protect the channel with the highest contribution. The advice becomes harder to argue with, which is exactly what a retainer needs.</p>
-                    <p>Run MMM in-house or hand it to the client as a proof artifact. Either way, it turns media analytics from reporting into an argument the agency wins.</p>
+                    <p>The goal is the same one your CFO is chasing: stop defending last-click CPA and start defending overall contribution. Six attribution models get you most of the way today. Incrementality and MMM will answer the harder question — would revenue have happened anyway?</p>
+                    <p>Agencies move budget with evidence. Cut the channel with the flat contribution, protect the channel that drives it. When the measurement is grounded in the plan, the reallocation advice becomes harder to argue with — which is exactly what a retainer needs.</p>
                 </div>
 
             </div>
